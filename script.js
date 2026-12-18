@@ -1,73 +1,54 @@
-/* caithomas.com - loaded with defer, so it runs after the HTML is parsed and never blocks rendering. */
+/* caithomas.com - loaded with defer, so it runs after the HTML is parsed and never blocks rendering.
+   The page is complete without it: the windows rise in with CSS alone, and the stars are decoration. */
+
+// The night scene: twinkling stars, and a little parallax and window glare following the mouse.
 (function () {
-  'use strict';
+ 'use strict';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const cv = document.querySelector('.stars');
+  if (!cv) return;
+  const cx = cv.getContext('2d');
+  let stars = [], w = 0, raf = 0;
+  const make = () => {
+   if (innerWidth === w) return;
+   w = innerWidth;
+   const d = Math.min(devicePixelRatio || 1, 2);
+   cv.width = innerWidth * d; cv.height = innerHeight * d;
+   const n = Math.round(innerWidth * innerHeight / 4200);
+   stars = Array.from({length: n}, () => ({x: Math.random(), y: Math.random() * .78, r: (Math.random() * 1.1 + .25) * d, p: Math.random() * 6.3, v: .4 + Math.random() * 1.4}));
+   draw(0);
+  };
+  const draw = t => {
+   cx.clearRect(0, 0, cv.width, cv.height);
+   cx.fillStyle = '#fff';
+   for (const s of stars) {
+    cx.globalAlpha = (still.matches ? .7 : .45 + .45 * Math.sin(s.p + t / 1000 * s.v)) * (1 - s.y * .9);
+    cx.beginPath(); cx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, 6.283); cx.fill();
+   }
+  };
+  const loop = t => { draw(t); raf = requestAnimationFrame(loop); };
+  const start = () => { cancelAnimationFrame(raf); if (still.matches) draw(0); else raf = requestAnimationFrame(loop); };
+  addEventListener('resize', make);
+  still.addEventListener('change', start);
+  make(); start();
+
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Scroll reveal. Content is visible without this; it only adds the fade-in.
-  const reveals = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || reduceMotion) {
-    reveals.forEach(el => el.classList.add('visible'));
-  } else {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('visible'), i * 70);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach(el => observer.observe(el));
-    // Safety nets: show anything already in or above the viewport that the observer has not reached.
-    const sweep = setInterval(() => {
-      let pending = 0;
-      reveals.forEach(el => {
-        if (el.classList.contains('visible')) return;
-        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); else pending++;
-      });
-      if (!pending) clearInterval(sweep);
-    }, 1000);
-    window.addEventListener('scroll', () => {
-      reveals.forEach(el => {
-        if (!el.classList.contains('visible') && el.getBoundingClientRect().bottom < 0) el.classList.add('visible');
-      });
-    }, { passive: true });
-  }
-
-  // Light and dark: dark unless the visitor chooses light. The choice stays in this browser only.
-  const toggle = document.getElementById('themeToggle');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const currentTheme = () => (root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-  function applyTheme(theme, save) {
-    root.setAttribute('data-theme', theme);
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#F3F1EB' : '#0A0A09');
-    if (toggle) toggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-    if (save) { try { localStorage.setItem('theme', theme); } catch (e) {} }
-  }
-  applyTheme(currentTheme(), false);
-  if (toggle) toggle.addEventListener('click', () => applyTheme(currentTheme() === 'light' ? 'dark' : 'light', true));
-
-  // Phone and tablet menu
-  const nav = document.getElementById('nav');
-  const menuBtn = document.getElementById('menuToggle');
-  if (nav && menuBtn) {
-    const setMenu = (open) => {
-      nav.classList.toggle('open', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    };
-    menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-    nav.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-    });
-  }
+  addEventListener('pointermove', e => {
+   if (e.pointerType !== 'mouse') return;
+   if (!still.matches) {
+    root.style.setProperty('--px', (e.clientX / innerWidth - .5) * 2);
+    root.style.setProperty('--py', (e.clientY / innerHeight - .5) * 2);
+   }
+   const g = e.target.closest && e.target.closest('.glass');
+   if (g) { const b = g.getBoundingClientRect(); g.style.setProperty('--gx', (e.clientX - b.left) + 'px'); g.style.setProperty('--gy', (e.clientY - b.top) + 'px'); }
+  }, {passive: true});
 })();
 
 // Consent, Google Tag Manager and click events.
 // Nothing that sets tracking cookies loads until the visitor presses "Accept all".
 (function () {
   'use strict';
+  if (!document.getElementById('cookieConsent')) return;
   const GTM_ID = 'GTM-KKZ54J';
   const KEY = 'cookieConsent';
   window.dataLayer = window.dataLayer || [];
@@ -110,7 +91,7 @@
     window.dataLayer.push(obj);
   }
   document.addEventListener('click', function (e) {
-    const button = e.target.closest('button, .btn-primary, .btn-ghost');
+    const button = e.target.closest('button, .btn');
     if (button && !button.classList.contains('cookie-btn')) {
       track({ event: 'button_click', button_text: button.textContent.trim(), button_class: button.className, button_type: button.tagName.toLowerCase() });
     }
@@ -126,14 +107,14 @@
       }
     }
   });
-  document.querySelectorAll('.nav-link, .nav-links a').forEach(function (navLink) {
+  document.querySelectorAll('.dock a').forEach(function (navLink) {
     navLink.addEventListener('click', function () {
       track({ event: 'navigation_click', nav_text: this.textContent.trim(), nav_destination: this.getAttribute('href') });
     });
   });
-  document.querySelectorAll('.btn-primary, .btn-ghost').forEach(function (cta) {
+  document.querySelectorAll('.btn').forEach(function (cta) {
     cta.addEventListener('click', function () {
-      track({ event: 'cta_click', cta_text: this.textContent.trim(), cta_type: this.classList.contains('btn-primary') ? 'primary' : 'ghost', cta_destination: this.href || 'no-link' });
+      track({ event: 'cta_click', cta_text: this.textContent.trim(), cta_type: this.classList.contains('btn-accent') ? 'primary' : 'ghost', cta_destination: this.href || 'no-link' });
     });
   });
 

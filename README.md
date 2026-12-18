@@ -9,10 +9,11 @@ day of the move, kept for comparison only (it is not published).
 
 Edit the files and push to `main`. GitHub Pages republishes within a minute or two.
 
-The design dates from 23 October 2026: dark by default with a light/dark switch, Geist and Geist
-Mono type, one orange accent, a floating pill navigation, a card grid for the headline numbers and
-tools, a client logo wall and numbered sections. It was agreed from a mockup on a private Design
-canvas, https://claude.ai/artifact/7fZAVz12KTuBYQJieuXdhd, which is the reference for the look.
+The design dates from 18 December 2026: clear glass windows over a night scene (stars, moon, hills
+and mist drawn in code, no images), a floating dock for navigation (along the bottom on phones, down
+the left on desktop), Geist and Geist Mono type and one orange accent. Dark only. It was agreed from a
+private mockup, https://claude.ai/artifact/JkVTFg8UHoK7idtMwUPaZg, and its copy from the Claude Doc
+https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is in git history.
 
 - `index.html` is the whole page. The `<head>` repeats facts from the page for search engines, AI
   assistants and social previews: Open Graph and X tags, and a JSON-LD block (`ProfilePage`,
@@ -22,28 +23,23 @@ canvas, https://claude.ai/artifact/7fZAVz12KTuBYQJieuXdhd, which is the referenc
   contact detail, change it there too, and update `dateModified`. Dates in the JSON-LD must be full
   ISO 8601 date-times with a time zone (`2026-10-23T10:04:10+01:00`), not plain dates: Google's
   Search Console flags a plain date in `dateCreated` or `dateModified` as invalid.
-- Colours are tokens at the top of `style.css`: one set for dark (the default) and one under
-  `[data-theme="light"]`. The accent is #FF6A2B in dark and #C2410C in light; `--accent-ink` is a
-  deeper orange for small text on the tinted cards. Every text pair passes WCAG AA in both themes
-  (axe reported no violations on 23 October 2026), so check contrast in both if a colour changes.
-- The light/dark choice is stored in the visitor's browser (`localStorage` key `theme`). A one-line
-  script at the top of the `<head>` applies it before the page paints, so there is no flash; the
-  privacy and 404 pages carry the same line.
-- `style.css` holds all the styling, including the privacy and 404 pages (they link `/style.css`).
-  Breakpoints: 960 px (navigation becomes a menu button), 700 px (cookie bar stacks) and 560 px
-  (phone spacing), then the `prefers-reduced-motion` block.
-- `script.js` is loaded with `defer`, so nothing blocks rendering. It adds the fade-in on scroll,
-  the light/dark switch, the phone menu (Escape closes it), the cookie notice, Google Tag Manager
-  and its click events, and the email link. The page is complete without it: the fade-in only
-  applies when the `js` class is on `<html>`, and the switch and menu button only show then.
-- Client logos had their white margins trimmed so they read at the same size; keep any new logo
-  tight to its edges.
+- Colours and sizes are tokens at the top of `style.css`. The accent is #FF6A2B, with `--accent-ink`
+  (#FFA273) for small orange text. axe reported no WCAG 2.2 AA violations on any of the three pages
+  on 18 December 2026; check contrast again if a colour changes.
+- The FAQ answers in the JSON-LD (`FAQPage`) repeat the visible FAQ word for word. Change both together.
+- `style.css` holds all the styling, including the privacy and 404 pages (they link `/style.css`
+  and carry a lighter scene: stars, moon and glow). Windows rise into place with CSS scroll-driven
+  animation only, so the page is complete without scripts; `prefers-reduced-motion` turns all motion off.
+- `script.js` is loaded with `defer`, so nothing blocks rendering. It draws the stars, adds the
+  mouse parallax and window glare, and runs the cookie notice, Google Tag Manager and its click
+  events, and the email link. On the privacy and 404 pages it only draws the stars: they have no
+  cookie notice and load no trackers.
 - **Consent.** Google Tag Manager is not in the HTML. `script.js` loads it only after the visitor
   presses "Accept all" (or on later visits once they have), with Google Consent Mode defaults set
   to denied before that. "Reject all" stores the refusal, deletes the trackers' first-party
   cookies and reloads the page if they were already running. "Cookie settings" in the footer
-  reopens the notice. Click events reach the dataLayer only after consent. The notice is a bar
-  along the bottom of the screen and links to `privacy.html`, the privacy and cookies page.
+  reopens the notice. Click events reach the dataLayer only after consent. The notice is a glass panel
+  above the dock on phones and at the bottom right on desktop and links to `privacy.html`, the privacy and cookies page.
 - `privacy.html` describes exactly what the site loads. If a tag is added to or removed from Tag
   Manager, or a retention setting changes, change that page and the cookie notice's wording too.
 - The Google and Bing verification tags are in the page's `<head>`, not in Tag Manager, so they
@@ -51,10 +47,11 @@ canvas, https://claude.ai/artifact/7fZAVz12KTuBYQJieuXdhd, which is the referenc
 - **Email.** The address is not in the page source. The contact link carries it reversed in two
   data attributes and `script.js` builds the `mailto:` link; with scripts off it reads
   "mail [at] caithomas.com". It is deliberately left out of the structured data.
-- `images/social-share-2026.jpg` (1200×630) is the picture shown when the site is shared on LinkedIn,
+- `images/social-share-2026-12.jpg` (1200×630) is the picture shown when the site is shared on LinkedIn,
   WhatsApp, Facebook or X. After changing it, re-scrape the page in LinkedIn's Post Inspector and
   Facebook's Sharing Debugger so they stop showing the old one.
-- Client logos live in `images/logos/` (they used to be hot-linked from wearecrank.com).
+- `images/logos/` holds the client logos of the 23 October 2026 design. The current page names brands
+  as text and does not use them.
 - The headshot is served as `images/cai-thomas-headshot-480.webp` (480 px, shown at up to 240 px),
   with `cai-thomas-headshot-480.jpg` as the fallback. The 800 px `cai-thomas-headshot.jpg` stays for
   the structured data. Replace all three together.

@@ -1,6 +1,6 @@
 # Cai Thomas
 
-> Cai Thomas is Head of Marketing Technology at We Are Crank, based in Bath, United Kingdom, with over 18 years of experience across B2B and B2C marketing. Cai specialises in performance strategy, marketing technology and paid media execution across Meta, Google and LinkedIn, underpinned by enhanced conversion tracking and server-side data. Open to new client partnerships and collaborations.
+> Cai Thomas is a marketing and technology leader based in Bath, United Kingdom, with more than 20 years across B2B and B2C. He is Head of Marketing Technology at We Are Crank, and was CMO and CTO at SwingHub (2023) and Travelopo (2020 to 2021). He works on both sides of growth: the marketing strategy, and the platforms, data and teams that deliver it. To work with Cai, contact We Are Crank (https://wearecrank.com/).
 
 This file summarises https://www.caithomas.com/ for AI tools. The website is the source of truth.
 
@@ -8,52 +8,65 @@ This file summarises https://www.caithomas.com/ for AI tools. The website is the
 
 - Role: Head of Marketing Technology at [We Are Crank](https://wearecrank.com/), 2021 to present
 - Location: Bath, United Kingdom
-- Experience: over 18 years across B2B and B2C marketing
-- Specialisms: Meta Ads, Google Ads, LinkedIn Ads, server-side tracking, ecommerce growth, B2B lead generation, marketing strategy, conversion rate optimisation (CRO)
-- Core channels: Meta, Google, LinkedIn, WhatsApp
-- Tech stack: HubSpot, Salesforce, Zapier, Shopify
-- AI tools: Claude, ChatGPT
-- Background: has led cross-functional developer teams as CTO, rebuilt mobile platforms from scratch, and worked with ecommerce brands, high-growth startups, and businesses raising seed to Series D funding
+- Experience: more than 20 years across B2B and B2C, as a founder, managing director, Head of Marketing, CMO and CTO, leading development teams of up to 30
+- What he leads: growth strategy; data and marketing technology (server-side tracking, conversion data, CRM); platforms and teams (mobile and web platforms, developer teams, AI across marketing and engineering)
+- Channels and platforms: Meta, Google, LinkedIn, WhatsApp, HubSpot, Salesforce, Zapier, Shopify
+- AI: Claude Code, the Claude API and ChatGPT
+
+## AI in practice
+
+- 2020 to 2021, Travelopo: wrote property descriptions with OpenAI's GPT-3 beta, soon after it was first released
+- 2023, SwingHub: AI face detection and image moderation
+- Now, We Are Crank: AI tooling connected to Meta, Google Ads, Merchant Center, Reddit, LinkedIn, Shopify and HubSpot that creates, amends and optimises campaigns, writes ad copy to each client's rules, checks product feeds and tracking, with a person approving every change that spends money or goes live
+- Since 2026, family history: Claude agents checking a 2,083-person family tree against 15,000 records
+- Companies he has advised: identity and safety (face liveness, face matching, ID document checks and image moderation with Amazon Rekognition and Textract, plus Amazon Nova and Claude Sonnet, Haiku and Opus on Amazon Bedrock); automated delivery with GitHub Actions, AWS (Terraform, Docker, Amazon EKS) and Claude reviewing and testing code
 
 ## Selected results
 
-- 219% increase in purchase volume via Meta and Google Ads (2025)
+Client names stay private.
+
+- 279% year-on-year store sales growth for a trading card games retailer, with orders up 242% and ad revenue from Meta and Google up 767% (2026 to date)
+- 185% higher return on ad spend for a video games retailer: ad revenue up 104% on 29% less spend, store sales up 72% (2026 to date)
+- 157% more purchases and 38% year-on-year growth for a global beauty brand (2025)
+- 77% higher return on paid social than the beauty industry benchmark, across three beauty brands (Sept 2024 to Feb 2025)
+- 51% higher return on ad spend than the industry benchmark over Black Friday, for a lash and brow serum brand (2024)
+- 219% more purchases through Meta and Google Ads (2025)
 - 268% quarter-on-quarter growth for a startup skincare brand
-- 76% year-on-year ecommerce conversion rate improvement (2025)
-- 157% purchase growth and 38% year-on-year growth for a global beauty brand (2025)
+- 76% higher ecommerce conversion rate, year on year (2025)
 - 149% year-on-year growth for a high-end makeup brand (2023 to 2024)
 - 123% Black Friday sales growth for a luxury fashion brand (2024 to 2025)
-- 1,000% ROI on implantology services for a national dental brand
-- 300% growth in business turnover at Travelopo through strategic partnerships
-- 700% growth in inbound partnerships, expanding a global travel supply network
+- 1,000% return on investment for a national dental group's implantology campaigns
+- Travelopo: annual turnover from £1.4m to £6.8m; channel contracts with Booking.com, Airbnb, Expedia Group, TripAdvisor, Google, HomeToGo, Holidu and Trivago; 360 property suppliers onboarded; inbound partnerships up 700%
+- SwingHub: iOS and Android platform rebuilt in six months with 30 developers, then zero to 35,000 active users and 3,000 paying subscribers within three months of launch
 
-## Clients at We Are Crank
+## Brands worked with at We Are Crank
 
-- B2B: Mitsubishi Chemical, Amplience, Boston Scientific, Saïd Business School, Rayobyte, Samsung, Tata Communications, Integrated Finance, The University of Law
-- B2C: Pentland, Audi, iS Clinical, Liberty London, Parkdean Resorts, RevitaLash Cosmetics, Déesse Pro, Get The Label, Lovell Sports
+RevitaLash Cosmetics, Wrexham AFC, iS Clinical, UBCO, Mitsubishi Chemical, Institute of Acoustics, Liberty London, Boston Scientific, Samsung, The Game Collection, Tata Communications, Saïd Business School, Amplience, Scrap My Car, Parkdean Resorts, Pentland, Déesse Pro, TGC Collectables, Harper Grace, Kinfolk, CranePower, Rayobyte, Audi, Integrated Finance, The University of Law, Get The Label and Lovell Sports.
 
 ## Career
 
 - 2021 to present: Head of Marketing Technology, We Are Crank
-- 2025 to October 2026: Treasurer (volunteer, non-profit), Farmborough Pre School
-- 2023: Advisory Council Member (volunteer, non-profit), Farmborough Parish Council
-- 2023: Chief Marketing Officer, SwingHub (founding member, dual CMO/CTO)
-- 2015 to 2021: Head of Marketing, Travelopo (business closed)
-- 2013 to 2015: Founder and Marketing Consultant, Cai Thomas Online Marketing (business closed)
-- 2013 to 2015: Head of Marketing, All Your Life Group (business closed)
-- 2011 to 2013: Managing Director, Pcdial.com
+- 2025 to October 2026: Treasurer (volunteer), Farmborough Pre School
+- 2023: Advisory Council Member (volunteer), Farmborough Parish Council
+- 2023: CMO & CTO, founding team, SwingHub
+- 2020 to 2021: CMO & CTO, Travelopo (business since closed)
+- 2015 to 2019: Head of Marketing, Travelopo
+- 2013 to 2015: Founder & Consultant, Cai Thomas Online Marketing
+- 2013 to 2015: Head of Marketing, All Your Life Group
+- 2011 to 2013: Co-founder & Managing Director, Pcdial.com
 - 2009 to 2010: Online Marketing Manager, Alternative Bathrooms
-- 2006 to 2007: Founder, Skyline Solar UK (business sold)
+- 2006 to 2007: Founder, Skyline Solar UK (sold)
 - 2005 to 2009: Customer Service Officer, HSBC
 
 ## Personal projects
 
-- Oakhill Cottage: full renovation of a cottage built circa 1747, 6 miles from Bath, Somerset, completed in May 2026; the cottage is now for sale ([Instagram](https://www.instagram.com/oakhill.cottage))
-- Family history: genealogy research across Wales, England and Ireland; surnames Thomas, Evans, Wolley, Griffiths, Kirton, Williams, Waite, Toole and O'Toole
+- Oakhill Cottage: full renovation of a cottage built circa 1747, six miles from Bath, Somerset, completed in May 2026; now for sale ([Instagram](https://www.instagram.com/oakhill.cottage))
+- Family history: genealogy research across Wales, England and Ireland (surnames Thomas, Evans, Wolley, Griffiths, Kirton, Williams, Waite, Toole and O'Toole), checked with Claude agents so every person and fact rests on a primary record
 
 ## Links
 
-- [Website](https://www.caithomas.com/): profile, results, career timeline and contact details
+- [Website](https://www.caithomas.com/): profile, AI work, results, career and contact
+- [We Are Crank](https://wearecrank.com/)
 - [LinkedIn](https://www.linkedin.com/in/caithomas/)
 - [Instagram](https://www.instagram.com/caithomas44)
 - [Crunchbase](https://www.crunchbase.com/person/cai-thomas)
@@ -61,4 +74,4 @@ This file summarises https://www.caithomas.com/ for AI tools. The website is the
 
 ## Contact
 
-Use the contact section of https://www.caithomas.com/ or LinkedIn. The email address published there is for genuine human contact only and may not be harvested or used for unsolicited marketing.
+To work with Cai, contact We Are Crank at https://wearecrank.com/, or use the contact section of https://www.caithomas.com/ or LinkedIn. The email address published there is for genuine human contact only and may not be harvested or used for unsolicited marketing.

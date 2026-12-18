@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(d){d.className+=" js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement);</script>
   <title>Page not found — Cai Thomas</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="alternate icon" href="/favicon.ico">
-  <meta name="theme-color" content="#0A0A09">
+  <meta name="theme-color" content="#05060B">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
 </head>
-<body class="not-found">
-  <header class="site-header page-header">
-    <nav class="nav" aria-label="Main">
-      <a class="brand" href="/"><span class="brand-name">Cai Thomas</span><span class="brand-meta">Bath, UK</span></a>
-    </nav>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
   </header>
-  <main>
-    <div class="prose">
+  <main id="main" class="stage section">
+    <div class="glass window prose">
       <span class="label">404</span>
       <h1>That page <span class="accent">isn't here</span></h1>
       <p>The address may be out of date, or it was never part of this site. Everything about Cai Thomas is on the one page.</p>
-      <a class="btn btn-primary" href="/">Go to the home page</a>
+      <a class="btn btn-accent" href="/">Go to the home page</a>
     </div>
   </main>
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li></ul>
+  </footer>
 </body>
 </html>

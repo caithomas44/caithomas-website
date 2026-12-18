@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(d){d.className+=" js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}})(document.documentElement);</script>
   <title>Privacy and cookies — Cai Thomas</title>
   <meta name="description" content="What caithomas.com collects, why, who it is shared with, and how to change your cookie choice.">
   <link rel="canonical" href="https://www.caithomas.com/privacy.html">
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="alternate icon" href="/favicon.ico">
-  <meta name="theme-color" content="#0A0A09">
+  <meta name="theme-color" content="#05060B">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +26,7 @@
       "name": "Privacy and cookies — Cai Thomas",
       "description": "What caithomas.com collects, why, who it is shared with, and how to change your cookie choice.",
       "inLanguage": "en-GB",
-      "dateModified": "2026-10-23T09:34:39+01:00",
+      "dateModified": "2026-12-18T00:00:00+00:00",
       "isPartOf": {
         "@id": "https://www.caithomas.com/#website"
       },
@@ -71,18 +71,19 @@
 }
   </script>
 </head>
-<body>
-  <header class="site-header page-header">
-    <nav class="nav" aria-label="Main">
-      <a class="brand" href="/"><span class="brand-name">Cai Thomas</span><span class="brand-meta">Bath, UK</span></a>
-      <a class="btn btn-ghost btn-sm" href="/">Back to the site</a>
-    </nav>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
   </header>
 
-  <main class="prose">
+  <main id="main" class="stage section">
+  <article class="glass window prose">
     <span class="label">Privacy and cookies</span>
     <h1>What this site collects, <span class="accent">and why</span></h1>
-    <p class="updated muted">Last updated 23 October 2026</p>
+    <p class="updated muted">Last updated 18 December 2026</p>
 
     <p>This is the personal website of Cai Thomas, based in Bath, United Kingdom. I am responsible for any personal data it collects. If you have a question about this page or want to use any of the rights below, email me at the address in the <a href="/#contact">Contact section</a> of the home page.</p>
 
@@ -110,7 +111,7 @@
 
     <h2>Always, because the site needs it</h2>
     <ul>
-      <li><strong>Your choices.</strong> Your cookie choice and whether you picked light or dark mode are saved in your own browser (local storage, under <code>cookieConsent</code> and <code>theme</code>) so the site remembers them. They are not sent anywhere.</li>
+      <li><strong>Your choices.</strong> Your cookie choice is saved in your own browser (local storage, under <code>cookieConsent</code>) so the site remembers it. They are not sent anywhere.</li>
       <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. To deliver the page, GitHub receives your IP address and browser details, and may keep them in its logs for security.</li>
       <li><strong>Fonts.</strong> The typefaces come from Google Fonts, so your browser asks Google for them, which shows Google your IP address.</li>
     </ul>
@@ -124,11 +125,13 @@
 
     <h2>Change your cookie choice</h2>
     <p>This clears the cookie choice saved in your browser and takes you back to the home page, where the cookie notice will ask again.</p>
-    <a class="btn btn-primary" href="/" onclick="try { localStorage.removeItem('cookieConsent'); } catch (e) {}">Change my cookie choice</a>
+    <a class="btn btn-accent" href="/" onclick="try { localStorage.removeItem('cookieConsent'); } catch (e) {}">Change my cookie choice</a>
+  </article>
   </main>
 
-  <footer class="container site-footer">
-    <span>© 2026 Cai Thomas · <a href="/">caithomas.com</a></span>
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li></ul>
   </footer>
 </body>
 </html>

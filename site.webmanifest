@@ -1,11 +1,11 @@
 {
   "name": "Cai Thomas",
   "short_name": "Cai Thomas",
-  "description": "Cai Thomas - Head of Marketing Technology at We Are Crank, Bath.",
+  "description": "Cai Thomas: Head of Marketing Technology at We Are Crank and former CMO and CTO, Bath.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0A0A09",
-  "theme_color": "#0A0A09",
+  "background_color": "#05060B",
+  "theme_color": "#05060B",
   "icons": [
     { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" }
