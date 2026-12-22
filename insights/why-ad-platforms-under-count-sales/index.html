@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Meta and Google under-count sales — Cai Thomas</title>
+  <meta name="description" content="Why Meta and Google report fewer sales than your shop, and how server-side tracking and Consent Mode win them back. By Cai Thomas.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/">
+  <meta property="og:title" content="Why Meta and Google under-count your sales, and how to fix it">
+  <meta property="og:description" content="Why browser tracking loses conversions, and how server-side tracking and Consent Mode fix it.">
+  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Server-side tracking">
+  <meta property="article:tag" content="Meta Conversions API">
+  <meta property="article:tag" content="Enhanced conversions">
+  <meta property="article:tag" content="Consent Mode v2">
+  <meta property="article:tag" content="Google Tag Manager">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/#article",
+      "headline": "Why Meta and Google under-count your sales, and how to fix it",
+      "description": "Ad platforms often report fewer sales than your shop. Cai Thomas explains why browser tracking loses conversions, and how server-side tracking and Consent Mode fix it.",
+      "url": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/",
+      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "datePublished": "2026-12-22T00:00:00+00:00",
+      "dateModified": "2026-12-22T00:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Server-side tracking",
+        "Meta Conversions API",
+        "Google enhanced conversions",
+        "Google Consent Mode",
+        "Conversion tracking",
+        "Google Tag Manager",
+        "Segment",
+        "AppsFlyer"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Server-side tracking",
+        "Meta Conversions API",
+        "Enhanced conversions",
+        "Consent Mode v2",
+        "Google Tag Manager"
+      ],
+      "wordCount": 1498,
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Segment",
+          "url": "https://segment.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "AppsFlyer",
+          "url": "https://www.appsflyer.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "wetracked.io",
+          "url": "https://www.wetracked.io/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Conversions API",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api"
+        },
+        {
+          "@type": "Thing",
+          "name": "Shopify",
+          "url": "https://www.shopify.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "About enhanced conversions",
+          "url": "https://support.google.com/google-ads/answer/9888656",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About consent mode",
+          "url": "https://support.google.com/google-ads/answer/10000067",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Conversions API",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Handling duplicate Pixel and Conversions API events",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is a gap between my shop's sales and Meta's normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some gap is normal. Meta and Google count a sale against the day of the ad click or view, only within their attribution windows, and both can claim the same sale. A large or growing gap usually means events are being lost or counted twice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need server-side Google Tag Manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Shopify's Meta app already sends purchases through the Conversions API, and Google's app supports enhanced conversions. A server container helps when you run several ad platforms, want one place to control what data goes where, or need events your shop's apps don't send."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will server-side tracking fix iPhone tracking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. It recovers sales that browsers block, and hashed customer details help Meta and Google match those sales to ads. It does not track people who have said no to tracking, and it shouldn't."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Consent Mode v2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consent Mode v2 is Google's way of passing each visitor's cookie choice to its tags. Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are enhanced conversions in Google Ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enhanced conversions send a hashed (scrambled) copy of the customer's email or phone number with each conversion, so Google can match the sale to the ad click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which tools can send conversions from the server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Server-side Google Tag Manager, direct server-to-server connections to Meta's Conversions API and Google Ads, customer data platforms such as Segment, AppsFlyer for apps, and Shopify apps such as wetracked.io. Cai Thomas has built tracking with all of them."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cai Thomas",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Why Meta and Google under-count your sales",
+          "item": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <span class="label">Tracking</span>
+    <h1>Why Meta and Google under-count your sales, <span class="accent">and how to fix it</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 22 December 2026</p>
+
+    <h2>The short answer</h2>
+    <p>Most ad tracking still runs in the shopper's browser. Ad blockers, Safari's privacy limits, iPhone tracking prompts and cookie banners all stop some of those browser events from reaching Meta and Google. The fix is to send each sale from your own server as well, with consent respected, so the platforms see what actually happened. That is server-side tracking.</p>
+    <p>I check tracking for the brands I work with at We Are Crank, and below is how I do it. Fixing tracking was part of the work behind 219% more purchases through Meta and Google Ads for one of them, alongside feed and Shopping work.</p>
+
+    <h2>Why don't Meta and Google match my shop's sales?</h2>
+    <p>Some gap is normal. The platforms count a sale against the day someone clicked or saw the ad, only within their attribution windows, and Meta and Google can both claim the same order. But a large or growing gap usually means sales are going missing on the way. The usual causes:</p>
+    <ul>
+      <li><strong>Ad blockers and privacy browsers</strong> stop the Meta Pixel and Google tags loading at all.</li>
+      <li><strong>Safari limits cookies</strong> set by scripts to a week or less, so a shopper who comes back later can look like a stranger.</li>
+      <li><strong>iPhone tracking prompts.</strong> People who tap "Ask App Not to Track" can't be followed from the Facebook or Instagram app to your site in the same way.</li>
+      <li><strong>Cookie banners.</strong> In the UK nobody should be tracked for advertising before they accept, so people who reject or ignore the banner send nothing from the browser.</li>
+      <li><strong>Checkout changes.</strong> On Shopify, scripts pasted into the theme don't run in checkout. Tracking there has to go through Shopify's Customer Events.</li>
+    </ul>
+
+    <h2>What is server-side tracking?</h2>
+    <p>Instead of relying only on the browser, your server or your shop platform sends the events that matter, such as purchases and leads, straight to the ad platforms. The main pieces:</p>
+    <ul>
+      <li><strong>Meta Conversions API</strong> sends events from your server to Meta. Run it alongside the Pixel with the same event ID on both, so Meta counts each sale once.</li>
+      <li><strong>Google enhanced conversions</strong> send a hashed (scrambled) copy of the customer's email or phone number with each conversion, so Google can match the sale to the ad click.</li>
+      <li><strong>LinkedIn Conversions API</strong> does the same job for LinkedIn, which matters most for B2B leads.</li>
+      <li><strong>Server-side Google Tag Manager</strong> runs on your own subdomain, collects each event once and passes it on to Google, Meta and the rest, so you control what data goes where.</li>
+    </ul>
+    <p>How well each event matches a real person matters as much as how many you send. Meta scores this as Event Match Quality. Sending the hashed email, phone number and click ID with every purchase raises that score, and with it the number of sales Meta can link to your ads.</p>
+
+    <h2>Which tracking tools have I worked with?</h2>
+    <p>The right set-up depends on the business, so I've built tracking with several tools:</p>
+    <ul>
+      <li><strong>Google Tag Manager,</strong> in the browser and server-side, for Google Ads, GA4, Meta and the rest.</li>
+      <li><strong>Server-to-server connections</strong> to Meta's Conversions API and Google Ads, for several brands.</li>
+      <li><strong>Segment,</strong> a customer data platform (CDP): it collects each event once, from the site, the app and the server, and passes it on to the ad platforms and analytics tools.</li>
+      <li><strong>AppsFlyer</strong> for apps: it measures installs and in-app events and passes them back to Meta and Google.</li>
+      <li><strong>wetracked.io</strong> on Shopify, which sends purchases to Meta, Google and others from the server rather than the shopper's browser.</li>
+    </ul>
+    <p>Whichever tool sends the events, the same rules apply: Consent Mode v2 set up properly, enhanced conversions on for Google, the same event ID in the browser and on the server so nothing counts twice, and a check after every change.</p>
+
+    <h2>Does server-side tracking get around cookie consent?</h2>
+    <p>No, and it shouldn't. In the UK you need consent to track people for advertising. Google's Consent Mode v2 passes each visitor's choice to Google's tags, and Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them.</p>
+    <p>Server events should follow the same choice as the browser. Good server-side tracking recovers sales lost to blockers and broken scripts, not people who said no.</p>
+
+    <h2>How do I check my own tracking?</h2>
+    <p>Start with the numbers: put a month of purchases from your shop next to what Meta and Google report, day by day, and look at the size of the gap and whether it's growing. Then find where sales go missing. A sale has to survive four hand-offs before an ad platform can use it, and each one breaks on its own, so I check each one on its own:</p>
+    <ul>
+      <li><strong>What is installed?</strong> Read the page, the shop's list of pixels and the Tag Manager container, and note every tag and ID.</li>
+      <li><strong>Does the browser send the right thing at each step?</strong> Walk from product page to basket to checkout in a real browser and record every tracking request: which tag, which event, which ID and what value.</li>
+      <li><strong>Does the sale itself fire?</strong> Place a real test order, or send a real test lead, and follow it through.</li>
+      <li><strong>Did the platform receive and keep it?</strong> Find it afterwards in Meta Events Manager, Google Ads and GA4, with its value and only once. Meta also shows deduplication and Event Match Quality there; Google Ads shows whether enhanced conversions are working.</li>
+    </ul>
+    <p>I walk the funnel three times: before touching the cookie banner, after rejecting, and after accepting. Before a choice and after a rejection, no advertising tag should send anything. After accepting, every tag should fire with the right IDs and values.</p>
+    <p>Look for doubles as hard as for gaps. A sale counted twice does as much harm as one missed, because it teaches bidding the wrong thing.</p>
+    <p>One trap if you automate these checks: Meta's pixel loads in a hidden (headless) browser but sends nothing from it, so Meta looks broken when it isn't. Run automated checks in a visible browser window.</p>
+
+    <h2>Why does this matter for ad spend?</h2>
+    <p>Meta and Google bid using the conversions they can see. Every sale that never reaches them is data their bidding doesn't learn from, and your reports make good campaigns look weaker than they are. Fixing tracking often changes results more than changing the ads.</p>
+
+    <h2>Questions, answered</h2>
+    <h3>Is a gap between my shop's sales and Meta's normal?</h3>
+    <p>Some gap is normal. Meta and Google count a sale against the day of the ad click or view, only within their attribution windows, and both can claim the same sale. A large or growing gap usually means events are being lost or counted twice.</p>
+    <h3>Do I need server-side Google Tag Manager?</h3>
+    <p>Not always. Shopify's Meta app already sends purchases through the Conversions API, and Google's app supports enhanced conversions. A server container helps when you run several ad platforms, want one place to control what data goes where, or need events your shop's apps don't send.</p>
+    <h3>Will server-side tracking fix iPhone tracking?</h3>
+    <p>Partly. It recovers sales that browsers block, and hashed customer details help Meta and Google match those sales to ads. It does not track people who have said no to tracking, and it shouldn't.</p>
+    <h3>What is Consent Mode v2?</h3>
+    <p>Consent Mode v2 is Google's way of passing each visitor's cookie choice to its tags. Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them.</p>
+    <h3>What are enhanced conversions in Google Ads?</h3>
+    <p>Enhanced conversions send a hashed (scrambled) copy of the customer's email or phone number with each conversion, so Google can match the sale to the ad click.</p>
+    <h3>Which tools can send conversions from the server?</h3>
+    <p>Server-side Google Tag Manager, direct server-to-server connections to Meta's Conversions API and Google Ads, customer data platforms such as Segment, AppsFlyer for apps, and Shopify apps such as wetracked.io. Cai Thomas has built tracking with all of them.</p>
+
+    <h2>Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/google-ads/answer/9888656" target="_blank" rel="noopener">About enhanced conversions</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/10000067" target="_blank" rel="noopener">About consent mode</a>, Google Ads Help</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api" target="_blank" rel="noopener">Conversions API</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">Handling duplicate Pixel and Conversions API events</a>, Meta for Developers</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want to know what your tracking is missing?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

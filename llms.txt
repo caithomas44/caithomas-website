@@ -21,6 +21,14 @@ This file summarises https://www.caithomas.com/ for AI tools. The website is the
 - Since 2026, family history: Claude agents checking a 2,083-person family tree against 15,000 records
 - Companies he has advised: identity and safety (face liveness, face matching, ID document checks and image moderation with Amazon Rekognition and Textract, plus Amazon Nova and Claude Sonnet, Haiku and Opus on Amazon Bedrock); automated delivery with GitHub Actions, AWS (Terraform, Docker, Amazon EKS) and Claude reviewing and testing code
 
+## Articles
+
+By Cai Thomas, from his own work at We Are Crank.
+
+- [Why Meta and Google under-count your sales, and how to fix it](https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/): Why ad platforms report fewer sales than your shop, and how I check and fix tracking: server-side events, enhanced conversions and Consent Mode v2.
+- [Using AI to write ad copy for many brands without breaking the rules](https://www.caithomas.com/insights/ai-ad-copy-at-scale/): How I use AI to write ad copy for several brands: brand rules, data on what has worked, platform limits, automatic checks and a person's sign-off.
+- [Product feed fixes that lift Shopping and Performance Max ROAS](https://www.caithomas.com/insights/product-feed-fixes-shopping-performance-max/): How the product feed drives Shopping and Performance Max: titles, identifiers, custom labels, bundles, and checking a feed before you switch.
+
 ## Selected results
 
 Client names stay private.

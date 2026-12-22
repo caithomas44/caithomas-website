@@ -1,7 +1,7 @@
 # caithomas.com
 
 Cai Thomas's personal site, https://www.caithomas.com/. One static page (`index.html`, `style.css`,
-`script.js`, `images/`), hosted on GitHub Pages from the `main` branch of this repo. It replaced the
+`script.js`, `images/`) plus articles in `insights/`, hosted on GitHub Pages from the `main` branch of this repo. It replaced the
 previous host in October 2026. GitHub Pages publishes every file in the repo, so keep nothing here
 that should not be public: old pages and unused images live in git history only.
 
@@ -76,6 +76,11 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   (Bing, which feeds ChatGPT search and Copilot, plus Yandex and others) that every page in the live
   `sitemap.xml`, plus `llms.txt`, changed. The key file at the site root proves ownership; keep it.
 - `sitemap.xml` lists every page; add new pages to it and update `lastmod` when content changes.
+- Articles (since 22 December 2026) live in `insights/<slug>/index.html`, each with `Article`, `FAQPage`,
+  `BreadcrumbList` and `Person` JSON-LD. To add one: copy an existing article, change the text and the
+  JSON-LD together (the Checks workflow fails if the FAQ structured data and the page differ), then add it
+  to `sitemap.xml` (IndexNow reads it), the Articles section of `index.html`, `llms.txt` and the other
+  articles' "Read next" lists. Results follow Cai's rules: percentages only, no client names.
 - Google Search Console: domain property `sc-domain:caithomas.com`. Bing Webmaster Tools: verified
   by the `msvalidate.01` meta tag.
 
