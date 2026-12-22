@@ -8,7 +8,7 @@
   const cv = document.querySelector('.stars');
   if (!cv) return;
   const cx = cv.getContext('2d');
-  let stars = [], w = 0, raf = 0;
+  let stars = [], w = 0, raf = 0, last = -1e9;
   const make = () => {
    if (innerWidth === w) return;
    w = innerWidth;
@@ -26,7 +26,8 @@
     cx.beginPath(); cx.arc(s.x * cv.width, s.y * cv.height, s.r, 0, 6.283); cx.fill();
    }
   };
-  const loop = t => { draw(t); raf = requestAnimationFrame(loop); };
+  // About 15 frames a second is plenty for a slow twinkle and saves phone battery.
+  const loop = t => { if (t - last >= 66) { draw(t); last = t; } raf = requestAnimationFrame(loop); };
   const start = () => { cancelAnimationFrame(raf); if (still.matches) draw(0); else raf = requestAnimationFrame(loop); };
   addEventListener('resize', make);
   still.addEventListener('change', start);
@@ -46,9 +47,9 @@
 
 // Consent, Google Tag Manager and click events.
 // Nothing that sets tracking cookies loads until the visitor presses "Accept all".
+// Only the home page has the cookie notice; once accepted there, every page loads Tag Manager.
 (function () {
   'use strict';
-  if (!document.getElementById('cookieConsent')) return;
   const GTM_ID = 'GTM-KKZ54J';
   const KEY = 'cookieConsent';
   window.dataLayer = window.dataLayer || [];
@@ -91,7 +92,7 @@
     window.dataLayer.push(obj);
   }
   document.addEventListener('click', function (e) {
-    const button = e.target.closest('button, .btn');
+    const button = e.target.closest('button');
     if (button && !button.classList.contains('cookie-btn')) {
       track({ event: 'button_click', button_text: button.textContent.trim(), button_class: button.className, button_type: button.tagName.toLowerCase() });
     }
@@ -107,19 +108,13 @@
       }
     }
   });
-  document.querySelectorAll('.dock a').forEach(function (navLink) {
-    navLink.addEventListener('click', function () {
-      track({ event: 'navigation_click', nav_text: this.textContent.trim(), nav_destination: this.getAttribute('href') });
-    });
-  });
-  document.querySelectorAll('.btn').forEach(function (cta) {
-    cta.addEventListener('click', function () {
-      track({ event: 'cta_click', cta_text: this.textContent.trim(), cta_type: this.classList.contains('btn-accent') ? 'primary' : 'ghost', cta_destination: this.href || 'no-link' });
-    });
-  });
+
+  const choice = readChoice();
+  if (choice === 'accepted') loadGTM();
 
   // The cookie notice
   const banner = document.getElementById('cookieConsent');
+  if (!banner) return;
   const accept = document.getElementById('cookieAccept');
   const reject = document.getElementById('cookieReject');
   const settings = document.getElementById('cookieSettings');
@@ -143,10 +138,7 @@
     if (wasLoaded) setTimeout(() => location.reload(), 350);
   });
   if (settings) settings.addEventListener('click', () => showBanner(true));
-
-  const choice = readChoice();
-  if (choice === 'accepted') loadGTM();
-  else if (choice !== 'rejected') setTimeout(() => showBanner(false), 500);
+  if (choice !== 'accepted' && choice !== 'rejected') setTimeout(() => showBanner(false), 500);
 })();
 
 // Email address, put together in the browser so it is not in the page source for scrapers.

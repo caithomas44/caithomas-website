@@ -18,9 +18,12 @@ jobs:
       - name: Wait for the published files to reach GitHub's CDN
         run: sleep 60
       - name: Submit the site's pages to IndexNow
+        # The page list is every <loc> in the live sitemap.xml, plus llms.txt, so a new page only needs adding to the sitemap.
         run: |
+          urls=$( { curl -sSf https://www.caithomas.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//'; echo https://www.caithomas.com/llms.txt; } | jq -R . | jq -cs .)
+          echo "Pages: $urls"
+          body=$(jq -cn --argjson urls "$urls" '{host:"www.caithomas.com",key:"832d0147c9213a347a7041bd3d0166b7",keyLocation:"https://www.caithomas.com/832d0147c9213a347a7041bd3d0166b7.txt",urlList:$urls}')
           code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
-            -H 'Content-Type: application/json; charset=utf-8' \
-            -d '{"host":"www.caithomas.com","key":"832d0147c9213a347a7041bd3d0166b7","keyLocation":"https://www.caithomas.com/832d0147c9213a347a7041bd3d0166b7.txt","urlList":["https://www.caithomas.com/","https://www.caithomas.com/privacy.html","https://www.caithomas.com/llms.txt"]}')
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
           echo "IndexNow answered HTTP $code"; cat response.txt
           case "$code" in 200|202) ;; *) exit 1 ;; esac

@@ -2,8 +2,8 @@
 
 Cai Thomas's personal site, https://www.caithomas.com/. One static page (`index.html`, `style.css`,
 `script.js`, `images/`), hosted on GitHub Pages from the `main` branch of this repo. It replaced the
-previous host in October 2026; `reference/live-2026-10-22.html` is the page as it was served on the
-day of the move, kept for comparison only (it is not published).
+previous host in October 2026. GitHub Pages publishes every file in the repo, so keep nothing here
+that should not be public: old pages and unused images live in git history only.
 
 ## Changing the site
 
@@ -32,8 +32,8 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   animation only, so the page is complete without scripts; `prefers-reduced-motion` turns all motion off.
 - `script.js` is loaded with `defer`, so nothing blocks rendering. It draws the stars, adds the
   mouse parallax and window glare, and runs the cookie notice, Google Tag Manager and its click
-  events, and the email link. On the privacy and 404 pages it only draws the stars: they have no
-  cookie notice and load no trackers.
+  events, and the email link. Only the home page has the cookie notice; once a visitor has accepted
+  there, every page loads Tag Manager.
 - **Consent.** Google Tag Manager is not in the HTML. `script.js` loads it only after the visitor
   presses "Accept all" (or on later visits once they have), with Google Consent Mode defaults set
   to denied before that. "Reject all" stores the refusal, deletes the trackers' first-party
@@ -50,11 +50,8 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
 - `images/social-share-2026-12.jpg` (1200×630) is the picture shown when the site is shared on LinkedIn,
   WhatsApp, Facebook or X. After changing it, re-scrape the page in LinkedIn's Post Inspector and
   Facebook's Sharing Debugger so they stop showing the old one.
-- `images/logos/` holds the client logos of the 23 October 2026 design. The current page names brands
-  as text and does not use them.
-- The headshot is served as `images/cai-thomas-headshot-480.webp` (480 px, shown at up to 240 px),
-  with `cai-thomas-headshot-480.jpg` as the fallback. The 800 px `cai-thomas-headshot.jpg` stays for
-  the structured data. Replace all three together.
+- The headshot is served as `images/cai-thomas-headshot-480.webp` (480 px, shown at up to 240 px).
+  The 800 px `cai-thomas-headshot.jpg` is for the structured data and the sitemap. Replace both together.
 - Analytics is Google Tag Manager container `GTM-KKZ54J` (account "Cai Thomas Online Marketing").
   Since version 14 (23 October 2026) it holds three tags: GA4 (G-VH8NCC8951), the Meta Pixel and
   Microsoft Clarity. Version 14 removed Google Optimize's anti-flicker snippet (it hid the whole
@@ -76,14 +73,17 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
 - `llms.txt` is a plain summary for AI tools, linked from the `<head>`. It repeats facts from the
   page, so update it when roles, results or clients change. It deliberately leaves out the email.
 - IndexNow: `.github/workflows/indexnow.yml` runs after every GitHub Pages build and tells IndexNow
-  (Bing, which feeds ChatGPT search and Copilot, plus Yandex and others) that the home page,
-  privacy page and `llms.txt` changed. The key file at the site root proves ownership; keep it.
-- `sitemap.xml` lists the home and privacy pages; update `lastmod` when content changes.
+  (Bing, which feeds ChatGPT search and Copilot, plus Yandex and others) that every page in the live
+  `sitemap.xml`, plus `llms.txt`, changed. The key file at the site root proves ownership; keep it.
+- `sitemap.xml` lists every page; add new pages to it and update `lastmod` when content changes.
 - Google Search Console: domain property `sc-domain:caithomas.com`. Bing Webmaster Tools: verified
   by the `msvalidate.01` meta tag.
 
 ## Checks before pushing
 
+- `python .github/check_site.py`, which the Checks workflow also runs on every push: no page
+  loads a tracker itself (only `script.js`, after consent), structured data is valid JSON, and every
+  FAQ question and answer in the structured data is on the page word for word.
 - Structured data: POST the page to https://validator.schema.org/validate (`html=` form field).
   It reported 0 errors and 0 warnings on 22 October 2026.
 - HTML: https://validator.w3.org/nu/?out=json with the page as the request body.
@@ -101,7 +101,7 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
 - The certificate is GitHub's (Let's Encrypt), first issued 22 October 2026 for both names and
   renewed by GitHub. It was only issued after the custom domain was cleared and set again once DNS
   pointed at GitHub; do the same if the certificate ever gets stuck.
-- The domain's DNS is in Cloudflare (Cai's own account, "Mail@caithomas.com's Account"), reached
+- The domain's DNS is in Cloudflare (Cai's own account), reached
   through the Cloudflare dashboard. The web records are DNS-only (grey cloud) so that GitHub can
   issue the certificate. Mail records (Google Workspace MX, SPF, the `mail` CNAME) are untouched.
 
@@ -153,10 +153,10 @@ Mail and DNS hardening, 23 October 2026 (Cai's choices):
 - MTA-STS: `mta-sts` CNAME → `caithomas44.github.io` serves the policy from the repo
   `caithomas44/caithomas-mta-sts`, and `_mta-sts` TXT `v=STSv1; id=20261023` announces it. The
   policy is in testing mode; that repo's README says how to move to enforcement.
-- TLS reporting: `_smtp._tls` TXT `v=TLSRPTv1; rua=mailto:mail@caithomas.com`. Expect a few
+- TLS reporting: `_smtp._tls` TXT `v=TLSRPTv1; rua=mailto:<Cai's address>`. Expect a few
   JSON reports a day.
 - CAA on `caithomas.com`: `0 issue "letsencrypt.org"` (GitHub Pages) and
-  `0 iodef "mailto:mail@caithomas.com"`. Cloudflare adds its own certificate authorities to the
+  `0 iodef "mailto:<Cai's address>"`. Cloudflare adds its own certificate authorities to the
   answers automatically while Universal SSL is on.
 - Removed `start` CNAME → `ghs.googlehosted.com` (Google's discontinued start page, a 404) and
   two `_acme-challenge` TXT records left over from an old certificate check.

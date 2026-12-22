@@ -1,0 +1,18 @@
+# Runs .github/check_site.py on every push: no page may load a tracker outside script.js's consent
+# code, structured data must be valid JSON, and FAQ structured data must match the page word for word.
+# GitHub Pages publishes regardless; a failure here means fix and push again.
+name: Checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 .github/check_site.py
