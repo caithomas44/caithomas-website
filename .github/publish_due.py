@@ -1,0 +1,67 @@
+"""Publishes queued articles whose date has come. Run each morning by .github/workflows/publish.yml:
+    python .github/publish_due.py <queue folder> <site folder> [YYYY-MM-DD]
+The queue is the `drafts` branch: insights/<slug>/index.html, one folder per article. An article is due when
+the date in its article:published_time is today or earlier and the site has no insights/<slug>/ yet.
+Each due article is copied in, then added to the home page's Articles section, sitemap.xml and llms.txt.
+The card and the llms.txt line are read from the article's own og:title, article:section and og:description."""
+import datetime
+import html
+import pathlib
+import re
+import shutil
+import sys
+
+queue, site = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+today = sys.argv[3] if len(sys.argv) > 3 else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+ICON = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>')
+
+
+def meta(source, name):
+    found = re.search(r'<meta (?:property|name)="%s" content="([^"]*)"' % re.escape(name), source)
+    if not found:
+        sys.exit(f'{name} is missing from a queued article')
+    return found.group(1)
+
+
+def edit(path, pattern, replacement):
+    """Replaces exactly one match, keeping the file's own line endings; stops if the place is not found."""
+    text = path.read_bytes().decode('utf-8')
+    newline = '\r\n' if '\r\n' in text else '\n'
+    text, count = re.subn(pattern, replacement, text.replace('\r\n', '\n'), count=1, flags=re.S)
+    if count != 1:
+        sys.exit(f'{path.name}: could not find where to add the article')
+    path.write_bytes(text.replace('\n', newline).encode('utf-8'))
+
+
+due = []
+for page in sorted(queue.glob('insights/*/index.html')):
+    source = page.read_text(encoding='utf-8')
+    date = meta(source, 'article:published_time')[:10]
+    if date <= today and not (site / 'insights' / page.parent.name).exists():
+        due.append((date, page.parent.name, source))
+
+for date, slug, source in sorted(due):
+    url = f'https://www.caithomas.com/insights/{slug}/'
+    if meta(source, 'og:url') != url:
+        sys.exit(f'{slug}: og:url does not match its folder')
+    title, badge, summary = meta(source, 'og:title'), meta(source, 'article:section'), meta(source, 'og:description')
+    shutil.copytree(queue / 'insights' / slug, site / 'insights' / slug)
+    card = (f'  <article class="glass project rise" aria-labelledby="a-{slug}">\n'
+            f'   <div class="project-top"><span class="area-icon" aria-hidden="true">{ICON}</span><span class="badge">{badge}</span></div>\n'
+            f'   <h3 id="a-{slug}">{title}</h3>\n'
+            f'   <p>{summary}</p>\n'
+            f'   <a class="btn btn-glass" href="/insights/{slug}/">Read the article</a>\n'
+            f'  </article>\n')
+    # Newest first, at the top of the home page's Articles grid.
+    edit(site / 'index.html', r'(<section class="stage section" id="articles".*?<div class="grid projects">\n)', lambda m: m.group(1) + card)
+    edit(site / 'index.html', r'("dateModified": ")[^"]*', lambda m: m.group(1) + date + 'T09:00:00+00:00')
+    edit(site / 'sitemap.xml', r'(<loc>https://www\.caithomas\.com/</loc>\s*<lastmod>)[^<]*', lambda m: m.group(1) + date)
+    edit(site / 'sitemap.xml', r'</urlset>', lambda m: f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
+         '    <changefreq>yearly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')
+    edit(site / 'llms.txt', r'(## Articles.*?)(\n\n## )',
+         lambda m: f'{m.group(1)}\n- [{html.unescape(title)}]({url}): {html.unescape(summary)}{m.group(2)}')
+    print(f'Published {slug} ({date})')
+
+if not due:
+    print('Nothing due')

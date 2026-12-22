@@ -1,4 +1,4 @@
-# Tells IndexNow (Bing, which feeds ChatGPT search and Copilot, plus Yandex, Seznam and others)
+# Tells IndexNow (Bing, which feeds Copilot, plus Naver, Seznam, Yandex and Yep)
 # that the site changed, every time GitHub Pages finishes publishing a push to main.
 # The key file 832d0147c9213a347a7041bd3d0166b7.txt at the site root proves the site owns the key.
 name: IndexNow

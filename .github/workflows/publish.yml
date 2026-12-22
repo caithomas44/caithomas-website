@@ -1,0 +1,71 @@
+# Publishes the next queued article each morning. The queue is the `drafts` branch (insights/<slug>/index.html);
+# an article goes live on the date in its own article:published_time. See .github/publish_due.py.
+# GitHub starts scheduled runs late, often by 10 to 30 minutes, so 09:07 lands between 9 and 10.
+# The time is UTC: in British Summer Time (late March to late October) change the hour to 8.
+name: Publish due articles
+
+on:
+  schedule:
+    - cron: '7 9 * * *'
+  workflow_dispatch:
+    inputs:
+      today:
+        description: 'Test only: pretend today is this date (YYYY-MM-DD)'
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency: publish
+
+defaults:
+  run:
+    shell: bash  # named so a failed command in a pipe stops the step
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: site
+      - uses: actions/checkout@v5
+        with:
+          ref: drafts
+          path: queue
+      - name: Add the articles that are due
+        id: add
+        env:
+          TODAY: ${{ inputs.today }}
+        run: |
+          python3 site/.github/publish_due.py queue site $TODAY | tee result.txt
+          python3 site/.github/check_site.py site
+          cd site
+          git add index.html sitemap.xml llms.txt insights
+          if git diff --cached --quiet; then echo "Nothing to publish"; exit 0; fi
+          git config user.name caithomas44
+          git config user.email 331791598+caithomas44@users.noreply.github.com
+          git commit -m "$(sed -n 's/^Published \(.*\) (.*/Publish article: \1/p' ../result.txt | paste -sd';' -)"
+          git push
+          echo "pages=$(sed -n 's/^Published \(.*\) (.*/\1/p' ../result.txt | paste -sd' ' -)" >> "$GITHUB_OUTPUT"
+      - name: Wait until each new article is live, then tell IndexNow
+        if: steps.add.outputs.pages != ''
+        env:
+          PAGES: ${{ steps.add.outputs.pages }}
+        run: |
+          # A push made by a workflow does not start other workflows, so the Pages build and IndexNow are started here.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || true
+          for slug in $PAGES; do
+            for try in $(seq 1 40); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.caithomas.com/insights/$slug/")
+              [ "$code" = 200 ] && break
+              sleep 15
+            done
+            echo "$slug answered HTTP $code"
+            [ "$code" = 200 ] || exit 1
+          done
+          gh workflow run indexnow.yml --repo "$GITHUB_REPOSITORY"

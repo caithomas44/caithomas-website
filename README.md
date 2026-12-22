@@ -73,7 +73,7 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
 - `llms.txt` is a plain summary for AI tools, linked from the `<head>`. It repeats facts from the
   page, so update it when roles, results or clients change. It deliberately leaves out the email.
 - IndexNow: `.github/workflows/indexnow.yml` runs after every GitHub Pages build and tells IndexNow
-  (Bing, which feeds ChatGPT search and Copilot, plus Yandex and others) that every page in the live
+  (Bing, which feeds Copilot, plus Naver, Seznam, Yandex and Yep; Google does not take part) that every page in the live
   `sitemap.xml`, plus `llms.txt`, changed. The key file at the site root proves ownership; keep it.
 - `sitemap.xml` lists every page; add new pages to it and update `lastmod` when content changes.
 - Articles (since 22 December 2026) live in `insights/<slug>/index.html`, each with `Article`, `FAQPage`,
@@ -81,6 +81,16 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   JSON-LD together (the Checks workflow fails if the FAQ structured data and the page differ), then add it
   to `sitemap.xml` (IndexNow reads it), the Articles section of `index.html`, `llms.txt` and the other
   articles' "Read next" lists. Results follow Cai's rules: percentages only, no client names.
+- Scheduled articles (since 22 December 2026): put the finished page on the `drafts` branch as
+  `insights/<slug>/index.html`, with the day it should go live in its `article:published_time`. The
+  Publish due articles workflow (`.github/workflows/publish.yml`, about 09:07 UTC each day; change the
+  hour to 8 during British Summer Time) runs `.github/publish_due.py`, which copies in every article
+  that is due and adds it to the home page's Articles section (newest first), `sitemap.xml` and
+  `llms.txt`. The home page card and the `llms.txt` line are the article's own `og:title`,
+  `article:section` and `og:description`. It then runs the checks, pushes, waits for the page to be
+  live and starts IndexNow. To hold an article, change its date or remove it from `drafts`; to edit
+  one before it goes out, edit it on `drafts`. The `drafts` branch is public on GitHub, but GitHub
+  Pages serves only `main`. Family history articles never name a person or give an address.
 - Google Search Console: domain property `sc-domain:caithomas.com`. Bing Webmaster Tools: verified
   by the `msvalidate.01` meta tag.
 
