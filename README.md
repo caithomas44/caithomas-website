@@ -85,8 +85,8 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   `insights/<slug>/index.html`, with the day it should go live in its `article:published_time`. The
   Publish due articles workflow (`.github/workflows/publish.yml`, about 09:07 UTC each day; change the
   hour to 8 during British Summer Time) runs `.github/publish_due.py`, which copies in every article
-  that is due and adds it to the home page's Articles section (newest first), `sitemap.xml` and
-  `llms.txt`. The home page card and the `llms.txt` line are the article's own `og:title`,
+  that is due and adds it to the articles page (`insights/index.html`, every article, newest first),
+  the home page's Articles section (which keeps only the newest three), `sitemap.xml` and `llms.txt`. The home page card and the `llms.txt` line are the article's own `og:title`,
   `article:section` and `og:description`. It then runs the checks, pushes, waits for the page to be
   live and starts IndexNow. To hold an article, change its date or remove it from `drafts`; to edit
   one before it goes out, edit it on `drafts`. The `drafts` branch is public on GitHub, but GitHub

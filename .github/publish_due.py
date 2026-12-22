@@ -2,7 +2,8 @@
     python .github/publish_due.py <queue folder> <site folder> [YYYY-MM-DD]
 The queue is the `drafts` branch: insights/<slug>/index.html, one folder per article. An article is due when
 the date in its article:published_time is today or earlier and the site has no insights/<slug>/ yet.
-Each due article is copied in, then added to the home page's Articles section, sitemap.xml and llms.txt.
+Each due article is copied in, then added to the articles page (insights/index.html), the home page's
+Articles section (which keeps the newest three), sitemap.xml and llms.txt.
 The card and the llms.txt line are read from the article's own og:title, article:section and og:description."""
 import datetime
 import html
@@ -47,16 +48,20 @@ for date, slug, source in sorted(due):
         sys.exit(f'{slug}: og:url does not match its folder')
     title, badge, summary = meta(source, 'og:title'), meta(source, 'article:section'), meta(source, 'og:description')
     shutil.copytree(queue / 'insights' / slug, site / 'insights' / slug)
-    card = (f'  <article class="glass project rise" aria-labelledby="a-{slug}">\n'
-            f'   <div class="project-top"><span class="area-icon" aria-hidden="true">{ICON}</span><span class="badge">{badge}</span></div>\n'
-            f'   <h3 id="a-{slug}">{title}</h3>\n'
-            f'   <p>{summary}</p>\n'
-            f'   <a class="btn btn-glass" href="/insights/{slug}/">Read the article</a>\n'
-            f'  </article>\n')
-    # Newest first, at the top of the home page's Articles grid.
-    edit(site / 'index.html', r'(<section class="stage section" id="articles".*?<div class="grid projects">\n)', lambda m: m.group(1) + card)
+    def card(level):
+        return (f'  <article class="glass project rise" aria-labelledby="a-{slug}">\n'
+                f'   <div class="project-top"><span class="area-icon" aria-hidden="true">{ICON}</span><span class="badge">{badge}</span></div>\n'
+                f'   <h{level} id="a-{slug}">{title}</h{level}>\n'
+                f'   <p>{summary}</p>\n'
+                f'   <a class="btn btn-glass" href="/insights/{slug}/">Read the article</a>\n'
+                f'  </article>\n')
+    # The articles page lists every article, newest first; the home page keeps only the newest three.
+    edit(site / 'insights' / 'index.html', r'(<div class="grid projects">\n)', lambda m: m.group(1) + card(2))
+    edit(site / 'index.html', r'(<section class="stage section" id="articles".*?<div class="grid projects">\n)(.*?)( </div>\n)',
+         lambda m: m.group(1) + ''.join(([card(3)] + re.findall(r'  <article .*?</article>\n', m.group(2), re.S))[:3]) + m.group(3))
     edit(site / 'index.html', r'("dateModified": ")[^"]*', lambda m: m.group(1) + date + 'T09:00:00+00:00')
-    edit(site / 'sitemap.xml', r'(<loc>https://www\.caithomas\.com/</loc>\s*<lastmod>)[^<]*', lambda m: m.group(1) + date)
+    for page in ('', 'insights/'):
+        edit(site / 'sitemap.xml', r'(<loc>https://www\.caithomas\.com/%s</loc>\s*<lastmod>)[^<]*' % page, lambda m: m.group(1) + date)
     edit(site / 'sitemap.xml', r'</urlset>', lambda m: f'  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n'
          '    <changefreq>yearly</changefreq>\n    <priority>0.7</priority>\n  </url>\n</urlset>')
     edit(site / 'llms.txt', r'(## Articles.*?)(\n\n## )',
