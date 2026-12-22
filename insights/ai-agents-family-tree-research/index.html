@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agents on a family tree, no invented ancestors — Cai Thomas</title>
+  <meta name="description" content="How I run Claude agents across a 2,083-person family tree: proof from records, member trees as leads, a change log, read-backs and polite fetching.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/ai-agents-family-tree-research/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/ai-agents-family-tree-research/">
+  <meta property="og:title" content="Using AI agents on a family tree without inventing ancestors">
+  <meta property="og:description" content="The rules that keep Claude agents honest on my 2,083-person tree: record proof, member trees as leads, a change log and polite fetching.">
+  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-28T09:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-28T09:00:00+00:00">
+  <meta property="article:section" content="Family history">
+  <meta property="article:tag" content="Genealogy">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Claude">
+  <meta property="article:tag" content="Genealogical Proof Standard">
+  <meta property="article:tag" content="Family history research">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/ai-agents-family-tree-research/#article",
+      "headline": "Using AI agents on a family tree without inventing ancestors",
+      "description": "Cai Thomas explains how he runs Claude agents across his 2,083-person family tree: proof from primary records, member trees as leads, a change log, read-backs and polite fetching.",
+      "url": "https://www.caithomas.com/insights/ai-agents-family-tree-research/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/ai-agents-family-tree-research/",
+      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "datePublished": "2026-12-28T09:00:00+00:00",
+      "dateModified": "2026-12-28T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Genealogy",
+        "AI agents",
+        "Claude",
+        "Genealogical Proof Standard",
+        "Family tree research"
+      ],
+      "articleSection": "Family history",
+      "keywords": [
+        "AI agents for genealogy",
+        "Family tree research",
+        "Genealogical Proof Standard",
+        "Claude",
+        "Primary records"
+      ],
+      "wordCount": 1217,
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://www.anthropic.com/claude"
+        },
+        {
+          "@type": "Thing",
+          "name": "Board for Certification of Genealogists",
+          "url": "https://bcgcertification.org/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Ethics and Standards: the Genealogical Proof Standard",
+          "url": "https://bcgcertification.org/ethics-standards",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Board for Certification of Genealogists"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How to approach family research",
+          "url": "https://www.irishgenealogy.ie/genealogical-research/how-to-start-your-family-history/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Irish Genealogy"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Help with family history research",
+          "url": "https://www.library.wales/catalogues-searching/help-to-search/family-history-help/help",
+          "publisher": {
+            "@type": "Organization",
+            "name": "National Library of Wales"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/ai-agents-family-tree-research/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can AI build my family tree for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can do much of the searching and checking, but it shouldn't decide on its own. Hold it to one rule: every fact must quote a primary record that names the person. Keep a log of every change, and decide removals yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are other members' family trees reliable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treat them as leads, never as evidence. They often copy each other, so one mistake appears in many trees. Use a tree to find where to look, then find and cite the record itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Genealogical Proof Standard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the Board for Certification of Genealogists' test for a sound conclusion: reasonably exhaustive research, complete and accurate citations, thorough analysis and correlation, resolution of conflicting evidence, and a soundly written conclusion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use automated tools on genealogy websites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only where a site's terms allow it. Some permit searching by hand only. Where automation is allowed, keep to one request at a time and stop as soon as the site refuses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an AI agent delete people from my tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Let it detach a person and list the evidence, then decide yourself. Detaching can be undone; deleting cannot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI do you use for family history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Claude, from Anthropic, run as teams of agents with written rules, a shared change log and a separate checking pass."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/ai-agents-family-tree-research/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cai Thomas",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Using AI agents on a family tree",
+          "item": "https://www.caithomas.com/insights/ai-agents-family-tree-research/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <span class="label">Family history</span>
+    <h1>Using AI agents on a family tree <span class="accent">without inventing ancestors</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 28 December 2026</p>
+
+    <h2>The short answer</h2>
+    <p>AI agents can check a family tree far faster than a person can, but only if they are held to the rule good genealogists already follow: nothing goes in unless a primary record proves it. Since September 2026 I have run teams of Claude agents across my own 2,083-person tree, and the rules below have mattered more than the model. This is my own research, not my day job.</p>
+
+    <h2>What is the proof rule?</h2>
+    <p>A person or a fact goes into the tree only when a record made at the time proves it: a census return, a parish register, a civil registration index, a probate calendar and so on. The Board for Certification of Genealogists sets this out as the Genealogical Proof Standard: reasonably exhaustive research, complete citations, thorough analysis, conflicts resolved, and a conclusion written down.</p>
+    <p>For agents I made it mechanical. Every finding has to quote the words in the source that carry the fact, and those words have to name the person plus at least one more thing: a date, a place, a relative, an occupation or a regiment. If an agent can't tell whether a record is about our man or a namesake, it records the find as uncertain and says why. A short honest record beats a long confident one.</p>
+
+    <h2>Why are other members' trees only leads?</h2>
+    <p>Other people's online trees are full of facts copied from other trees, and errors travel with them. An agent may read one to learn where to look, but then it must find the record itself and cite that, never the tree. More than 350 people in my tree had come in from other trees, or belonged to a different family altogether, and no record could prove any of them.</p>
+
+    <h2>How do you make every change undoable?</h2>
+    <p>Every change goes into a log: what changed, the full text it replaced, the source and the reasoning. Anything in the tree can be traced back to the record that justified it, and anything an agent got wrong can be put back.</p>
+    <ul>
+      <li><strong>Read the source immediately before the change.</strong> Not from memory, and not from an earlier session's notes. Pages move and transcriptions get corrected.</li>
+      <li><strong>Log mistakes as carefully as successes.</strong> A merge that kept the wrong value, a working file overwritten by a script and rebuilt from the log, claims that had to be withdrawn: all of it is written down.</li>
+      <li><strong>Check which person is on screen.</strong> Once, a baptism landed on the previous person's record because the page had not moved on. It sat so plausibly among her own facts that only the read-back caught it.</li>
+    </ul>
+
+    <h2>Why read back every save?</h2>
+    <p>Because a save that reports success is not proof that anything was saved. On Ancestry, my agents found three ways a change could vanish with no error on screen: a fact description over 1,024 characters, a description containing a backslash, and a place name the site's list of places did not recognise. Each looked saved and wasn't. So the rule is to reload, read every fact back, and compare it with what was meant to go in.</p>
+
+    <h2>How should agents treat volunteer record sites?</h2>
+    <p>Many of the best free record sites are run by charities and volunteers who give their data away. An agent that hammers them is a bad guest, and it gets everyone blocked. My rules:</p>
+    <ul>
+      <li><strong>One request at a time, spaced out.</strong> All the agents share one gateway that rate-limits each site.</li>
+      <li><strong>Stop the moment a site says no.</strong> When a site refuses a request or asks for a robot check, the gateway closes that site to every agent for hours. Nobody retries, and nobody attempts the check.</li>
+      <li><strong>Never go round a block.</strong> A refusal is the site owner's decision.</li>
+      <li><strong>Fetch a page once.</strong> The blocks I did hit came from my own request rate, re-fetching listings that had not changed since breakfast.</li>
+    </ul>
+
+    <h2>Who decides what gets removed?</h2>
+    <p>A person, not an agent. Agents never delete anyone. When someone doesn't belong, an agent detaches them from the family, lists them with the evidence, and I decide. Facts and sources can be removed when the evidence warrants it, with the old text kept in the log. Merges need the same care: on Ancestry the record you keep and the facts you keep can come from different sides of a merge, so every fact is read again afterwards.</p>
+
+    <h2>What is AI good at here, and what is it bad at?</h2>
+    <p>It is good at the patient work: reading thousands of index entries, working out a birth range from an age, spotting a man who married at twelve or a child born after his mother's burial, and keeping a perfect log. It is bad at restraint. Left alone, it will claim a relationship a record doesn't state, pick one of several namesakes because the dates nearly fit, read words from the next column of a badly scanned page, or call a record "the only one" without searching the whole range. A separate verification pass, checking each finding against its source, caught these in the first run. The rules are there so they don't recur.</p>
+
+    <h2>Questions, answered</h2>
+    <h3>Can AI build my family tree for me?</h3>
+    <p>It can do much of the searching and checking, but it shouldn't decide on its own. Hold it to one rule: every fact must quote a primary record that names the person. Keep a log of every change, and decide removals yourself.</p>
+    <h3>Are other members' family trees reliable?</h3>
+    <p>Treat them as leads, never as evidence. They often copy each other, so one mistake appears in many trees. Use a tree to find where to look, then find and cite the record itself.</p>
+    <h3>What is the Genealogical Proof Standard?</h3>
+    <p>It is the Board for Certification of Genealogists' test for a sound conclusion: reasonably exhaustive research, complete and accurate citations, thorough analysis and correlation, resolution of conflicting evidence, and a soundly written conclusion.</p>
+    <h3>Can I use automated tools on genealogy websites?</h3>
+    <p>Only where a site's terms allow it. Some permit searching by hand only. Where automation is allowed, keep to one request at a time and stop as soon as the site refuses.</p>
+    <h3>Should an AI agent delete people from my tree?</h3>
+    <p>No. Let it detach a person and list the evidence, then decide yourself. Detaching can be undone; deleting cannot.</p>
+    <h3>Which AI do you use for family history?</h3>
+    <p>Claude, from Anthropic, run as teams of agents with written rules, a shared change log and a separate checking pass.</p>
+
+    <h2>Sources and guides</h2>
+    <ul>
+      <li><a href="https://bcgcertification.org/ethics-standards" target="_blank" rel="noopener">Ethics and Standards: the Genealogical Proof Standard</a>, Board for Certification of Genealogists</li>
+      <li><a href="https://www.irishgenealogy.ie/genealogical-research/how-to-start-your-family-history/" target="_blank" rel="noopener">How to approach family research</a>, Irish Genealogy</li>
+      <li><a href="https://www.library.wales/catalogues-searching/help-to-search/family-history-help/help" target="_blank" rel="noopener">Help with family history research</a>, National Library of Wales</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/#projects">My family history research</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>More on my family history research</h2>
+    <p>The surnames I am tracing and the numbers behind this work are on my home page.</p>
+    <a class="btn btn-accent" href="/#projects">See the family history project</a>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

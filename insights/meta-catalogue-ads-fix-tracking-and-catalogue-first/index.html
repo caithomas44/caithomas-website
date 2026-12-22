@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta catalogue ads: fix tracking and catalogue first — Cai Thomas</title>
+  <meta name="description" content="Before changing creative on Meta catalogue ads, fix the pixel, the Conversions API, catalogue match rate and product sets. How Cai Thomas checks each.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">
+  <meta property="og:title" content="Meta catalogue ads: fix the tracking and the catalogue before the creative">
+  <meta property="og:description" content="Why Meta catalogue ads need clean data first: product IDs that match the catalogue, deduplicated events, match rate, and product sets you've counted.">
+  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-27T09:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-27T09:00:00+00:00">
+  <meta property="article:section" content="Ecommerce ads">
+  <meta property="article:tag" content="Meta catalogue ads">
+  <meta property="article:tag" content="Advantage+ catalogue ads">
+  <meta property="article:tag" content="Meta Pixel">
+  <meta property="article:tag" content="Meta Conversions API">
+  <meta property="article:tag" content="Catalogue match rate">
+  <meta property="article:tag" content="Product sets">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/#article",
+      "headline": "Meta catalogue ads: fix the tracking and the catalogue before the creative",
+      "description": "Before changing creative on Meta catalogue ads, Cai Thomas fixes the tracking and the catalogue: pixel and Conversions API events whose product IDs match the catalogue, deduplication, catalogue match rate, and product sets built from filters and counted.",
+      "url": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/",
+      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "datePublished": "2026-12-27T09:00:00+00:00",
+      "dateModified": "2026-12-27T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Meta ads showing product media",
+        "Advantage+ catalogue ads",
+        "Meta Pixel",
+        "Meta Conversions API",
+        "Catalogue match rate",
+        "Product sets"
+      ],
+      "articleSection": "Ecommerce ads",
+      "keywords": [
+        "Meta catalogue ads",
+        "Advantage+ catalogue ads",
+        "Meta Pixel",
+        "Meta Conversions API",
+        "Catalogue match rate",
+        "Product sets"
+      ],
+      "wordCount": 1494,
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Meta Commerce Manager",
+          "url": "https://www.facebook.com/business/tools/commerce-manager"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Pixel",
+          "url": "https://www.facebook.com/business/tools/meta-pixel"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Conversions API",
+          "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Ads Manager",
+          "url": "https://www.facebook.com/business/tools/ads-manager"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Troubleshoot catalogue match rate issues",
+          "url": "https://www.facebook.com/business/help/644889989181423",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta Business Help Centre"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Meta Pixel for Advantage+ Catalog Ads",
+          "url": "https://developers.facebook.com/documentation/meta-pixel/get-started/advantage-catalog-ads",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Handling Duplicate Pixel and Conversions API Events",
+          "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How to create and edit product sets in your catalogue",
+          "url": "https://www.facebook.com/business/help/620275848114281",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta Business Help Centre"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How to fix products from your catalogue not appearing in your ads or shop",
+          "url": "https://www.facebook.com/business/help/1168881033546362",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta Business Help Centre"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are Meta catalogue ads called now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meta now calls them ads showing product media. They were previously called Advantage+ catalogue ads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good catalogue match rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meta recommends keeping it above 75%, and ideally above 90%. It is the share of product IDs in your site's events that match products in your catalogue, shown for the last 28 days with a 48-hour delay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my catalogue match rate low?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because the product IDs in your events don't exactly match the IDs in your catalogue, for example variant IDs against SKUs. Also check the parameter is spelled content_ids, and that the products haven't been deleted from the catalogue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which events do Meta catalogue ads need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ViewContent, AddToCart and Purchase, each with content_ids or contents that match the IDs in your catalogue. Purchase also needs value and currency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop Meta counting a sale twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the same event name and the same event ID from the Pixel and the Conversions API. Meta deduplicates copies that arrive within 48 hours of the first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should product sets use filters or lists of products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filters. A filtered set updates as products meet or stop meeting its criteria, so it follows your feed. A list of product IDs goes out of date as stock changes."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cai Thomas",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Meta catalogue ads: fix the tracking and the catalogue first",
+          "item": "https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <span class="label">Ecommerce ads</span>
+    <h1>Meta catalogue ads: fix the tracking and the catalogue <span class="accent">before the creative</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 27 December 2026</p>
+
+    <h2>The short answer</h2>
+    <p>Meta's catalogue ads choose which products to show each person from what your site tells Meta they viewed, added to basket and bought. If those events carry product IDs your catalogue doesn't recognise, or count sales twice, Meta learns from bad data, and new creative won't fix that. Fix the tracking and the catalogue first, then test creative.</p>
+    <p>Tracking fixes and catalogue work were behind 77% higher return on paid social than the beauty industry benchmark, across three beauty brands I've worked with at We Are Crank.</p>
+
+    <h2>Why fix tracking and the catalogue before creative?</h2>
+    <p>Meta now calls these "ads showing product media"; most people still know them as Advantage+ catalogue ads. Either way, they work by matching. Each event from your site names the products involved, and Meta looks those up in your catalogue. A match lets Meta show someone the product they looked at, or ones like those they bought. No match, and the event teaches Meta nothing about products.</p>
+    <p>If a quarter of purchases can't be tied to a product, or every sale is counted twice, a creative test measures the tracking, not the creative.</p>
+
+    <h2>Which events does Meta need from the site?</h2>
+    <ul>
+      <li><strong>ViewContent, AddToCart and Purchase.</strong> Meta lists all three as required for catalogue ads.</li>
+      <li><strong>Product IDs on each one,</strong> in <code>content_ids</code> or <code>contents</code>, matching the IDs in your catalogue exactly.</li>
+      <li><strong>Value and currency on Purchase.</strong> Meta requires both.</li>
+      <li><strong>Every product on pages that show several,</strong> such as the basket or checkout, not just the first.</li>
+    </ul>
+    <p>The commonest fault I find is two systems using different IDs: the site sends one kind, such as a variant ID, while the catalogue holds another, such as the SKU. Every event arrives, and almost none match. The fix is one ID, used in the feed, the pixel and the server events.</p>
+    <p>Small faults matter too. The parameter is <code>content_ids</code>, with an "s", even for one product. And if you send <code>content_type</code>, it must say <code>product</code> for product IDs and <code>product_group</code> for group IDs.</p>
+
+    <h2>How do the Pixel and Conversions API work together?</h2>
+    <p>Meta recommends running the Conversions API alongside the Pixel, so events blocked in the browser still arrive from your server. That only helps if Meta can tell two copies of one sale from two sales:</p>
+    <ul>
+      <li><strong>The same event ID on both.</strong> The Pixel's <code>eventID</code> must match the server's <code>event_id</code>.</li>
+      <li><strong>The same event name on both:</strong> Purchase in the browser, Purchase from the server.</li>
+      <li><strong>Within 48 hours.</strong> Meta only deduplicates copies that arrive within 48 hours of the first.</li>
+      <li><strong>The same product IDs and value.</strong> Meta generally keeps the copy it receives first, so both copies must be right.</li>
+    </ul>
+    <p>Then check Events Manager: each optimised event arriving from browser and server, deduplication working, and none silent for a day. I cover server-side tracking more fully in <a href="/insights/why-ad-platforms-under-count-sales/">why Meta and Google under-count your sales</a>.</p>
+
+    <h2>What is catalogue match rate, and what should it be?</h2>
+    <p>Catalogue match rate is the share of product IDs in your site's events that match products in your catalogue. Meta recommends keeping it above 75%, and ideally above 90%. It's in Commerce Manager, on the Events tab, with an issues report you can download.</p>
+    <ul>
+      <li><strong>It lags.</strong> Meta shows the last 28 days with a 48-hour delay, so a fix takes two days to start showing and four weeks before the whole window is clean.</li>
+      <li><strong>It counts differently from Events Manager,</strong> which shows every event Meta received. Commerce Manager shows only those it could match to the catalogue, so some gap is normal.</li>
+      <li><strong>The issues say why it's low:</strong> content IDs missing, invalid, or pointing at products deleted from the catalogue.</li>
+    </ul>
+    <p>Below 90%, I treat it as a fault to fix.</p>
+
+    <h2>What should I check in the catalogue itself?</h2>
+    <ul>
+      <li><strong>Products that can't appear.</strong> In Commerce Manager, filter the catalogue's products by status and issue. Policy rejections, hidden products and image errors keep products out of ads, and Ads Manager can show "Items invalid" in its Delivery column.</li>
+      <li><strong>Stock.</strong> Out-of-stock products don't appear in ads, so a set that's mostly out of stock has little left to show.</li>
+      <li><strong>Freshness.</strong> I flag a feed Meta hasn't fetched in 24 hours, or one with more than 5% of products rejected.</li>
+      <li><strong>Images.</strong> Meta only notices a changed image when its link changes, so a replacement needs a new address in the feed.</li>
+    </ul>
+
+    <h2>How should product sets be built?</h2>
+    <p>From filters on product details, never from lists of product IDs. Meta's filters are dynamic: products join and leave a set as they meet the criteria, so a filtered set follows the feed as stock changes.</p>
+    <p>I make one set for every category, sub-category and brand, then choose which deserve an ad set of their own. Meta's "contains" filter doesn't match the way you'd expect, so I carry the category path in custom labels and match it exactly, as I explain in <a href="/insights/product-feed-fixes-shopping-performance-max/">product feed fixes that lift Shopping and Performance Max ROAS</a>.</p>
+    <p>One setting to watch: Commerce Manager can add recommended products to a set, meaning bestsellers and products with recent conversions, even when they don't match its filters. Fine for a broad set; wrong for one meant to hold a single category.</p>
+
+    <h2>How do I check that product sets hold the right products?</h2>
+    <p>Before building an ad set on a product set, compare two numbers: how many products Meta says the set holds, and how many the feed says it should. Commerce Manager shows a set's size as you build it.</p>
+    <ul>
+      <li><strong>Too many</strong> usually means a filter is catching the level above: the whole category instead of one sub-category.</li>
+      <li><strong>Too few</strong> usually means labels are missing from some products, or Meta hasn't yet fetched a feed that carries them.</li>
+      <li><strong>Mostly out of stock,</strong> with fewer than four products in stock or over half out, means the set needs widening or pausing.</li>
+    </ul>
+    <p>I count again after any feed change, because a renamed category or a dropped label can quietly empty a set.</p>
+
+    <h2>When is it time to change the creative?</h2>
+    <p>When the match rate is above 90%, deduplication works, purchases carry the right value and every set has been counted. Product results can then be trusted too: products with spend and no purchases can be excluded through the product set, and products that sell well on little spend can get a set of their own. Creative tests run on that base measure the creative.</p>
+
+    <h2>Questions, answered</h2>
+    <h3>What are Meta catalogue ads called now?</h3>
+    <p>Meta now calls them ads showing product media. They were previously called Advantage+ catalogue ads.</p>
+    <h3>What is a good catalogue match rate?</h3>
+    <p>Meta recommends keeping it above 75%, and ideally above 90%. It is the share of product IDs in your site's events that match products in your catalogue, shown for the last 28 days with a 48-hour delay.</p>
+    <h3>Why is my catalogue match rate low?</h3>
+    <p>Usually because the product IDs in your events don't exactly match the IDs in your catalogue, for example variant IDs against SKUs. Also check the parameter is spelled content_ids, and that the products haven't been deleted from the catalogue.</p>
+    <h3>Which events do Meta catalogue ads need?</h3>
+    <p>ViewContent, AddToCart and Purchase, each with content_ids or contents that match the IDs in your catalogue. Purchase also needs value and currency.</p>
+    <h3>How do I stop Meta counting a sale twice?</h3>
+    <p>Send the same event name and the same event ID from the Pixel and the Conversions API. Meta deduplicates copies that arrive within 48 hours of the first.</p>
+    <h3>Should product sets use filters or lists of products?</h3>
+    <p>Filters. A filtered set updates as products meet or stop meeting its criteria, so it follows your feed. A list of product IDs goes out of date as stock changes.</p>
+
+    <h2>Official guidance</h2>
+    <ul>
+      <li><a href="https://www.facebook.com/business/help/644889989181423" target="_blank" rel="noopener">Troubleshoot catalogue match rate issues</a>, Meta Business Help Centre</li>
+      <li><a href="https://developers.facebook.com/documentation/meta-pixel/get-started/advantage-catalog-ads" target="_blank" rel="noopener">Meta Pixel for Advantage+ Catalog Ads</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">Handling Duplicate Pixel and Conversions API Events</a>, Meta for Developers</li>
+      <li><a href="https://www.facebook.com/business/help/620275848114281" target="_blank" rel="noopener">How to create and edit product sets in your catalogue</a>, Meta Business Help Centre</li>
+      <li><a href="https://www.facebook.com/business/help/1168881033546362" target="_blank" rel="noopener">How to fix products from your catalogue not appearing in your ads or shop</a>, Meta Business Help Centre</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+      <li><a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts</a></li>
+      <li><a href="/insights/weekly-paid-media-optimisation-check/">A weekly paid media check that ends in decisions, not a report</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want your catalogue ads on clean data?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>
