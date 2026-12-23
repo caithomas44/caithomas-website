@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make your site readable by AI answer engines — Cai Thomas</title>
+  <meta name="description" content="How to make a site easy for search engines and AI answer engines to read: plain HTML, structured data, llms.txt, IndexNow and their limits. By Cai Thomas.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/">
+  <meta property="og:title" content="Making your site readable by search engines and AI answer engines">
+  <meta property="og:description" content="How I made my site easy for search engines and AI answer engines to read: plain HTML, structured data, llms.txt, IndexNow, and where each stops helping.">
+  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-23T09:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-23T09:00:00+00:00">
+  <meta property="article:section" content="SEO and AI search">
+  <meta property="article:tag" content="AI search">
+  <meta property="article:tag" content="Structured data">
+  <meta property="article:tag" content="llms.txt">
+  <meta property="article:tag" content="IndexNow">
+  <meta property="article:tag" content="Google AI Overviews">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/#article",
+      "headline": "Making your site readable by search engines and AI answer engines",
+      "description": "Cai Thomas explains how he made his own site easy for search engines and AI answer engines to read: plain HTML, structured data, an FAQ, llms.txt and IndexNow, and where official guidance says each one stops helping.",
+      "url": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/",
+      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "datePublished": "2026-12-23T09:00:00+00:00",
+      "dateModified": "2026-12-23T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI search",
+        "Search engine optimisation",
+        "Structured data",
+        "Schema.org",
+        "llms.txt",
+        "IndexNow",
+        "Google AI Overviews",
+        "Microsoft Copilot"
+      ],
+      "articleSection": "SEO and AI search",
+      "keywords": [
+        "AI search",
+        "Structured data",
+        "llms.txt",
+        "IndexNow",
+        "Google AI Overviews"
+      ],
+      "wordCount": 1488,
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Schema.org",
+          "url": "https://schema.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Search Console",
+          "url": "https://search.google.com/search-console/about"
+        },
+        {
+          "@type": "Thing",
+          "name": "Bing Webmaster Tools",
+          "url": "https://www.bing.com/webmasters/about"
+        },
+        {
+          "@type": "Thing",
+          "name": "IndexNow",
+          "url": "https://www.indexnow.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "llms.txt",
+          "url": "https://llmstxt.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "GitHub Pages",
+          "url": "https://pages.github.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Optimizing your website for generative AI features on Google Search",
+          "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Search Central"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Latest documentation updates",
+          "url": "https://developers.google.com/search/updates",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Search Central"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "The /llms.txt file",
+          "url": "https://llmstxt.org/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "llmstxt.org"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "IndexNow",
+          "url": "https://www.indexnow.org/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "IndexNow.org"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Introducing AI Performance in Bing Webmaster Tools Public Preview",
+          "url": "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Bing Webmaster Blog"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need llms.txt to appear in AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. llms.txt is a proposal, not a standard, and Google says Google Search doesn't use it. Some other AI tools may read it. If you add one, keep it short, accurate and in step with your pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does FAQ markup still get rich results in Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google stopped showing FAQ rich results in Search from 7 May 2026, after limiting them to well-known government and health sites in 2023. FAQ markup can still help machines read a page's questions and answers, but it won't change how your listing looks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Google need special markup for AI Overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google says structured data isn't required for its AI features and there is no special markup to add. To appear as a supporting link, a page must be indexed and eligible to show in Google Search with a snippet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Google use IndexNow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. IndexNow is supported by Microsoft Bing, Naver, Seznam.cz, Yandex and Yep. For Google, use Search Console: submit a sitemap and request indexing for new pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What structured data should a personal site have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Person with a fixed @id, a WebSite, and a ProfilePage for the home page. Each article should be an Article whose author points to that same Person. Repeat only facts that are on the page, and validate every page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will any of this improve rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on its own, and Cai Thomas hasn't measured a ranking or traffic change from it. It makes a site easier for search engines and AI tools to fetch, read and attribute correctly. What they choose to show still depends on the content."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cai Thomas",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Making your site readable by AI answer engines",
+          "item": "https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <span class="label"><a href="/insights/">Articles</a> / SEO and AI search</span>
+    <h1>Making your site readable by search engines <span class="accent">and AI answer engines</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 23 December 2026</p>
+
+    <h2>The short answer</h2>
+    <p>Put everything that matters in plain HTML, describe it in structured data that matches the page word for word, and tell search engines when it changes. There is no special trick for AI answer engines. ChatGPT search, Copilot, Perplexity and Google's AI Overviews all start from pages they can fetch, read and trust.</p>
+    <p>Below is what I did on this site, caithomas.com, and where the official guidance says each piece stops helping. I haven't measured any change in rankings or traffic from it, so this is a method, not a result.</p>
+
+    <h2>What do AI answer engines need from a page?</h2>
+    <p>Mostly what search engines need. Google says that to appear as a supporting link in AI Overviews or AI Mode, a page must be indexed and eligible to show in Google Search with a snippet. It also says structured data isn't required for its AI features, and there is no special markup to add. Other answer engines differ in detail, but each has to fetch and read the page first. So the basics come first:</p>
+    <ul>
+      <li><strong>Text in the HTML.</strong> Every word is in the page source. The animations are CSS only, so the page is complete with JavaScript off, and a crawler that doesn't run scripts sees what you see.</li>
+      <li><strong>One address per page.</strong> Every page in the sitemap sets a canonical link, so a copy with tracking parameters on the end still points to one address.</li>
+      <li><strong>Snippets allowed.</strong> The robots meta tag allows full-length snippets and large image previews. A page that blocks snippets can't be quoted.</li>
+      <li><strong>Crawlers allowed.</strong> robots.txt lets every crawler in and points to the sitemap. If you block a crawler, the tool behind it can't read your pages.</li>
+      <li><strong>Clear headings.</strong> Each article opens with a short answer, and each section heading is the question it answers. axe, an accessibility checker, found no WCAG 2.2 AA violations on the site's main pages. Headings, labels and alt text that work for screen readers work for machines too.</li>
+    </ul>
+
+    <h2>How do I tell machines who I am?</h2>
+    <p>With structured data: a block of JSON-LD in each page that says, in schema.org's vocabulary, what the page is and who it is about. The home page holds a ProfilePage, a WebSite and a Person, and the Person has a fixed identifier, <code>https://www.caithomas.com/#person</code>. Every article names that same identifier as its author, so search engines and AI tools can join the pages to one person rather than guess. It links to my LinkedIn, Instagram and Crunchbase profiles, and the page's links to LinkedIn and Instagram carry <code>rel="me"</code>.</p>
+    <p>The structured data only repeats what the page says. If my job title changes on the page, it changes in the JSON-LD the same day. Some things stay out on purpose: my email address isn't in the page source, the structured data or the summary file described below.</p>
+    <p>I check every page at validator.schema.org, Schema.org's own validator. It reports 0 errors and 0 warnings.</p>
+
+    <h2>Is FAQ markup still worth adding?</h2>
+    <p>Not for Google's search results. Google limited FAQ rich results to well-known government and health sites in August 2023, and stopped showing them in Search altogether from 7 May 2026.</p>
+    <p>I keep it for a different reason. A visible FAQ, with questions people actually ask and short answers, is easy for any machine to lift and quote, and the FAQPage markup labels each question and answer clearly. Two rules make it useful:</p>
+    <ul>
+      <li><strong>Word for word.</strong> The questions and answers in the markup match the visible FAQ exactly. Markup that says something the page doesn't is worse than none.</li>
+      <li><strong>Each answer stands alone.</strong> The home page's answers repeat my name rather than saying "he", so an answer still makes sense when it is quoted without the question around it.</li>
+    </ul>
+
+    <h2>Does llms.txt help?</h2>
+    <p>Perhaps, for some tools. llms.txt is a proposal, published at llmstxt.org, for a plain Markdown file that summarises a site for language models. Mine gives my role, experience, articles, career and links, and the home page points to it from its <code>&lt;head&gt;</code>. It says the website is the source of truth.</p>
+    <p>Google says Google Search doesn't use llms.txt, and that it won't help or hurt your visibility there. It costs little to keep, so I keep it, and I update it whenever the facts on the site change. If you can't keep one accurate, skip it: a stale summary is worse than none.</p>
+
+    <h2>How do search engines hear about changes?</h2>
+    <p>Two ways on this site:</p>
+    <ul>
+      <li><strong>Google.</strong> The site is a domain property in Search Console. When I add a page, I add it to sitemap.xml, resubmit the sitemap and use Request Indexing on the new address.</li>
+      <li><strong>IndexNow.</strong> After every GitHub Pages build, a GitHub Actions workflow reads every URL in the live sitemap, adds llms.txt and sends the list to IndexNow. A key file at the site root proves the site is mine.</li>
+    </ul>
+    <p>IndexNow is backed by Microsoft Bing, Naver, Seznam.cz, Yandex and Yep. Google doesn't take part, which is why Search Console still matters. Bing says IndexNow helps AI systems use the latest version of a page, and a new report in Bing Webmaster Tools shows how often pages are cited in Microsoft Copilot and Bing's AI summaries. I've seen it said that ChatGPT search draws on Bing too, but I haven't found OpenAI saying so, so I don't count on it.</p>
+
+    <h2>What about link previews?</h2>
+    <p>Open Graph tags give LinkedIn, Facebook, WhatsApp and X a title, a description and a 1200 × 630 image for each page. Facebook and LinkedIn cache that image by its address, so when I change the share image I give it a new filename. Overwriting the old file can leave the old picture showing.</p>
+
+    <h2>How do I stop it drifting?</h2>
+    <p>Markup goes stale quietly, so a check runs on every push to the site's repository. It fails if any structured data isn't valid JSON, or if any FAQ question or answer in the structured data isn't on the page word for word. The same check also fails if a page loads a tracker outside the consent code.</p>
+    <p>Before publishing a page I run that check by hand, validate the page at validator.schema.org and read it with scripts turned off.</p>
+
+    <h2>Questions, answered</h2>
+    <h3>Do I need llms.txt to appear in AI answers?</h3>
+    <p>No. llms.txt is a proposal, not a standard, and Google says Google Search doesn't use it. Some other AI tools may read it. If you add one, keep it short, accurate and in step with your pages.</p>
+    <h3>Does FAQ markup still get rich results in Google?</h3>
+    <p>No. Google stopped showing FAQ rich results in Search from 7 May 2026, after limiting them to well-known government and health sites in 2023. FAQ markup can still help machines read a page's questions and answers, but it won't change how your listing looks.</p>
+    <h3>Does Google need special markup for AI Overviews?</h3>
+    <p>No. Google says structured data isn't required for its AI features and there is no special markup to add. To appear as a supporting link, a page must be indexed and eligible to show in Google Search with a snippet.</p>
+    <h3>Does Google use IndexNow?</h3>
+    <p>No. IndexNow is supported by Microsoft Bing, Naver, Seznam.cz, Yandex and Yep. For Google, use Search Console: submit a sitemap and request indexing for new pages.</p>
+    <h3>What structured data should a personal site have?</h3>
+    <p>A Person with a fixed @id, a WebSite, and a ProfilePage for the home page. Each article should be an Article whose author points to that same Person. Repeat only facts that are on the page, and validate every page.</p>
+    <h3>Will any of this improve rankings?</h3>
+    <p>Not on its own, and Cai Thomas hasn't measured a ranking or traffic change from it. It makes a site easier for search engines and AI tools to fetch, read and attribute correctly. What they choose to show still depends on the content.</p>
+
+    <h2>Official guidance</h2>
+    <ul>
+      <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Optimizing your website for generative AI features on Google Search</a>, Google Search Central</li>
+      <li><a href="https://developers.google.com/search/updates" target="_blank" rel="noopener">Latest documentation updates</a>, Google Search Central</li>
+      <li><a href="https://llmstxt.org/" target="_blank" rel="noopener">The /llms.txt file</a>, llmstxt.org</li>
+      <li><a href="https://www.indexnow.org/" target="_blank" rel="noopener">IndexNow</a>, IndexNow.org</li>
+      <li><a href="https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/" target="_blank" rel="noopener">Introducing AI Performance in Bing Webmaster Tools Public Preview</a>, Bing Webmaster Blog</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI tools to read your site properly?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

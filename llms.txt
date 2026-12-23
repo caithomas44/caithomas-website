@@ -28,6 +28,7 @@ By Cai Thomas, from his own work.
 - [Why Meta and Google under-count your sales, and how to fix it](https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/): Why ad platforms report fewer sales than your shop, and how I check and fix tracking: server-side events, enhanced conversions and Consent Mode v2.
 - [Using AI to write ad copy for many brands without breaking the rules](https://www.caithomas.com/insights/ai-ad-copy-at-scale/): How I use AI to write ad copy for several brands: brand rules, data on what has worked, platform limits, automatic checks and a person's sign-off.
 - [Product feed fixes that lift Shopping and Performance Max ROAS](https://www.caithomas.com/insights/product-feed-fixes-shopping-performance-max/): How the product feed drives Shopping and Performance Max: titles, identifiers, custom labels, bundles, and checking a feed before you switch.
+- [Making your site readable by search engines and AI answer engines](https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/): How I made my site easy for search engines and AI answer engines to read: plain HTML, structured data, llms.txt, IndexNow, and where each stops helping.
 
 ## Selected results
 
