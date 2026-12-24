@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent-first GA4, Meta Pixel and Clarity — Cai Thomas</title>
+  <meta name="description" content="How to load GA4, Meta Pixel and Microsoft Clarity through Google Tag Manager only after a visitor accepts, and prove nothing fires before. By Cai Thomas.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/">
+  <meta property="og:title" content="Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts">
+  <meta property="og:description" content="How I load GA4, the Meta Pixel and Clarity through Tag Manager only after a visitor accepts, why I chose basic consent mode, and how I prove it.">
+  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-24T09:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-24T09:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Cookie consent">
+  <meta property="article:tag" content="Consent Mode v2">
+  <meta property="article:tag" content="Google Tag Manager">
+  <meta property="article:tag" content="Meta Pixel">
+  <meta property="article:tag" content="Microsoft Clarity">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/#article",
+      "headline": "Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts",
+      "description": "Cai Thomas explains how his site loads GA4, the Meta Pixel and Microsoft Clarity through Google Tag Manager only after a visitor accepts, the trade-off against Google's advanced consent mode, and how he proves nothing fires before a choice.",
+      "url": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/",
+      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "datePublished": "2026-12-24T09:00:00+00:00",
+      "dateModified": "2026-12-24T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Cookie consent",
+        "Google Consent Mode",
+        "Google Tag Manager",
+        "Google Analytics 4",
+        "Meta Pixel",
+        "Microsoft Clarity",
+        "Privacy and Electronic Communications Regulations"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Cookie consent",
+        "Consent Mode v2",
+        "Google Tag Manager",
+        "Meta Pixel",
+        "Microsoft Clarity"
+      ],
+      "wordCount": 1494,
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Analytics 4",
+          "url": "https://marketingplatform.google.com/about/analytics/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Pixel",
+          "url": "https://www.facebook.com/business/tools/meta-pixel"
+        },
+        {
+          "@type": "Thing",
+          "name": "Microsoft Clarity",
+          "url": "https://clarity.microsoft.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Commissioner's Office",
+          "url": "https://ico.org.uk/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Consent mode overview",
+          "url": "https://developers.google.com/tag-platform/security/concepts/consent-mode",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How do the rules apply to online advertising?",
+          "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-the-rules-apply-to-online-advertising/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Information Commissioner's Office"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "What are the exceptions?",
+          "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Information Commissioner's Office"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Support for Google Consent Mode (GCM) in Clarity",
+          "url": "https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-gcm",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Microsoft Learn"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "General Data Protection Regulation",
+          "url": "https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I load Google Tag Manager before consent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can, if every tag inside it respects the visitor's choice. Loading Tag Manager only after the visitor accepts is simpler to prove: if Tag Manager hasn't loaded, none of its tags can have fired."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between basic and advanced consent mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In basic consent mode, Google's tags don't load until the visitor makes a choice, so nothing reaches Google before then. In advanced consent mode, the tags load straight away with consent denied and send measurements without cookies, which Google uses to model conversions in more detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Microsoft Clarity work with Google consent mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Microsoft says Clarity reads Google consent mode's ad_storage and analytics_storage signals by itself. Since 31 October 2025 Clarity has needed a consent signal for visits from the UK, EEA and Switzerland, and without one it collects only cookieless data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do analytics cookies still need consent in the UK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually. The Data (Use and Access) Act 2025 added a narrow exception for analytics used only to improve your own site, with clear information and a simple, free way to object. It doesn't cover advertising or tracking people. Cai Thomas asks for consent for all three tags anyway."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check that nothing fires before consent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the site in a fresh browser profile with the Network tab open, filtered for Tag Manager, Google Analytics, Meta and Clarity. There should be no requests before a choice or after Reject all. After Accept all, Tag Manager should load on every page."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Cai Thomas",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Consent-first analytics with GA4, Meta Pixel and Clarity",
+          "item": "https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <span class="label"><a href="/insights/">Articles</a> / Tracking</span>
+    <h1>Consent-first analytics: GA4, Meta Pixel and Clarity <span class="accent">only after a visitor accepts</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 24 December 2026</p>
+
+    <h2>The short answer</h2>
+    <p>Keep Google Tag Manager out of your HTML. Load it from your own script only after the visitor presses Accept, and put GA4, the Meta Pixel and Microsoft Clarity inside it. Then prove it: in a fresh browser, nothing should reach Google, Meta or Microsoft before a choice or after a refusal.</p>
+    <p>That is how this site, caithomas.com, works. Below are the set-up, the trade-off and the checks.</p>
+
+    <h2>What does consent-first mean here?</h2>
+    <p>Nothing that tracks a visitor loads until they press "Accept all". The pages themselves contain no tracking code. One small script, loaded on every page, does the work:</p>
+    <ul>
+      <li><strong>It sets Google's consent defaults.</strong> Before anything else, it tells Google's consent mode that advertising and analytics storage are denied, unless the visitor accepted on an earlier visit.</li>
+      <li><strong>It waits for a choice.</strong> The choice is kept in the visitor's own browser, in local storage, and isn't sent anywhere.</li>
+      <li><strong>It loads Tag Manager on Accept.</strong> It switches the consent signals to granted, then adds the Tag Manager script to the page. For people who accepted before, it loads Tag Manager straight away.</li>
+      <li><strong>It holds back click events.</strong> Clicks on buttons and links go to Tag Manager's data layer, one event per click, and only after Accept.</li>
+    </ul>
+    <p>The Tag Manager container holds three tags: GA4, the Meta Pixel and Clarity. Nothing else. Fewer tags means fewer things to check, and a privacy page that can list exactly what runs.</p>
+
+    <h2>What happens when someone rejects?</h2>
+    <p>The script stores the refusal, deletes the first-party cookies the trackers set (GA4's <code>_ga</code>, Meta's <code>_fbp</code>, Clarity's <code>_clck</code> and <code>_clsk</code>, and a few others) and hides the notice. If they had accepted earlier in the same visit, the trackers are already running and can't be unloaded, so the page reloads without them.</p>
+    <p>A "Cookie settings" link in the home page footer reopens the notice, and the privacy page has a button that clears the stored choice, so anyone can change their mind later.</p>
+
+    <h2>Why does only the home page show the notice?</h2>
+    <p>Once a visitor accepts there, every page loads Tag Manager, but articles have no notice of their own. So someone who arrives on an article from a search and never visits the home page is never tracked. That is a choice: I lose data on those visits, and I'd rather lose it than track someone who hasn't been asked.</p>
+
+    <h2>Basic or advanced consent mode?</h2>
+    <p>Google's consent mode comes in two versions, and this is the main trade-off:</p>
+    <ul>
+      <li><strong>Basic.</strong> Google's tags don't load until the visitor makes a choice. Nothing is sent to Google before then, not even the consent status. This site gets the same effect by not loading Tag Manager at all.</li>
+      <li><strong>Advanced.</strong> Google's tags load as the page opens, with consent denied. While it is denied they send measurements without cookies, and after consent they send the full data.</li>
+    </ul>
+    <p>Google uses those cookieless measurements to model the conversions it can't see. Google's documentation says basic mode gets a general model and advanced mode gets one specific to the advertiser, with more detailed modelling. For a shop that relies on Google Ads bidding, that can matter, and advanced mode is a reasonable choice if your banner and your legal advice support it. On this site I'd rather nothing leaves the visitor's browser before they say yes, and I accept less modelled data in return.</p>
+    <p>Meta and Clarity have their own consent controls. Meta's documentation shows how to load the Pixel with consent revoked, which pauses its events until consent is granted. Clarity has needed a consent signal for visits from the UK, EEA and Switzerland since 31 October 2025; without one it collects only cookieless data, so features such as session recordings may be limited. Microsoft says Clarity reads Google's consent mode signals by itself, and gives a console check to confirm it.</p>
+
+    <h2>Does UK law need consent for analytics?</h2>
+    <p>For advertising, yes. The ICO says using cookies and similar technologies for online advertising requires consent, and the Meta Pixel is there to measure and target advertising on Facebook and Instagram.</p>
+    <p>For analytics it is now less simple. The Data (Use and Access) Act 2025 added a statistical purposes exception: you can skip consent if the sole purpose is aggregate statistics to improve your own site, you explain it clearly, and you give people a simple, free way to object. The ICO says it isn't for tracking people, and that a third-party analytics provider must act only for you.</p>
+    <p>I ask for consent for all three tags anyway. One question covers them all, and I don't have to argue which tag fits which exception. I'm not a lawyer, so read the ICO's guidance for your own site.</p>
+
+    <h2>How do I prove nothing fires before consent?</h2>
+    <p>With a check on every push, and a test in a real browser:</p>
+    <ul>
+      <li><strong>On every push.</strong> A check in the site's repository reads every HTML page and fails if any of them loads Tag Manager, Google Analytics, the Meta Pixel or Clarity directly. Only the consent script may load Tag Manager, so a tracking snippet pasted straight into a page fails the check.</li>
+      <li><strong>Before a choice.</strong> In a fresh browser profile, open the home page with the developer tools' Network tab filtered for Tag Manager, Google Analytics, Meta and Clarity. There should be no requests at all.</li>
+      <li><strong>After Reject.</strong> Press "Reject all" and browse a few pages. Still nothing.</li>
+      <li><strong>After Accept.</strong> Clear the site's data, start again and press "Accept all". Tag Manager should load, then the tags inside it. Open the privacy page, which has no notice: Tag Manager should load there too.</li>
+    </ul>
+    <p>On this site there was no Tag Manager request before a choice or after a rejection, and Tag Manager loaded on the privacy page after Accept.</p>
+
+    <h2>What does the privacy page need?</h2>
+    <p>It lists exactly what loads after Accept: Google Analytics, Microsoft Clarity and the Meta Pixel, with each one's cookies and how long the data is kept. It also names what loads regardless: GitHub Pages, the host, receives your IP address to deliver the page, and so does Google Fonts. Consent-first doesn't mean nothing leaves the browser, and the privacy page should say so.</p>
+    <p>When a tag is added to or removed from Tag Manager, the privacy page and the notice's wording change with it.</p>
+
+    <h2>Questions, answered</h2>
+    <h3>Can I load Google Tag Manager before consent?</h3>
+    <p>You can, if every tag inside it respects the visitor's choice. Loading Tag Manager only after the visitor accepts is simpler to prove: if Tag Manager hasn't loaded, none of its tags can have fired.</p>
+    <h3>What is the difference between basic and advanced consent mode?</h3>
+    <p>In basic consent mode, Google's tags don't load until the visitor makes a choice, so nothing reaches Google before then. In advanced consent mode, the tags load straight away with consent denied and send measurements without cookies, which Google uses to model conversions in more detail.</p>
+    <h3>Does Microsoft Clarity work with Google consent mode?</h3>
+    <p>Yes. Microsoft says Clarity reads Google consent mode's ad_storage and analytics_storage signals by itself. Since 31 October 2025 Clarity has needed a consent signal for visits from the UK, EEA and Switzerland, and without one it collects only cookieless data.</p>
+    <h3>Do analytics cookies still need consent in the UK?</h3>
+    <p>Usually. The Data (Use and Access) Act 2025 added a narrow exception for analytics used only to improve your own site, with clear information and a simple, free way to object. It doesn't cover advertising or tracking people. Cai Thomas asks for consent for all three tags anyway.</p>
+    <h3>How do I check that nothing fires before consent?</h3>
+    <p>Open the site in a fresh browser profile with the Network tab open, filtered for Tag Manager, Google Analytics, Meta and Clarity. There should be no requests before a choice or after Reject all. After Accept all, Tag Manager should load on every page.</p>
+
+    <h2>Official guidance</h2>
+    <ul>
+      <li><a href="https://developers.google.com/tag-platform/security/concepts/consent-mode" target="_blank" rel="noopener">Consent mode overview</a>, Google for Developers</li>
+      <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-the-rules-apply-to-online-advertising/" target="_blank" rel="noopener">How do the rules apply to online advertising?</a>, Information Commissioner's Office</li>
+      <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/" target="_blank" rel="noopener">What are the exceptions?</a>, Information Commissioner's Office</li>
+      <li><a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/cookie-gcm" target="_blank" rel="noopener">Support for Google Consent Mode (GCM) in Clarity</a>, Microsoft Learn</li>
+      <li><a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">General Data Protection Regulation</a> (Meta Pixel consent), Meta for Developers</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/make-your-site-readable-by-ai-answer-engines/">Making your site readable by search engines and AI answer engines</a></li>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want to know what your site loads before consent?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>
