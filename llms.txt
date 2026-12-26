@@ -31,6 +31,7 @@ By Cai Thomas, from his own work.
 - [Making your site readable by search engines and AI answer engines](https://www.caithomas.com/insights/make-your-site-readable-by-ai-answer-engines/): How I made my site easy for search engines and AI answer engines to read: plain HTML, structured data, llms.txt, IndexNow, and where each stops helping.
 - [Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts](https://www.caithomas.com/insights/consent-first-analytics-ga4-meta-pixel-clarity/): How I load GA4, the Meta Pixel and Clarity through Tag Manager only after a visitor accepts, why I chose basic consent mode, and how I prove it.
 - [Using AI agents on a family tree without inventing ancestors](https://www.caithomas.com/insights/ai-agents-family-tree-research/): The rules that keep Claude agents honest on my 2,083-person tree: record proof, member trees as leads, a change log and polite fetching.
+- [One naming convention for Meta, Google and LinkedIn, so reports sort themselves](https://www.caithomas.com/insights/campaign-naming-conventions-meta-google-linkedin/): How I name campaigns, ad sets and ads the same way on Meta, Google and LinkedIn so reports sort themselves, and how I rename old campaigns into it.
 
 ## Selected results
 
