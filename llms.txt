@@ -33,6 +33,7 @@ By Cai Thomas, from his own work.
 - [Using AI agents on a family tree without inventing ancestors](https://www.caithomas.com/insights/ai-agents-family-tree-research/): The rules that keep Claude agents honest on my 2,083-person tree: record proof, member trees as leads, a change log and polite fetching.
 - [One naming convention for Meta, Google and LinkedIn, so reports sort themselves](https://www.caithomas.com/insights/campaign-naming-conventions-meta-google-linkedin/): How I name campaigns, ad sets and ads the same way on Meta, Google and LinkedIn so reports sort themselves, and how I rename old campaigns into it.
 - [Why I removed more than 350 people from my family tree](https://www.caithomas.com/insights/why-i-removed-350-people-from-my-family-tree/): How more than 350 unproven people got into my family tree, the warning signs, and how to check and detach them safely.
+- [Which genealogy records prove what, in Wales, England and Ireland](https://www.caithomas.com/insights/which-genealogy-records-prove-what/): What census, parish, civil, 1939 Register, probate, grave, military and newspaper records prove, and don't, in Wales, England and Ireland.
 
 ## Selected results
 
