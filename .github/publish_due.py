@@ -59,12 +59,14 @@ for date, slug, source in sorted(due):
                 print(f'{slug}: links.json names {page}, which is not on the site')
                 continue
             text = (site / page).read_bytes().decode('utf-8')
+            newline = '\r\n' if '\r\n' in text else '\n'  # as edit() does: match on LF, keep the file's own line endings
+            text = text.replace('\r\n', '\n')
             for old, new in pairs:
                 if text.count(old) == 1:
                     text = text.replace(old, new)
                 else:
                     print(f'{slug}: skipped an edit to {page}: {old[:60]!r}')
-            (site / page).write_bytes(text.encode('utf-8'))
+            (site / page).write_bytes(text.replace('\n', newline).encode('utf-8'))
         links.unlink()
     def card(level):
         return (f'  <article class="glass project rise" aria-labelledby="a-{slug}">\n'
