@@ -14,11 +14,12 @@
   <meta property="og:url" content="https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/">
   <meta property="og:title" content="Why Meta and Google under-count your sales, and how to fix it">
   <meta property="og:description" content="Why browser tracking loses conversions, and how server-side tracking and Consent Mode fix it.">
-  <meta property="og:image" content="https://www.caithomas.com/images/social-share-2026-12.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/server-side-tracking-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of two routes from a sale to Meta and Google. With browser tracking only, ad blockers, Safari limits, iPhone tracking prompts and declined cookies stop some sales arriving. With a browser tag plus a server event that share one event ID, sent with consent, the platforms count each sale once.">
   <meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
-  <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
+  <meta property="article:modified_time" content="2026-12-29T00:00:00+00:00">
   <meta property="article:section" content="Tracking">
   <meta property="article:tag" content="Server-side tracking">
   <meta property="article:tag" content="Meta Conversions API">
@@ -47,9 +48,9 @@
       "description": "Ad platforms often report fewer sales than your shop. Cai Thomas explains why browser tracking loses conversions, and how server-side tracking and Consent Mode fix it.",
       "url": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/",
       "mainEntityOfPage": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/",
-      "image": "https://www.caithomas.com/images/social-share-2026-12.jpg",
+      "image": "https://www.caithomas.com/insights/why-ad-platforms-under-count-sales/server-side-tracking-diagram.png",
       "datePublished": "2026-12-22T00:00:00+00:00",
-      "dateModified": "2026-12-22T00:00:00+00:00",
+      "dateModified": "2026-12-29T00:00:00+00:00",
       "inLanguage": "en-GB",
       "author": {
         "@id": "https://www.caithomas.com/#person"
@@ -78,8 +79,8 @@
         "Consent Mode v2",
         "Google Tag Manager"
       ],
-      "wordCount": 1532,
-      "timeRequired": "PT7M",
+      "wordCount": 1691,
+      "timeRequired": "PT8M",
       "mentions": [
         {
           "@type": "Thing",
@@ -147,6 +148,33 @@
           "publisher": {
             "@type": "Organization",
             "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How to improve your modelling",
+          "url": "https://support.google.com/google-ads/answer/12445060",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Browser market share, United Kingdom",
+          "url": "https://gs.statcounter.com/browser-market-share/all/united-kingdom",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Statcounter Global Stats"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Mobile operating system market share, United Kingdom",
+          "url": "https://gs.statcounter.com/os-market-share/mobile/united-kingdom",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Statcounter Global Stats"
           }
         }
       ]
@@ -273,7 +301,7 @@
     </nav>
     <span class="label">Tracking</span>
     <h1>Why Meta and Google under-count your sales, <span class="accent">and how to fix it</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 22 December 2026 · 7 min read</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2026-12-22">22 December 2026</time> · Updated <time datetime="2026-12-29">29 December 2026</time> · 8 min read</p>
     <nav class="toc" aria-label="On this page">
       <ul class="chips">
         <li><a class="chip" href="#short-answer">Short answer</a></li>
@@ -290,7 +318,15 @@
 
     <h2 id="short-answer">The short answer</h2>
     <p>Most ad tracking still runs in the shopper's browser. Ad blockers, Safari's privacy limits, iPhone tracking prompts and cookie banners all stop some of those browser events from reaching Meta and Google. The fix is to send each sale from your own server as well, with consent respected, so the platforms see what actually happened. That is server-side tracking.</p>
-    <p>I check tracking for the brands I work with at We Are Crank, and below is how I do it. Fixing tracking was part of the work behind 219% more purchases through Meta and Google Ads for one of them, alongside feed and Shopping work.</p>
+    <p>I check tracking for the brands I work with at We Are Crank, and below is how I do it. Fixing tracking was part of the work behind 219% more purchases through Meta and Google Ads for one of them, alongside <a href="/insights/product-feed-fixes-shopping-performance-max/">feed and Shopping work</a>.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/why-ad-platforms-under-count-sales/server-side-tracking-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/why-ad-platforms-under-count-sales/server-side-tracking-diagram.png" width="1600" height="900" alt="Diagram of two routes from a sale to Meta and Google. With browser tracking only, ad blockers, Safari limits, iPhone tracking prompts and declined cookies stop some sales arriving. With a browser tag plus a server event that share one event ID, sent with consent, the platforms count each sale once." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Browser-only tracking loses sales on the way. A server event with the same event ID fills the gap.</figcaption>
+    </figure>
 
     <h2 id="why-numbers-differ">Why don't Meta and Google match my shop's sales?</h2>
     <p>Some gap is normal. The platforms count a sale against the day someone clicked or saw the ad, only within their attribution windows, and Meta and Google can both claim the same order. But a large or growing gap usually means sales are going missing on the way. The usual causes:</p>
@@ -301,12 +337,13 @@
       <li><strong>Cookie banners.</strong> In the UK nobody should be tracked for advertising before they accept, so people who reject or ignore the banner send nothing from the browser.</li>
       <li><strong>Checkout changes.</strong> On Shopify, scripts pasted into the theme don't run in checkout. Tracking there has to go through Shopify's Customer Events.</li>
     </ul>
+    <p>These aren't edge cases. Statcounter's figures for November 2026 give Safari <a href="https://gs.statcounter.com/browser-market-share/all/united-kingdom" target="_blank" rel="noopener">28% of UK page views across all devices</a>, and iPhones <a href="https://gs.statcounter.com/os-market-share/mobile/united-kingdom" target="_blank" rel="noopener">51% of UK mobile page views</a>.</p>
 
     <h2 id="server-side-tracking">What is server-side tracking?</h2>
     <p>Instead of relying only on the browser, your server or your shop platform sends the events that matter, such as purchases and leads, straight to the ad platforms. The main pieces:</p>
     <ul>
-      <li><strong>Meta Conversions API</strong> sends events from your server to Meta. Run it alongside the Pixel with the same event ID on both, so Meta counts each sale once.</li>
-      <li><strong>Google enhanced conversions</strong> send a hashed (scrambled) copy of the customer's email or phone number with each conversion, so Google can match the sale to the ad click.</li>
+      <li><strong><a href="https://developers.facebook.com/docs/marketing-api/conversions-api" target="_blank" rel="noopener">Meta Conversions API</a></strong> sends events from your server to Meta. Run it alongside the Pixel with the same event ID on both, so Meta counts each sale once. Meta <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">only treats two copies as one sale</a> when they share an event name and event ID and arrive within 48 hours of each other.</li>
+      <li><strong><a href="https://support.google.com/google-ads/answer/9888656" target="_blank" rel="noopener">Google enhanced conversions</a></strong> send a hashed (scrambled) copy of the customer's email or phone number with each conversion, so Google can match the sale to the ad click.</li>
       <li><strong>LinkedIn Conversions API</strong> does the same job for LinkedIn, which matters most for B2B leads.</li>
       <li><strong>Server-side Google Tag Manager</strong> runs on your own subdomain, collects each event once and passes it on to Google, Meta and the rest, so you control what data goes where.</li>
     </ul>
@@ -324,8 +361,8 @@
     <p>Whichever tool sends the events, the same rules apply: Consent Mode v2 set up properly, enhanced conversions on for Google, the same event ID in the browser and on the server so nothing counts twice, and a check after every change.</p>
 
     <h2 id="consent">Does server-side tracking get around cookie consent?</h2>
-    <p>No, and it shouldn't. In the UK you need consent to track people for advertising. Google's Consent Mode v2 passes each visitor's choice to Google's tags, and Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them.</p>
-    <p>Server events should follow the same choice as the browser. Good server-side tracking recovers sales lost to blockers and broken scripts, not people who said no.</p>
+    <p>No, and it shouldn't. In the UK you need consent to track people for advertising. <a href="https://support.google.com/google-ads/answer/10000067" target="_blank" rel="noopener">Google's Consent Mode v2</a> passes each visitor's choice to Google's tags, and Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them. Google says that modelling <a href="https://support.google.com/google-ads/answer/12445060" target="_blank" rel="noopener">recovers more than half of the journeys from ad click to conversion</a> that would otherwise be lost, on average.</p>
+    <p>Server events should follow the same choice as the browser. Good server-side tracking recovers sales lost to blockers and broken scripts, not people who said no. This site goes further and <a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">loads no tracking at all until a visitor accepts</a>.</p>
 
     <h2 id="check-yours">How do I check my own tracking?</h2>
     <p>Start with the numbers: put a month of purchases from your shop next to what Meta and Google report, day by day, and look at the size of the gap and whether it's growing. Then find where sales go missing. A sale has to survive four hand-offs before an ad platform can use it, and each one breaks on its own, so I check each one on its own:</p>
@@ -356,18 +393,22 @@
     <h3>Which tools can send conversions from the server?</h3>
     <p>Server-side Google Tag Manager, direct server-to-server connections to Meta's Conversions API and Google Ads, customer data platforms such as Segment, AppsFlyer for apps, and Shopify apps such as wetracked.io. Cai Thomas has built tracking with all of them.</p>
 
-    <h2 id="sources">Official guidance</h2>
+    <h2 id="sources">Sources and official guidance</h2>
     <ul>
       <li><a href="https://support.google.com/google-ads/answer/9888656" target="_blank" rel="noopener">About enhanced conversions</a>, Google Ads Help</li>
       <li><a href="https://support.google.com/google-ads/answer/10000067" target="_blank" rel="noopener">About consent mode</a>, Google Ads Help</li>
       <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api" target="_blank" rel="noopener">Conversions API</a>, Meta for Developers</li>
       <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">Handling duplicate Pixel and Conversions API events</a>, Meta for Developers</li>
+      <li><a href="https://support.google.com/google-ads/answer/12445060" target="_blank" rel="noopener">How to improve your modelling</a>, Google Ads Help</li>
+      <li><a href="https://gs.statcounter.com/browser-market-share/all/united-kingdom" target="_blank" rel="noopener">Browser market share, United Kingdom</a>, Statcounter Global Stats</li>
+      <li><a href="https://gs.statcounter.com/os-market-share/mobile/united-kingdom" target="_blank" rel="noopener">Mobile operating system market share, United Kingdom</a>, Statcounter Global Stats</li>
     </ul>
 
     <h2>Read next</h2>
     <ul>
-      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
+      <li><a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts</a></li>
       <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
     </ul>
 
     <h2>About the author</h2>

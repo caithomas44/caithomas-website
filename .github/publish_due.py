@@ -4,9 +4,11 @@ The queue is the `drafts` branch: insights/<slug>/index.html, one folder per art
 the date in its article:published_time is today or earlier and the site has no insights/<slug>/ yet.
 Each due article is copied in, then added to the articles page (insights/index.html), the home page's
 Articles section (which keeps the newest three), sitemap.xml and llms.txt.
-The card and the llms.txt line are read from the article's own og:title, article:section and og:description."""
+The card and the llms.txt line are read from the article's own og:title, article:section and og:description.
+A queued folder may also hold links.json: edits to older articles, so they link to the new one on the day it goes out."""
 import datetime
 import html
+import json
 import pathlib
 import re
 import shutil
@@ -48,6 +50,22 @@ for date, slug, source in sorted(due):
         sys.exit(f'{slug}: og:url does not match its folder')
     title, badge, summary = meta(source, 'og:title'), meta(source, 'article:section'), meta(source, 'og:description')
     shutil.copytree(queue / 'insights' / slug, site / 'insights' / slug)
+    # links.json is {page: [[old text, new text], ...]}. An edit that does not match exactly once is skipped,
+    # so a page changed since the edit was written never stops the publish.
+    links = site / 'insights' / slug / 'links.json'
+    if links.exists():
+        for page, pairs in json.loads(links.read_text(encoding='utf-8')).items():
+            if not (site / page).is_file():
+                print(f'{slug}: links.json names {page}, which is not on the site')
+                continue
+            text = (site / page).read_bytes().decode('utf-8')
+            for old, new in pairs:
+                if text.count(old) == 1:
+                    text = text.replace(old, new)
+                else:
+                    print(f'{slug}: skipped an edit to {page}: {old[:60]!r}')
+            (site / page).write_bytes(text.encode('utf-8'))
+        links.unlink()
     def card(level):
         return (f'  <article class="glass project rise" aria-labelledby="a-{slug}">\n'
                 f'   <div class="project-top"><span class="area-icon" aria-hidden="true">{ICON}</span><span class="badge">{badge}</span></div>\n'

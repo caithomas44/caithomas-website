@@ -265,6 +265,9 @@ footer a:hover,footer button:hover{color:#fff;background:rgba(255,255,255,.08)}
 .toc .chip{display:block;text-decoration:none}
 .toc .chip:hover{background:rgba(255,255,255,.14)}
 .prose .pills{margin-top:28px}
+.prose figure{margin:22px 0 0}
+.prose figure img{width:100%;height:auto;border-radius:var(--r-m)}
+.prose figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--ink-3)}
 .prose a:not(.btn){color:#fff;text-underline-offset:3px}
 .prose .btn{margin-top:24px}
 .prose code{font:13px "Geist Mono",ui-monospace,monospace;color:var(--accent-ink)}

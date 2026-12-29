@@ -83,6 +83,19 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   JSON-LD together (the Checks workflow fails if the FAQ structured data and the page differ), then add it
   to `sitemap.xml` (IndexNow reads it), the Articles section of `index.html`, `llms.txt` and the other
   articles' "Read next" lists. Results follow Cai's rules: percentages only, no client names.
+- What every article carries (since 29 December 2026), so a new one should too:
+  - One diagram after the short answer, in two shapes in the article's own folder: `<name>.png`
+    (1600 × 900, also the article's `og:image` and the Article `image`) and `<name>-tall.png`
+    (900 × 1500, served to phones through `<picture>`). Give it real `alt` text and a caption.
+  - Links in the text to the related articles, not only in "Read next".
+  - Each source linked where the claim is made, and listed again under Sources and in the JSON-LD
+    `citation`. Use a figure only after reading it on the source's own page.
+  - A table where the text compares things (the existing `table-wrap` markup).
+  - The dates in `<time datetime>`. After a real change to a live article add
+    `· Updated <time datetime="…">…</time>` to the byline and set `article:modified_time`,
+    `dateModified` and the page's `lastmod` in `sitemap.xml` to the same day.
+  - `wordCount` is every visible word inside `<article>`; the reading time is that divided by 220.
+  - Family history articles cite a study by its title and journal, without the author's name.
 - Scheduled articles (since 22 December 2026): put the finished page on the `drafts` branch as
   `insights/<slug>/index.html`, with the day it should go live in its `article:published_time`. The
   Publish due articles workflow (`.github/workflows/publish.yml`, about 09:07 UTC each day; change the
@@ -93,6 +106,11 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   live and starts IndexNow. To hold an article, change its date or remove it from `drafts`; to edit
   one before it goes out, edit it on `drafts`. The `drafts` branch is public on GitHub, but GitHub
   Pages serves only `main`. Family history articles never name a person or give an address.
+  Once an article is live, the copy on `main` is the one to edit. A live page must not link to an
+  article that is still queued, so a queued folder can carry `links.json`
+  (`{"insights/<older slug>/index.html": [["old text", "new text"], …]}`): on the day, the script
+  makes those edits to the older articles, skips any that no longer match exactly once, and leaves
+  `links.json` out of the live site. Each list also carries that page's new `wordCount`.
 - Google Search Console: domain property `sc-domain:caithomas.com`. Bing Webmaster Tools: verified
   by the `msvalidate.01` meta tag.
 
