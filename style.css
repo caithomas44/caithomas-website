@@ -256,6 +256,15 @@ footer a:hover,footer button:hover{color:#fff;background:rgba(255,255,255,.08)}
 .prose ul{list-style:disc;padding-left:22px}
 .prose li+li{margin-top:6px}
 .prose strong{color:#fff}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 8px;margin:0 0 14px;padding:0;list-style:none}
+.crumbs li+li{margin:0}
+.crumbs li+li::before{content:"/";margin-right:8px;opacity:.6}
+.toc{margin-top:18px}
+.prose .chips{list-style:none;padding:0}
+.prose .chips li{margin:0}
+.toc .chip{display:block;text-decoration:none}
+.toc .chip:hover{background:rgba(255,255,255,.14)}
+.prose .pills{margin-top:28px}
 .prose a:not(.btn){color:#fff;text-underline-offset:3px}
 .prose .btn{margin-top:24px}
 .prose code{font:13px "Geist Mono",ui-monospace,monospace;color:var(--accent-ink)}

@@ -1,7 +1,8 @@
 """Site checks, run on every push by .github/workflows/checks.yml, and by hand before pushing:
     python .github/check_site.py
 Fails if any page loads a tracker itself (only script.js may, after consent), if structured data
-is not valid JSON, or if a FAQ question or answer in the structured data is not on the page word for word."""
+is not valid JSON, if a FAQ question or answer in the structured data is not on the page word for word,
+or if a link to a place on the same page has nowhere to land."""
 import html
 import json
 import pathlib
@@ -33,6 +34,10 @@ for page in pages:
     source = page.read_text(encoding='utf-8')
     if TRACKERS.search(source):
         problems.append(f'{name}: loads a tracker directly; only script.js may, after consent')
+    ids = set(re.findall(r'\bid="([^"]+)"', source))
+    for target in re.findall(r'href="#([^"]+)"', source):
+        if target != 'top' and target not in ids:  # browsers scroll to the top for #top without an id
+            problems.append(f'{name}: link to #{target} has no matching id on the page')
     visible = flat(html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<script\b.*?</script>', ' ', source, flags=re.S))))
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
         try:

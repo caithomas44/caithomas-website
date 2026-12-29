@@ -77,7 +77,9 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   `sitemap.xml`, plus `llms.txt`, changed. The key file at the site root proves ownership; keep it.
 - `sitemap.xml` lists every page; add new pages to it and update `lastmod` when content changes.
 - Articles (since 22 December 2026) live in `insights/<slug>/index.html`, each with `Article`, `FAQPage`,
-  `BreadcrumbList` and `Person` JSON-LD. To add one: copy an existing article, change the text and the
+  `BreadcrumbList` and `Person` JSON-LD. Each article also carries a visible breadcrumb, short jump links
+  to its sections (every section `h2` has an `id`; the checks fail if a jump link has nowhere to land),
+  a reading time (also `timeRequired` in the JSON-LD) and a Share on LinkedIn / Back to top row. To add one: copy an existing article, change the text and the
   JSON-LD together (the Checks workflow fails if the FAQ structured data and the page differ), then add it
   to `sitemap.xml` (IndexNow reads it), the Articles section of `index.html`, `llms.txt` and the other
   articles' "Read next" lists. Results follow Cai's rules: percentages only, no client names.

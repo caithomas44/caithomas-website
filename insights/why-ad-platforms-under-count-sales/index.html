@@ -78,7 +78,8 @@
         "Consent Mode v2",
         "Google Tag Manager"
       ],
-      "wordCount": 1500,
+      "wordCount": 1532,
+      "timeRequired": "PT7M",
       "mentions": [
         {
           "@type": "Thing",
@@ -211,7 +212,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Cai Thomas",
+          "name": "Home",
           "item": "https://www.caithomas.com/"
         },
         {
@@ -267,15 +268,31 @@
 
   <main id="main" class="stage section">
   <article class="glass window prose">
-    <span class="label"><a href="/insights/">Articles</a> / Tracking</span>
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Why Meta and Google under-count your sales</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
     <h1>Why Meta and Google under-count your sales, <span class="accent">and how to fix it</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 22 December 2026</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 22 December 2026 · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-numbers-differ">Why numbers differ</a></li>
+        <li><a class="chip" href="#server-side-tracking">Server-side tracking</a></li>
+        <li><a class="chip" href="#tools">Tools</a></li>
+        <li><a class="chip" href="#consent">Consent</a></li>
+        <li><a class="chip" href="#check-yours">Check yours</a></li>
+        <li><a class="chip" href="#ad-spend">Ad spend</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
 
-    <h2>The short answer</h2>
+    <h2 id="short-answer">The short answer</h2>
     <p>Most ad tracking still runs in the shopper's browser. Ad blockers, Safari's privacy limits, iPhone tracking prompts and cookie banners all stop some of those browser events from reaching Meta and Google. The fix is to send each sale from your own server as well, with consent respected, so the platforms see what actually happened. That is server-side tracking.</p>
     <p>I check tracking for the brands I work with at We Are Crank, and below is how I do it. Fixing tracking was part of the work behind 219% more purchases through Meta and Google Ads for one of them, alongside feed and Shopping work.</p>
 
-    <h2>Why don't Meta and Google match my shop's sales?</h2>
+    <h2 id="why-numbers-differ">Why don't Meta and Google match my shop's sales?</h2>
     <p>Some gap is normal. The platforms count a sale against the day someone clicked or saw the ad, only within their attribution windows, and Meta and Google can both claim the same order. But a large or growing gap usually means sales are going missing on the way. The usual causes:</p>
     <ul>
       <li><strong>Ad blockers and privacy browsers</strong> stop the Meta Pixel and Google tags loading at all.</li>
@@ -285,7 +302,7 @@
       <li><strong>Checkout changes.</strong> On Shopify, scripts pasted into the theme don't run in checkout. Tracking there has to go through Shopify's Customer Events.</li>
     </ul>
 
-    <h2>What is server-side tracking?</h2>
+    <h2 id="server-side-tracking">What is server-side tracking?</h2>
     <p>Instead of relying only on the browser, your server or your shop platform sends the events that matter, such as purchases and leads, straight to the ad platforms. The main pieces:</p>
     <ul>
       <li><strong>Meta Conversions API</strong> sends events from your server to Meta. Run it alongside the Pixel with the same event ID on both, so Meta counts each sale once.</li>
@@ -295,7 +312,7 @@
     </ul>
     <p>How well each event matches a real person matters as much as how many you send. Meta scores this as Event Match Quality. Sending the hashed email, phone number and click ID with every purchase raises that score, and with it the number of sales Meta can link to your ads.</p>
 
-    <h2>Which tracking tools have I worked with?</h2>
+    <h2 id="tools">Which tracking tools have I worked with?</h2>
     <p>The right set-up depends on the business, so I've built tracking with several tools:</p>
     <ul>
       <li><strong>Google Tag Manager,</strong> in the browser and server-side, for Google Ads, GA4, Meta and the rest.</li>
@@ -306,11 +323,11 @@
     </ul>
     <p>Whichever tool sends the events, the same rules apply: Consent Mode v2 set up properly, enhanced conversions on for Google, the same event ID in the browser and on the server so nothing counts twice, and a check after every change.</p>
 
-    <h2>Does server-side tracking get around cookie consent?</h2>
+    <h2 id="consent">Does server-side tracking get around cookie consent?</h2>
     <p>No, and it shouldn't. In the UK you need consent to track people for advertising. Google's Consent Mode v2 passes each visitor's choice to Google's tags, and Google expects it for visitors in the UK and EEA: without it, Google can't use those visitors for measurement and audiences. When people decline, Google models the conversions it can't see rather than tracking them.</p>
     <p>Server events should follow the same choice as the browser. Good server-side tracking recovers sales lost to blockers and broken scripts, not people who said no.</p>
 
-    <h2>How do I check my own tracking?</h2>
+    <h2 id="check-yours">How do I check my own tracking?</h2>
     <p>Start with the numbers: put a month of purchases from your shop next to what Meta and Google report, day by day, and look at the size of the gap and whether it's growing. Then find where sales go missing. A sale has to survive four hand-offs before an ad platform can use it, and each one breaks on its own, so I check each one on its own:</p>
     <ul>
       <li><strong>What is installed?</strong> Read the page, the shop's list of pixels and the Tag Manager container, and note every tag and ID.</li>
@@ -322,10 +339,10 @@
     <p>Look for doubles as hard as for gaps. A sale counted twice does as much harm as one missed, because it teaches bidding the wrong thing.</p>
     <p>One trap if you automate these checks: Meta's pixel loads in a hidden (headless) browser but sends nothing from it, so Meta looks broken when it isn't. Run automated checks in a visible browser window.</p>
 
-    <h2>Why does this matter for ad spend?</h2>
+    <h2 id="ad-spend">Why does this matter for ad spend?</h2>
     <p>Meta and Google bid using the conversions they can see. Every sale that never reaches them is data their bidding doesn't learn from, and your reports make good campaigns look weaker than they are. Fixing tracking often changes results more than changing the ads.</p>
 
-    <h2>Questions, answered</h2>
+    <h2 id="faqs">Questions, answered</h2>
     <h3>Is a gap between my shop's sales and Meta's normal?</h3>
     <p>Some gap is normal. Meta and Google count a sale against the day of the ad click or view, only within their attribution windows, and both can claim the same sale. A large or growing gap usually means events are being lost or counted twice.</p>
     <h3>Do I need server-side Google Tag Manager?</h3>
@@ -339,7 +356,7 @@
     <h3>Which tools can send conversions from the server?</h3>
     <p>Server-side Google Tag Manager, direct server-to-server connections to Meta's Conversions API and Google Ads, customer data platforms such as Segment, AppsFlyer for apps, and Shopify apps such as wetracked.io. Cai Thomas has built tracking with all of them.</p>
 
-    <h2>Official guidance</h2>
+    <h2 id="sources">Official guidance</h2>
     <ul>
       <li><a href="https://support.google.com/google-ads/answer/9888656" target="_blank" rel="noopener">About enhanced conversions</a>, Google Ads Help</li>
       <li><a href="https://support.google.com/google-ads/answer/10000067" target="_blank" rel="noopener">About consent mode</a>, Google Ads Help</li>
@@ -359,6 +376,7 @@
     <h2>Want to know what your tracking is missing?</h2>
     <p>Talk to Cai about how We Are Crank can help.</p>
     <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fwhy-ad-platforms-under-count-sales%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
   </article>
   </main>
 
