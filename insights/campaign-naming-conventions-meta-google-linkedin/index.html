@@ -77,7 +77,8 @@
         "LinkedIn Ads",
         "Reporting"
       ],
-      "wordCount": 1497,
+      "wordCount": 1539,
+      "timeRequired": "PT7M",
       "mentions": [
         {
           "@type": "Thing",
@@ -196,7 +197,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Cai Thomas",
+          "name": "Home",
           "item": "https://www.caithomas.com/"
         },
         {
@@ -252,15 +253,32 @@
 
   <main id="main" class="stage section">
   <article class="glass window prose">
-    <span class="label"><a href="/insights/">Articles</a> / Paid media</span>
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">One naming convention for Meta, Google and LinkedIn</li></ol>
+    </nav>
+    <span class="label">Paid media</span>
     <h1>One naming convention for Meta, Google and LinkedIn, <span class="accent">so reports sort themselves</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 26 December 2026</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 26 December 2026 · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-names-matter">Why names matter</a></li>
+        <li><a class="chip" href="#what-goes-in">What goes in</a></li>
+        <li><a class="chip" href="#fixed-or-free">Fixed or free</a></li>
+        <li><a class="chip" href="#by-platform">By platform</a></li>
+        <li><a class="chip" href="#ad-sets-and-ads">Ad sets and ads</a></li>
+        <li><a class="chip" href="#renaming-old-ones">Renaming old ones</a></li>
+        <li><a class="chip" href="#stopping-drift">Stopping drift</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
 
-    <h2>The short answer</h2>
+    <h2 id="short-answer">The short answer</h2>
     <p>Build every campaign name from the same fields, in the same order, on every platform: brand, platform, activity, objective, audience, location if needed, and the month it was set up. Ad sets, ad groups and ads take their parent's name and add one detail. Then a filter on PROSPECTING finds the same campaigns on Meta, Google and LinkedIn, and exports split into columns without anyone tidying them.</p>
     <p>This is the method I use for the brands I've worked with at We Are Crank, and how I rename old campaigns into it.</p>
 
-    <h2>Why do campaign names matter so much?</h2>
+    <h2 id="why-names-matter">Why do campaign names matter so much?</h2>
     <p>The name is the one field every platform has at every level, and it travels into every export, dashboard and report. A name built to a convention does three jobs:</p>
     <ul>
       <li><strong>Reports group themselves.</strong> Filter on EXISTING CUSTOMERS and you get every existing-customer campaign, on every platform.</li>
@@ -269,7 +287,7 @@
     </ul>
     <p>Without one, "Prospecting", "Prosp" and "Cold" can all mean one audience, and someone has to remember that in every report.</p>
 
-    <h2>What goes in a campaign name?</h2>
+    <h2 id="what-goes-in">What goes in a campaign name?</h2>
     <p>The same fields, always in this order, joined by a space, a hyphen and a space, in capitals:</p>
     <ul>
       <li><strong>Brand:</strong> a short reporting name, the same everywhere.</li>
@@ -283,7 +301,7 @@
     <p>So a Meta prospecting campaign for a UK winter sale reads <code>BRAND - META - WINTER SALE - SALES - PROSPECTING - UK - DEC 2026</code>.</p>
     <p>Capitals stop "Sale" and "SALE" becoming two things in tools that care about case. The spaced hyphen is safe because product names rarely contain one.</p>
 
-    <h2>Which values should be fixed, and which free?</h2>
+    <h2 id="fixed-or-free">Which values should be fixed, and which free?</h2>
     <p>Fix only the fields you report on: platform, objective, audience, Google campaign type and LinkedIn ad format, each from a short list. Leave the rest free. Activity, product, sale, region and creative names change with every campaign, and forcing them into a list just creates an OTHER that hides everything.</p>
     <p>The audience list does most of the work, so define it tightly:</p>
     <ul>
@@ -295,7 +313,7 @@
     </ul>
     <p>One word for each meaning matters more than which word: SEARCH GENERIC or NON-BRAND, never both.</p>
 
-    <h2>How does the name change by platform?</h2>
+    <h2 id="by-platform">How does the name change by platform?</h2>
     <p>The order stays; one field changes meaning:</p>
     <ul>
       <li><strong>Google:</strong> the field after the platform is the campaign type: SEARCH BRAND, SEARCH GENERIC, SEARCH COMPETITOR, SHOPPING, PMAX, DEMAND GEN, VIDEO or DISPLAY. For example, <code>BRAND - GOOGLE - PMAX - SALES - PROSPECTING - DEC 2026</code>.</li>
@@ -304,7 +322,7 @@
     </ul>
     <p>The levels line up too: LinkedIn's Campaign Manager now groups ad sets inside campaigns, as Meta does, and Google has ad groups or asset groups.</p>
 
-    <h2>How should ad sets, ad groups and ads be named?</h2>
+    <h2 id="ad-sets-and-ads">How should ad sets, ad groups and ads be named?</h2>
     <p>Each level takes its parent's full name and adds the one thing that makes it different: the targeting, product, region or creative.</p>
     <ul>
       <li>Campaign: <code>BRAND - META - WINTER SALE - SALES - PROSPECTING - DEC 2026</code></li>
@@ -313,7 +331,7 @@
     </ul>
     <p>Names get long, but every row in a report says where it sits. One exception: in a MIXED AUDIENCES campaign, each ad set swaps MIXED AUDIENCES for its own audience rather than adding it at the end, so a filter on audience still finds it.</p>
 
-    <h2>How do you rename old campaigns into the convention?</h2>
+    <h2 id="renaming-old-ones">How do you rename old campaigns into the convention?</h2>
     <ul>
       <li><strong>Export every live name with its ID,</strong> so nothing is renamed twice or missed.</li>
       <li><strong>Split each old name into parts</strong> on whatever separator it used: spaced hyphens, pipes or underscores.</li>
@@ -324,7 +342,7 @@
     </ul>
     <p>Renaming changes the name, not the campaign: its ID and history stay. But any dashboard that groups by name will show a break on the day of the rename, so note the date.</p>
 
-    <h2>How do you stop names drifting again?</h2>
+    <h2 id="stopping-drift">How do you stop names drifting again?</h2>
     <ul>
       <li><strong>Build names, don't type them.</strong> A spreadsheet or builder with drop-down lists for the fixed fields means nobody misspells PROSPECTING.</li>
       <li><strong>Use Meta's name templates.</strong> In Ads Manager's advertising settings you can build one template per level per ad account, with custom drop-down fields for your fixed values.</li>
@@ -332,7 +350,7 @@
       <li><strong>Check names in the weekly review,</strong> so a name that doesn't fit is fixed before it has a month of data under it.</li>
     </ul>
 
-    <h2>Questions, answered</h2>
+    <h2 id="faqs">Questions, answered</h2>
     <h3>What is a campaign naming convention?</h3>
     <p>A fixed set of fields, in a fixed order, that every campaign, ad set and ad name is built from. It lets you filter, group and export results by brand, platform, objective and audience without retyping anything.</p>
     <h3>Should campaign names include a date?</h3>
@@ -344,7 +362,7 @@
     <h3>How do I rename many Google Ads ad groups at once?</h3>
     <p>Use the Replace text tool in Google Ads Editor, which updates many ad group names in one go. Export the names first, so you can check every new name before it goes live.</p>
 
-    <h2>Official guidance</h2>
+    <h2 id="sources">Official guidance</h2>
     <ul>
       <li><a href="https://www.facebook.com/business/help/461303991271785" target="_blank" rel="noopener">Create a name template in Meta Ads Manager</a>, Meta Business Help Centre</li>
       <li><a href="https://www.facebook.com/business/help/316478108955072" target="_blank" rel="noopener">About significant edits and the learning phase for Meta ads</a>, Meta Business Help Centre</li>
@@ -366,6 +384,7 @@
     <h2>Want reports that sort themselves?</h2>
     <p>Talk to Cai about how We Are Crank can help.</p>
     <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fcampaign-naming-conventions-meta-google-linkedin%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
   </article>
   </main>
 

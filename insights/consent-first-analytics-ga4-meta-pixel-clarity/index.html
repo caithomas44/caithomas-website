@@ -77,7 +77,8 @@
         "Meta Pixel",
         "Microsoft Clarity"
       ],
-      "wordCount": 1494,
+      "wordCount": 1532,
+      "timeRequired": "PT7M",
       "mentions": [
         {
           "@type": "Thing",
@@ -206,7 +207,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Cai Thomas",
+          "name": "Home",
           "item": "https://www.caithomas.com/"
         },
         {
@@ -262,15 +263,32 @@
 
   <main id="main" class="stage section">
   <article class="glass window prose">
-    <span class="label"><a href="/insights/">Articles</a> / Tracking</span>
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Consent-first analytics with GA4, Meta Pixel and Clarity</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
     <h1>Consent-first analytics: GA4, Meta Pixel and Clarity <span class="accent">only after a visitor accepts</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 24 December 2026</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 24 December 2026 · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-it-means">What it means</a></li>
+        <li><a class="chip" href="#on-reject">On reject</a></li>
+        <li><a class="chip" href="#the-notice">The notice</a></li>
+        <li><a class="chip" href="#basic-or-advanced">Basic or advanced</a></li>
+        <li><a class="chip" href="#uk-law">UK law</a></li>
+        <li><a class="chip" href="#proving-it">Proving it</a></li>
+        <li><a class="chip" href="#privacy-page">Privacy page</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
 
-    <h2>The short answer</h2>
+    <h2 id="short-answer">The short answer</h2>
     <p>Keep Google Tag Manager out of your HTML. Load it from your own script only after the visitor presses Accept, and put GA4, the Meta Pixel and Microsoft Clarity inside it. Then prove it: in a fresh browser, nothing should reach Google, Meta or Microsoft before a choice or after a refusal.</p>
     <p>That is how this site, caithomas.com, works. Below are the set-up, the trade-off and the checks.</p>
 
-    <h2>What does consent-first mean here?</h2>
+    <h2 id="what-it-means">What does consent-first mean here?</h2>
     <p>Nothing that tracks a visitor loads until they press "Accept all". The pages themselves contain no tracking code. One small script, loaded on every page, does the work:</p>
     <ul>
       <li><strong>It sets Google's consent defaults.</strong> Before anything else, it tells Google's consent mode that advertising and analytics storage are denied, unless the visitor accepted on an earlier visit.</li>
@@ -280,14 +298,14 @@
     </ul>
     <p>The Tag Manager container holds three tags: GA4, the Meta Pixel and Clarity. Nothing else. Fewer tags means fewer things to check, and a privacy page that can list exactly what runs.</p>
 
-    <h2>What happens when someone rejects?</h2>
+    <h2 id="on-reject">What happens when someone rejects?</h2>
     <p>The script stores the refusal, deletes the first-party cookies the trackers set (GA4's <code>_ga</code>, Meta's <code>_fbp</code>, Clarity's <code>_clck</code> and <code>_clsk</code>, and a few others) and hides the notice. If they had accepted earlier in the same visit, the trackers are already running and can't be unloaded, so the page reloads without them.</p>
     <p>A "Cookie settings" link in the home page footer reopens the notice, and the privacy page has a button that clears the stored choice, so anyone can change their mind later.</p>
 
-    <h2>Why does only the home page show the notice?</h2>
+    <h2 id="the-notice">Why does only the home page show the notice?</h2>
     <p>Once a visitor accepts there, every page loads Tag Manager, but articles have no notice of their own. So someone who arrives on an article from a search and never visits the home page is never tracked. That is a choice: I lose data on those visits, and I'd rather lose it than track someone who hasn't been asked.</p>
 
-    <h2>Basic or advanced consent mode?</h2>
+    <h2 id="basic-or-advanced">Basic or advanced consent mode?</h2>
     <p>Google's consent mode comes in two versions, and this is the main trade-off:</p>
     <ul>
       <li><strong>Basic.</strong> Google's tags don't load until the visitor makes a choice. Nothing is sent to Google before then, not even the consent status. This site gets the same effect by not loading Tag Manager at all.</li>
@@ -296,12 +314,12 @@
     <p>Google uses those cookieless measurements to model the conversions it can't see. Google's documentation says basic mode gets a general model and advanced mode gets one specific to the advertiser, with more detailed modelling. For a shop that relies on Google Ads bidding, that can matter, and advanced mode is a reasonable choice if your banner and your legal advice support it. On this site I'd rather nothing leaves the visitor's browser before they say yes, and I accept less modelled data in return.</p>
     <p>Meta and Clarity have their own consent controls. Meta's documentation shows how to load the Pixel with consent revoked, which pauses its events until consent is granted. Clarity has needed a consent signal for visits from the UK, EEA and Switzerland since 31 October 2025; without one it collects only cookieless data, so features such as session recordings may be limited. Microsoft says Clarity reads Google's consent mode signals by itself, and gives a console check to confirm it.</p>
 
-    <h2>Does UK law need consent for analytics?</h2>
+    <h2 id="uk-law">Does UK law need consent for analytics?</h2>
     <p>For advertising, yes. The ICO says using cookies and similar technologies for online advertising requires consent, and the Meta Pixel is there to measure and target advertising on Facebook and Instagram.</p>
     <p>For analytics it is now less simple. The Data (Use and Access) Act 2025 added a statistical purposes exception: you can skip consent if the sole purpose is aggregate statistics to improve your own site, you explain it clearly, and you give people a simple, free way to object. The ICO says it isn't for tracking people, and that a third-party analytics provider must act only for you.</p>
     <p>I ask for consent for all three tags anyway. One question covers them all, and I don't have to argue which tag fits which exception. I'm not a lawyer, so read the ICO's guidance for your own site.</p>
 
-    <h2>How do I prove nothing fires before consent?</h2>
+    <h2 id="proving-it">How do I prove nothing fires before consent?</h2>
     <p>With a check on every push, and a test in a real browser:</p>
     <ul>
       <li><strong>On every push.</strong> A check in the site's repository reads every HTML page and fails if any of them loads Tag Manager, Google Analytics, the Meta Pixel or Clarity directly. Only the consent script may load Tag Manager, so a tracking snippet pasted straight into a page fails the check.</li>
@@ -311,11 +329,11 @@
     </ul>
     <p>On this site there was no Tag Manager request before a choice or after a rejection, and Tag Manager loaded on the privacy page after Accept.</p>
 
-    <h2>What does the privacy page need?</h2>
+    <h2 id="privacy-page">What does the privacy page need?</h2>
     <p>It lists exactly what loads after Accept: Google Analytics, Microsoft Clarity and the Meta Pixel, with each one's cookies and how long the data is kept. It also names what loads regardless: GitHub Pages, the host, receives your IP address to deliver the page, and so does Google Fonts. Consent-first doesn't mean nothing leaves the browser, and the privacy page should say so.</p>
     <p>When a tag is added to or removed from Tag Manager, the privacy page and the notice's wording change with it.</p>
 
-    <h2>Questions, answered</h2>
+    <h2 id="faqs">Questions, answered</h2>
     <h3>Can I load Google Tag Manager before consent?</h3>
     <p>You can, if every tag inside it respects the visitor's choice. Loading Tag Manager only after the visitor accepts is simpler to prove: if Tag Manager hasn't loaded, none of its tags can have fired.</p>
     <h3>What is the difference between basic and advanced consent mode?</h3>
@@ -327,7 +345,7 @@
     <h3>How do I check that nothing fires before consent?</h3>
     <p>Open the site in a fresh browser profile with the Network tab open, filtered for Tag Manager, Google Analytics, Meta and Clarity. There should be no requests before a choice or after Reject all. After Accept all, Tag Manager should load on every page.</p>
 
-    <h2>Official guidance</h2>
+    <h2 id="sources">Official guidance</h2>
     <ul>
       <li><a href="https://developers.google.com/tag-platform/security/concepts/consent-mode" target="_blank" rel="noopener">Consent mode overview</a>, Google for Developers</li>
       <li><a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/how-do-the-rules-apply-to-online-advertising/" target="_blank" rel="noopener">How do the rules apply to online advertising?</a>, Information Commissioner's Office</li>
@@ -349,6 +367,7 @@
     <h2>Want to know what your site loads before consent?</h2>
     <p>Talk to Cai about how We Are Crank can help.</p>
     <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fconsent-first-analytics-ga4-meta-pixel-clarity%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
   </article>
   </main>
 

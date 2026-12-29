@@ -75,7 +75,8 @@
         "Claude",
         "Primary records"
       ],
-      "wordCount": 1219,
+      "wordCount": 1256,
+      "timeRequired": "PT6M",
       "mentions": [
         {
           "@type": "Thing",
@@ -179,7 +180,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Cai Thomas",
+          "name": "Home",
           "item": "https://www.caithomas.com/"
         },
         {
@@ -235,21 +236,38 @@
 
   <main id="main" class="stage section">
   <article class="glass window prose">
-    <span class="label"><a href="/insights/">Articles</a> / Family history</span>
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Using AI agents on a family tree</li></ol>
+    </nav>
+    <span class="label">Family history</span>
     <h1>Using AI agents on a family tree <span class="accent">without inventing ancestors</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 25 December 2026</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 25 December 2026 · 6 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#the-proof-rule">The proof rule</a></li>
+        <li><a class="chip" href="#other-trees">Other trees</a></li>
+        <li><a class="chip" href="#undoable-changes">Undoable changes</a></li>
+        <li><a class="chip" href="#read-back-saves">Read back saves</a></li>
+        <li><a class="chip" href="#record-sites">Record sites</a></li>
+        <li><a class="chip" href="#who-decides">Who decides</a></li>
+        <li><a class="chip" href="#ai-s-strengths">AI&#x27;s strengths</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
 
-    <h2>The short answer</h2>
+    <h2 id="short-answer">The short answer</h2>
     <p>AI agents can check a family tree far faster than a person can, but only if they are held to the rule good genealogists already follow: nothing goes in unless a primary record proves it. Since September 2026 I have run teams of Claude agents across my own 2,083-person tree, and the rules below have mattered more than the model. This is my own research, not my day job.</p>
 
-    <h2>What is the proof rule?</h2>
+    <h2 id="the-proof-rule">What is the proof rule?</h2>
     <p>A person or a fact goes into the tree only when a record made at the time proves it: a census return, a parish register, a civil registration index, a probate calendar and so on. The Board for Certification of Genealogists sets this out as the Genealogical Proof Standard: reasonably exhaustive research, complete citations, thorough analysis, conflicts resolved, and a conclusion written down.</p>
     <p>For agents I made it mechanical. Every finding has to quote the words in the source that carry the fact, and those words have to name the person plus at least one more thing: a date, a place, a relative, an occupation or a regiment. If an agent can't tell whether a record is about our man or a namesake, it records the find as uncertain and says why. A short honest record beats a long confident one.</p>
 
-    <h2>Why are other members' trees only leads?</h2>
+    <h2 id="other-trees">Why are other members' trees only leads?</h2>
     <p>Other people's online trees are full of facts copied from other trees, and errors travel with them. An agent may read one to learn where to look, but then it must find the record itself and cite that, never the tree. More than 350 people in my tree had come in from other trees, or belonged to a different family altogether, and no record could prove any of them.</p>
 
-    <h2>How do you make every change undoable?</h2>
+    <h2 id="undoable-changes">How do you make every change undoable?</h2>
     <p>Every change goes into a log: what changed, the full text it replaced, the source and the reasoning. Anything in the tree can be traced back to the record that justified it, and anything an agent got wrong can be put back.</p>
     <ul>
       <li><strong>Read the source immediately before the change.</strong> Not from memory, and not from an earlier session's notes. Pages move and transcriptions get corrected.</li>
@@ -257,10 +275,10 @@
       <li><strong>Check which person is on screen.</strong> Once, a baptism landed on the previous person's record because the page had not moved on. It sat so plausibly among her own facts that only the read-back caught it.</li>
     </ul>
 
-    <h2>Why read back every save?</h2>
+    <h2 id="read-back-saves">Why read back every save?</h2>
     <p>Because a save that reports success is not proof that anything was saved. On Ancestry, my agents found three ways a change could vanish with no error on screen: a fact description over 1,024 characters, a description containing a backslash, and a place name the site's list of places did not recognise. Each looked saved and wasn't. So the rule is to reload, read every fact back, and compare it with what was meant to go in.</p>
 
-    <h2>How should agents treat volunteer record sites?</h2>
+    <h2 id="record-sites">How should agents treat volunteer record sites?</h2>
     <p>Many of the best free record sites are run by charities and volunteers who give their data away. An agent that hammers them is a bad guest, and it gets everyone blocked. My rules:</p>
     <ul>
       <li><strong>One request at a time, spaced out.</strong> All the agents share one gateway that rate-limits each site.</li>
@@ -269,13 +287,13 @@
       <li><strong>Fetch a page once.</strong> The blocks I did hit came from my own request rate, re-fetching listings that had not changed since breakfast.</li>
     </ul>
 
-    <h2>Who decides what gets removed?</h2>
+    <h2 id="who-decides">Who decides what gets removed?</h2>
     <p>A person, not an agent. Agents never delete anyone. When someone doesn't belong, an agent detaches them from the family, lists them with the evidence, and I decide. Facts and sources can be removed when the evidence warrants it, with the old text kept in the log. Merges need the same care: on Ancestry the record you keep and the facts you keep can come from different sides of a merge, so every fact is read again afterwards.</p>
 
-    <h2>What is AI good at here, and what is it bad at?</h2>
+    <h2 id="ai-s-strengths">What is AI good at here, and what is it bad at?</h2>
     <p>It is good at the patient work: reading thousands of index entries, working out a birth range from an age, spotting a man who married at twelve or a child born after his mother's burial, and keeping a perfect log. It is bad at restraint. Left alone, it will claim a relationship a record doesn't state, pick one of several namesakes because the dates nearly fit, read words from the next column of a badly scanned page, or call a record "the only one" without searching the whole range. A separate verification pass, checking each finding against its source, caught these in the first run. The rules are there so they don't recur.</p>
 
-    <h2>Questions, answered</h2>
+    <h2 id="faqs">Questions, answered</h2>
     <h3>Can AI build my family tree for me?</h3>
     <p>It can do much of the searching and checking, but it shouldn't decide on its own. Hold it to one rule: every fact must quote a primary record that names the person. Keep a log of every change, and decide removals yourself.</p>
     <h3>Are other members' family trees reliable?</h3>
@@ -289,7 +307,7 @@
     <h3>Which AI do you use for family history?</h3>
     <p>Claude, from Anthropic, run as teams of agents with written rules, a shared change log and a separate checking pass.</p>
 
-    <h2>Sources and guides</h2>
+    <h2 id="sources">Sources and guides</h2>
     <ul>
       <li><a href="https://bcgcertification.org/ethics-standards" target="_blank" rel="noopener">Ethics and Standards: the Genealogical Proof Standard</a>, Board for Certification of Genealogists</li>
       <li><a href="https://www.irishgenealogy.ie/genealogical-research/how-to-start-your-family-history/" target="_blank" rel="noopener">How to approach family research</a>, Irish Genealogy</li>
@@ -307,6 +325,7 @@
     <h2>More on my family history research</h2>
     <p>The surnames I am tracing and the numbers behind this work are on my home page.</p>
     <a class="btn btn-accent" href="/#projects">See the family history project</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fai-agents-family-tree-research%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
   </article>
   </main>
 

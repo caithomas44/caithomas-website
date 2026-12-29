@@ -75,7 +75,8 @@
         "Meta Ads",
         "Performance review"
       ],
-      "wordCount": 1494,
+      "wordCount": 1533,
+      "timeRequired": "PT7M",
       "mentions": [
         {
           "@type": "Thing",
@@ -194,7 +195,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Cai Thomas",
+          "name": "Home",
           "item": "https://www.caithomas.com/"
         },
         {
@@ -250,18 +251,34 @@
 
   <main id="main" class="stage section">
   <article class="glass window prose">
-    <span class="label"><a href="/insights/">Articles</a> / Paid media</span>
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">A weekly paid media check that ends in decisions</li></ol>
+    </nav>
+    <span class="label">Paid media</span>
     <h1>A weekly paid media check that ends in <span class="accent">decisions, not a report</span></h1>
-    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 29 December 2026</p>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · 29 December 2026 · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-the-order">Why the order</a></li>
+        <li><a class="chip" href="#1-trust-the-numbers">1. Trust the numbers</a></li>
+        <li><a class="chip" href="#2-budget">2. Budget</a></li>
+        <li><a class="chip" href="#3-results">3. Results</a></li>
+        <li><a class="chip" href="#4-inside-campaigns">4. Inside campaigns</a></li>
+        <li><a class="chip" href="#5-decisions">5. Decisions</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
 
-    <h2>The short answer</h2>
+    <h2 id="short-answer">The short answer</h2>
     <p>Once a week, read Google Ads, Merchant Center and Meta in the same order: first whether the numbers can be trusted, then the budget, then results against target from campaign down, then the parts inside, such as search terms, products, audiences and ads. Turn every problem into one line with the figures, one suggested change and the money at stake. A person approves, denies or parks each line, and nothing changes in an account until they do.</p>
     <p>This is the weekly check I run for brands I've worked with at We Are Crank. It reads everything and changes nothing on its own.</p>
 
-    <h2>Why does the order matter?</h2>
+    <h2 id="why-the-order">Why does the order matter?</h2>
     <p>Each step depends on the one before. If tracking broke on Tuesday, every return figure since is wrong, and cutting a campaign for "poor results" punishes it for a broken tag. If the month's budget is nearly spent, a campaign that deserves more money can't have it. So I don't judge results until the numbers are trusted and the money is understood.</p>
 
-    <h2>Step 1: can the numbers be trusted?</h2>
+    <h2 id="1-trust-the-numbers">Step 1: can the numbers be trusted?</h2>
     <p>On Google Ads, four questions:</p>
     <ul>
       <li><strong>Is each conversion action still recording?</strong> Nothing in three days on an account that's spending means something broke.</li>
@@ -272,7 +289,7 @@
     <p>On Meta, the same questions: are the optimised events arriving from both browser and server, is deduplication working, and do purchases carry value and currency? I've written about <a href="/insights/why-ad-platforms-under-count-sales/">why platforms under-count sales</a> and how to fix it.</p>
     <p>If this step fails, I still run the rest, but every result line is marked "tracking in doubt". Conversions also arrive late, so the most recent day or two always look weak; I leave them out of every comparison.</p>
 
-    <h2>Step 2: is the budget on track?</h2>
+    <h2 id="2-budget">Step 2: is the budget on track?</h2>
     <ul>
       <li><strong>The brand's total budget comes first:</strong> the month's budget, spend to date, what should have been spent by today, and where the month ends at the current daily rate.</li>
       <li><strong>Then each campaign.</strong> One spending under 70% of its daily budget isn't delivering: the audience is too narrow, a bid is too low or ads aren't approved. One at its cap most days is held back, and Google shows "Limited by budget" in the campaign's status.</li>
@@ -280,7 +297,7 @@
     </ul>
     <p>When a campaign beats its target and is capped, I suggest more budget in steps of no more than 20%. On Meta, a large budget change can send an ad set back into learning; a small one is unlikely to.</p>
 
-    <h2>Step 3: how are results against target?</h2>
+    <h2 id="3-results">Step 3: how are results against target?</h2>
     <p>Every campaign, ad group, ad set and ad is judged against a target, taken in this order: the brand's confirmed target, then the campaign's own bidding target, then the account's own average over 90 days. Each gets one of six verdicts:</p>
     <ul>
       <li><strong>Loss:</strong> two sales' worth of spend and nothing back.</li>
@@ -293,7 +310,7 @@
     <p>"One sale's worth of spend" is the unit: average order value divided by target return, or the target cost per lead. It stops small numbers making big decisions. I compare the last 30 complete days with the 30 before, the last 7 with the 7 before for trend, and 90 days for search terms and products.</p>
     <p>Anything built in the last 14 days, still learning, or with its budget or bidding changed in the last 7 days is held back as "too early". On Meta, the Last significant edit column in Ads Manager shows when a change last reset learning.</p>
 
-    <h2>Step 4: what's working inside each campaign?</h2>
+    <h2 id="4-inside-campaigns">Step 4: what's working inside each campaign?</h2>
     <p>On Google Ads and Merchant Center:</p>
     <ul>
       <li><strong>Search terms.</strong> Searches with spend and nothing back become negative keywords, but never the brand's own name. Performance Max has a search terms report too.</li>
@@ -310,7 +327,7 @@
     </ul>
     <p>I also flag names that don't fit the <a href="/insights/campaign-naming-conventions-meta-google-linkedin/">naming convention</a>, because next week's report depends on them.</p>
 
-    <h2>Step 5: how does it become a list of decisions?</h2>
+    <h2 id="5-decisions">Step 5: how does it become a list of decisions?</h2>
     <p>A long report gets read once. A short list of decisions gets acted on. Each line holds what was found, with the figures and dates; one change, in plain words; what it should do and how it would be made; the money at stake each month; and a box to approve, deny or leave for later.</p>
     <p>Lines are sorted by money and marked high, medium or low. Some never become actions:</p>
     <ul>
@@ -321,7 +338,7 @@
     </ul>
     <p>Where a brand has separate targets for new and existing customers, the two are never merged into one line or one strategy. Approved changes are made one at a time and read back, so each one is known to have landed.</p>
 
-    <h2>Questions, answered</h2>
+    <h2 id="faqs">Questions, answered</h2>
     <h3>How often should I review paid media accounts?</h3>
     <p>Weekly for decisions about budgets, targets and structure. Check tracking and spend daily if you can, because a broken tag or a campaign that stops spending costs money every day nobody notices.</p>
     <h3>What should a weekly paid media check look at first?</h3>
@@ -333,7 +350,7 @@
     <h3>Why include Merchant Center in a weekly check?</h3>
     <p>Shopping and Performance Max depend on it. Disapproved products stop showing across Google and warnings can limit them, so a product problem can look like a campaign problem.</p>
 
-    <h2>Official guidance</h2>
+    <h2 id="sources">Official guidance</h2>
     <ul>
       <li><a href="https://support.google.com/google-ads/answer/2472708" target="_blank" rel="noopener">About the search terms report</a>, Google Ads Help</li>
       <li><a href="https://support.google.com/google-ads/answer/2616012" target="_blank" rel="noopener">Fix &quot;Limited by budget&quot; bid adjustments</a>, Google Ads Help</li>
@@ -355,6 +372,7 @@
     <h2>Want a weekly check that ends in decisions?</h2>
     <p>Talk to Cai about how We Are Crank can help.</p>
     <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fweekly-paid-media-optimisation-check%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
   </article>
   </main>
 
