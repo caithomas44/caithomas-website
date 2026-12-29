@@ -98,7 +98,8 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
     `· Updated <time datetime="…">…</time>` to the byline and set `article:modified_time`,
     `dateModified` and the page's `lastmod` in `sitemap.xml` to the same day.
   - `wordCount` is every visible word inside `<article>`; the reading time is that divided by 220.
-  - Family history articles cite a study by its title and journal, without the author's name.
+  - Family history articles never name a family member, but the authors of a cited study are named
+    (Cai, 29 December 2026).
 - Scheduled articles (since 22 December 2026): put the finished page on the `drafts` branch as
   `insights/<slug>/index.html`, with the day it should go live in its `article:published_time`. The
   Publish due articles workflow (`.github/workflows/publish.yml`, about 09:07 UTC each day; change the
