@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What AI agent work costs — Cai Thomas</title>
+  <meta name="description" content="Measured working times for AI agent tasks, why I count waiting separately from the work, and the rules that stop an agent wasting time.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/what-ai-agent-work-costs/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/what-ai-agent-work-costs/">
+  <meta property="og:title" content="What AI agent work costs, and how I keep it down">
+  <meta property="og:description" content="How long AI agent tasks really take, why the waiting is usually longer than the work, and the rules that keep both down.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/what-ai-agent-work-costs/ai-agent-working-time-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of how long AI agent work takes. Three boxes give measured working times: a small fix of one to three files takes two to five minutes, a feature across several files six to twelve minutes, and a large change across twenty to fifty files twenty to sixty minutes. A fourth, highlighted box is waiting, for tests, other systems and answers, which is counted separately and is usually longer than the work.">
+  <meta property="article:published_time" content="2027-01-29T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-29T09:00:00+00:00">
+  <meta property="article:section" content="AI agents">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="AI agent working time">
+  <meta property="article:tag" content="Claude">
+  <meta property="article:tag" content="Tokens and context windows">
+  <meta property="article:tag" content="Prompt caching">
+  <meta property="article:tag" content="Multi-agent systems">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/what-ai-agent-work-costs/#article",
+      "headline": "What AI agent work costs, and how I keep it down",
+      "description": "Cai Thomas gives measured working times for AI agent tasks, explains why waiting is counted separately from working time, and sets out the rules that keep both down: nothing runs unasked, each question is asked once, tests run once per change, and the agent reads its notes first.",
+      "url": "https://www.caithomas.com/insights/what-ai-agent-work-costs/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/what-ai-agent-work-costs/",
+      "image": "https://www.caithomas.com/insights/what-ai-agent-work-costs/ai-agent-working-time-diagram.png",
+      "datePublished": "2027-01-29T09:00:00+00:00",
+      "dateModified": "2027-01-29T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents",
+        "AI agent working time",
+        "Waiting time",
+        "Tokens and context windows",
+        "Prompt caching",
+        "Multi-agent systems"
+      ],
+      "articleSection": "AI agents",
+      "keywords": [
+        "AI agents",
+        "AI agent working time",
+        "Claude",
+        "Tokens and context windows",
+        "Prompt caching",
+        "Multi-agent systems"
+      ],
+      "wordCount": 1699,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://www.anthropic.com/claude"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "OpenAI",
+          "url": "https://openai.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Reducing latency",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Context windows",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Prompt caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Manage costs effectively",
+          "url": "https://code.claude.com/docs/en/costs",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Latency optimization",
+          "url": "https://developers.openai.com/api/docs/guides/latency-optimization",
+          "publisher": {
+            "@type": "Organization",
+            "name": "OpenAI"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "The Cost of Interrupted Work: More Speed and Stress",
+          "url": "https://ics.uci.edu/~gmark/chi08-mark.pdf",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Proceedings of ACM CHI 2008"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Gloria Mark"
+            },
+            {
+              "@type": "Person",
+              "name": "Daniela Gudith"
+            },
+            {
+              "@type": "Person",
+              "name": "Ulrich Klocke"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/what-ai-agent-work-costs/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does an AI agent take on a task?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In my measurements, two to five minutes of working time for a small fix touching one to three files, six to twelve for a feature across several files, and twenty to sixty for a large change across twenty to fifty files. Waiting for tests or for an answer comes on top, and is usually longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does an AI agent seem slow when the work is quick?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because most of the elapsed time is usually waiting: for automated tests, for another system, or for your answer. Count the waits separately from the working time and you can see which one to fix."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What makes an AI agent take longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The amount of text it has to read and write, which grows with every turn of a long session, the number of steps it runs one after another, and the model doing the work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do several AI agents finish a job faster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can shorten the clock time on a job that splits into independent pieces, but the total work goes up. Anthropic reports that its multi-agent systems use about 15 times more tokens than chats, so I split a job only when I have asked for that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop an AI agent wasting time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Let nothing run unless you asked for that action, have each question asked once and the answer recorded, run the tests once per change, pause work that is not needed, and have the agent read its notes before it starts."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/what-ai-agent-work-costs/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What AI agent work costs",
+          "item": "https://www.caithomas.com/insights/what-ai-agent-work-costs/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">What AI agent work costs</li></ol>
+    </nav>
+    <span class="label">AI agents</span>
+    <h1>What AI agent work costs, and <span class="accent">how I keep it down</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-29">29 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#working-times">Working times</a></li>
+        <li><a class="chip" href="#waiting">Waiting</a></li>
+        <li><a class="chip" href="#drivers">What drives time</a></li>
+        <li><a class="chip" href="#nothing-unasked">Nothing unasked</a></li>
+        <li><a class="chip" href="#less-waiting">Less waiting</a></li>
+        <li><a class="chip" href="#notes-first">Notes first</a></li>
+        <li><a class="chip" href="#side-by-side">Side by side</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>The cost I measure is time. On real tasks, an AI agent's working time is two to five minutes for a small fix touching one to three files, six to twelve minutes for a feature across several files, and twenty to sixty minutes for a large change across twenty to fifty files. The waiting around that work, for automated tests, for another system or for my answer, is usually longer than the work itself, so I count it separately. I keep both down with a few rules: nothing runs unless I asked for it, each question is asked once, tests run once per change, and the agent reads its notes before it starts.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/what-ai-agent-work-costs/ai-agent-working-time-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/what-ai-agent-work-costs/ai-agent-working-time-diagram.png" width="1600" height="900" alt="Diagram of how long AI agent work takes. Three boxes give measured working times: a small fix of one to three files takes two to five minutes, a feature across several files six to twelve minutes, and a large change across twenty to fifty files twenty to sixty minutes. A fourth, highlighted box is waiting, for tests, other systems and answers, which is counted separately and is usually longer than the work." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Working time is the short part; the waits around it are usually longer.</figcaption>
+    </figure>
+
+    <h2 id="working-times">How long does AI agent work really take?</h2>
+    <p>I work with AI agents (Claude, from Anthropic) on marketing work and on my family tree. These are the working times I have measured on real tasks, with every wait left out and counted on its own.</p>
+    <div class="table-wrap" role="region" aria-label="Working time by kind of task" tabindex="0">
+      <table>
+        <thead><tr><th>Kind of task</th><th>Working time</th><th>What usually adds waiting</th></tr></thead>
+        <tbody>
+          <tr><td>A small fix touching one to three files</td><td>2 to 5 minutes</td><td>Automated tests</td></tr>
+          <tr><td>A feature across several files</td><td>6 to 12 minutes</td><td>Automated tests, and my answer to a question</td></tr>
+          <tr><td>A large change across twenty to fifty files</td><td>20 to 60 minutes</td><td>Automated tests, another system, and my answers</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>None of these is long. If a job from the first row has taken an afternoon, the agent was probably not working on it for most of that time. Look first at the waits, then at work nobody asked for.</p>
+
+    <h2 id="waiting">Why count waiting separately from working time?</h2>
+    <p>Because the waits are usually longer than the work. Add the two together and a quick fix looks slow, with nothing to show which part to fix. I count three kinds of wait:</p>
+    <ul>
+      <li><strong>Automated tests.</strong> The checks that run on a change before it is accepted.</li>
+      <li><strong>Another system.</strong> Anything outside the agent that has to finish or respond first.</li>
+      <li><strong>My answer.</strong> A decision the agent needs from me before it can carry on.</li>
+    </ul>
+    <p>The vendor's own tooling draws a similar line.<a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Anthropic's guide to managing usage in Claude Code</a>, its coding agent, shows a session summary with two durations on separate lines: "Total duration (API)" and "Total duration (wall)". In the guide's example they read 6m 20s and 6h 33m 10s. That is Anthropic's example, not my measurement, but it makes the point: the clock time of a session says little about how long the work took.</p>
+    <p>The third wait runs both ways. While the agent waits for my answer, its question interrupts me. In <a href="https://ics.uci.edu/~gmark/chi08-mark.pdf" target="_blank" rel="noopener">a 2008 study by Gloria Mark, Daniela Gudith and Ulrich Klocke</a>, in the Proceedings of ACM CHI 2008, 48 people answered emails with and without interruptions by phone or instant message. They finished the interrupted tasks in less time, with no difference in quality, but reported more stress, higher frustration, more time pressure and more effort. So a question has a cost to me even when it is quick to answer. That is why I <a href="/insights/make-ai-ask-before-it-decides/">make the AI ask each decision once, as a direct question</a>.</p>
+
+    <h2 id="drivers">What drives the time an agent takes?</h2>
+    <p>Vendors count an agent's work in tokens, the small units of text a model reads and writes. Their documentation points to the same few drivers of time:</p>
+    <ul>
+      <li><strong>How much it reads and writes.</strong> Anthropic's guide to <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency" target="_blank" rel="noopener">reducing latency</a>, the time a model takes to respond, says: "The fewer tokens the model has to process and generate, the faster the response will be."</li>
+      <li><strong>How long the session has run.</strong> Each turn's input holds <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">all the conversation before it</a>, so every step in a long session carries what came earlier. Anthropic adds that as the token count grows, accuracy and recall degrade. It calls this context rot.</li>
+      <li><strong>How many steps run one after another.</strong> <a href="https://developers.openai.com/api/docs/guides/latency-optimization" target="_blank" rel="noopener">OpenAI's latency guide</a> puts it plainly: "Each sequential model or tool call adds another wait."</li>
+      <li><strong>Which model does the work.</strong> Anthropic's latency guide calls choosing the appropriate model one of the most direct ways to reduce latency, and its <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Claude Code guide</a> suggests a smaller model for simple delegated tasks.</li>
+      <li><strong>Whether repeated context is cached.</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a> lets the model resume from a part of the prompt it has already processed, which Anthropic says significantly reduces processing time for repetitive tasks. At the time of writing the cache has a five-minute lifetime by default, refreshed each time it is used. The same Claude Code guide notes that the first message after a break longer than the cache lifetime reprocesses the full context.</li>
+    </ul>
+
+    <h2 id="nothing-unasked">How do I stop an agent doing work nobody asked for?</h2>
+    <p>One rule does most of it: nothing runs unless I asked for that action. No unrequested checks, and no follow-ups I did not ask for. Every extra check is more working time, and often another wait.</p>
+    <p>The second rule is to pause work outright when it is not needed. Paused is not the same as idle. <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Anthropic's Claude Code guide</a> explains that a scheduled task fires on its interval even while a session is idle, sending the full context each time.</p>
+    <p>The same guide says vague requests such as "improve this codebase" trigger broad scanning, while specific requests let the agent work with minimal file reads.</p>
+
+    <h2 id="less-waiting">How do I cut the waiting?</h2>
+    <ul>
+      <li><strong>A question is asked once.</strong> The answer is recorded, so the agent never stops and waits for the same decision twice.</li>
+      <li><strong>Automated tests run once per change.</strong> Not over and over. Each extra run is the same wait again.</li>
+      <li><strong>Checks on other systems are spaced at least a minute apart.</strong> Asking another system whether it has finished every few seconds adds requests without adding progress. The same spacing matters when <a href="/insights/running-several-ai-agents-at-once/">running several AI agents at once</a>.</li>
+    </ul>
+
+    <h2 id="notes-first">Why does the agent read its notes first?</h2>
+    <p>Because rediscovering a project is work that has already been done once. Without notes, a new session reads the same files again and works out again what was already decided. So the agent reads the notes from last time before it does anything else.</p>
+    <p>Anthropic's advice for agents that span several sessions points the same way: design what is saved <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">so that context recovery is fast when a new session starts</a>. What I put in those notes, and what I leave out, is in <a href="/insights/giving-ai-agents-a-memory/">giving AI agents a memory</a>.</p>
+
+    <h2 id="side-by-side">When is it worth running pieces side by side?</h2>
+    <p>Only when I ask for it. A big job can be split so that its pieces run side by side. That shortens the clock time. It does not shorten the work.</p>
+    <p><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic's engineers report</a> that, in their data, agents typically use about 4 times more tokens than chat interactions, and multi-agent systems about 15 times more than chats. They also say that running work in parallel cut research time by up to 90% for complex queries, and that domains where all agents must share the same context, or that involve many dependencies, are not a good fit for multi-agent systems.</p>
+    <p>So splitting buys speed with extra work. That is a trade I want to choose each time, not one the agent makes for me.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>How long does an AI agent take on a task?</h3>
+    <p>In my measurements, two to five minutes of working time for a small fix touching one to three files, six to twelve for a feature across several files, and twenty to sixty for a large change across twenty to fifty files. Waiting for tests or for an answer comes on top, and is usually longer.</p>
+    <h3>Why does an AI agent seem slow when the work is quick?</h3>
+    <p>Because most of the elapsed time is usually waiting: for automated tests, for another system, or for your answer. Count the waits separately from the working time and you can see which one to fix.</p>
+    <h3>What makes an AI agent take longer?</h3>
+    <p>The amount of text it has to read and write, which grows with every turn of a long session, the number of steps it runs one after another, and the model doing the work.</p>
+    <h3>Do several AI agents finish a job faster?</h3>
+    <p>They can shorten the clock time on a job that splits into independent pieces, but the total work goes up. Anthropic reports that its multi-agent systems use about 15 times more tokens than chats, so I split a job only when I have asked for that.</p>
+    <h3>How do I stop an AI agent wasting time?</h3>
+    <p>Let nothing run unless you asked for that action, have each question asked once and the answer recorded, run the tests once per change, pause work that is not needed, and have the agent read its notes before it starts.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency" target="_blank" rel="noopener">Reducing latency</a>, Anthropic</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">Context windows</a>, Anthropic</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>, Anthropic</li>
+      <li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">Manage costs effectively</a>, Anthropic (Claude Code documentation)</li>
+      <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>, Anthropic</li>
+      <li><a href="https://developers.openai.com/api/docs/guides/latency-optimization" target="_blank" rel="noopener">Latency optimization</a>, OpenAI</li>
+      <li>Gloria Mark, Daniela Gudith and Ulrich Klocke, <a href="https://ics.uci.edu/~gmark/chi08-mark.pdf" target="_blank" rel="noopener">The Cost of Interrupted Work: More Speed and Stress</a>, Proceedings of ACM CHI 2008</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+      <li><a href="/insights/running-several-ai-agents-at-once/">Running several AI agents at once without them tripping over each other</a></li>
+      <li><a href="/insights/giving-ai-agents-a-memory/">Giving AI agents a memory: handover notes, dated decisions, and what not to store</a></li>
+      <li><a href="/insights/ai-agents-family-tree-research/">Using AI agents on a family tree without inventing ancestors</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI agents that don't waste your time?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fwhat-ai-agent-work-costs%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

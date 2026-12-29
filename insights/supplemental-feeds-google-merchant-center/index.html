@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplemental feeds — Cai Thomas</title>
+  <meta name="description" content="What a supplemental feed in Google Merchant Center is, when to use one, how it matches on the product ID, and how to check the changes took.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/">
+  <meta property="og:title" content="Supplemental feeds: fix the feed when you can't fix the shop">
+  <meta property="og:description" content="A supplemental feed adds or corrects product data in Merchant Center without touching the shop. When to use one, how to set it up and how to check it.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/supplemental-feed-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of how a supplemental feed works in Google Merchant Center, in four steps. The main feed sends every product. The supplemental feed holds the product ID and only the fields to add or change. Merchant Center matches the two on the ID. Google then uses the shop's products with those fields added or replaced. A supplemental feed cannot add or remove products.">
+  <meta property="article:published_time" content="2027-01-19T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-19T09:00:00+00:00">
+  <meta property="article:section" content="Shopping">
+  <meta property="article:tag" content="Supplemental feeds">
+  <meta property="article:tag" content="Google Merchant Center">
+  <meta property="article:tag" content="Product feeds">
+  <meta property="article:tag" content="Custom labels">
+  <meta property="article:tag" content="Attribute rules">
+  <meta property="article:tag" content="Google Shopping">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/#article",
+      "headline": "Supplemental feeds: fix the feed when you can't fix the shop",
+      "description": "Cai Thomas explains what a supplemental feed in Google Merchant Center is, when to use one instead of changing the shop, how it matches the main feed on the product ID, how to set one up, and how to check the changes took.",
+      "url": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/",
+      "image": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/supplemental-feed-diagram.png",
+      "datePublished": "2027-01-19T09:00:00+00:00",
+      "dateModified": "2027-01-19T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Supplemental feeds in Google Merchant Center",
+        "Supplemental data sources",
+        "Product ID matching",
+        "Custom labels",
+        "Attribute rules",
+        "Google Sheets data sources"
+      ],
+      "articleSection": "Shopping",
+      "keywords": [
+        "Supplemental feeds",
+        "Google Merchant Center",
+        "Product feeds",
+        "Custom labels",
+        "Attribute rules",
+        "Google Shopping"
+      ],
+      "wordCount": 1613,
+      "timeRequired": "PT7M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Merchant Center",
+          "url": "https://business.google.com/uk/merchant-center/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Ads",
+          "url": "https://business.google.com/uk/google-ads/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Supplemental data source",
+          "url": "https://support.google.com/merchants/answer/15624457",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Create a product data source",
+          "url": "https://support.google.com/merchants/answer/14990942",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Custom label 0–4 [custom_label_0–4]",
+          "url": "https://support.google.com/merchants/answer/6324473",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Set up your attribute rules",
+          "url": "https://support.google.com/merchants/answer/14994083",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "ID [id]",
+          "url": "https://support.google.com/merchants/answer/6324405",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Add products to Merchant Center using Google Sheets",
+          "url": "https://support.google.com/merchants/answer/2364723",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Update your product data source on a schedule",
+          "url": "https://support.google.com/merchants/answer/14991445",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a supplemental feed in Google Merchant Center?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A second data source that adds to or overrides fields in your main feed, matched on the product ID. Google now calls it a supplemental data source. It cannot add or remove products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a supplemental feed add new products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google says a supplemental data source cannot be used to add or remove products, or be used on its own. New products have to come from the main feed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a supplemental feed match products?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the product ID. The ID in the supplemental feed has to be exactly the ID in the main feed, including its case, and the supplemental feed's label has to match the main feed's feed label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often does a Google Sheets supplemental feed update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google says the default syncing schedule for a Google Sheets data source is every 24 hours. Scheduled fetches can run daily, weekly or monthly, and selecting Update in Merchant Center fetches at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use a supplemental feed or an attribute rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use an attribute rule when every product needs the same change, such as adding the brand to the start of each title. Use a supplemental feed when the value differs from product to product, such as a margin label."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a feed tool to use a supplemental feed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A supplemental feed can be a file or a Google Sheet, added in Merchant Center once the Advanced data source management add-on is switched on."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Supplemental feeds",
+          "item": "https://www.caithomas.com/insights/supplemental-feeds-google-merchant-center/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Supplemental feeds</li></ol>
+    </nav>
+    <span class="label">Shopping</span>
+    <h1>Supplemental feeds: fix the feed when you <span class="accent">can't fix the shop</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-19">19 January 2027</time> · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-it-is">What it is</a></li>
+        <li><a class="chip" href="#when-to-use">When to use</a></li>
+        <li><a class="chip" href="#which-fix">Which fix</a></li>
+        <li><a class="chip" href="#matching">Matching</a></li>
+        <li><a class="chip" href="#set-up">Set-up</a></li>
+        <li><a class="chip" href="#checks">Checks</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>A supplemental feed, which Google now calls a supplemental data source, is a second set of product data in Merchant Center that adds to or overrides fields in your main feed. The two are matched on the product ID, and a supplemental feed can't add or remove products. Use one when a field is missing or could be better and you can't change it in the shop: titles, custom labels, identifiers and product types.</p>
+    <p>Feed work, alongside tracking fixes, was behind 279% sales growth for a trading card games retailer I've worked with at We Are Crank.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/supplemental-feeds-google-merchant-center/supplemental-feed-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/supplemental-feeds-google-merchant-center/supplemental-feed-diagram.png" width="1600" height="900" alt="Diagram of how a supplemental feed works in Google Merchant Center, in four steps. The main feed sends every product. The supplemental feed holds the product ID and only the fields to add or change. Merchant Center matches the two on the ID. Google then uses the shop's products with those fields added or replaced. A supplemental feed cannot add or remove products." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>A supplemental feed changes fields on products the main feed already sends, matched on the product ID.</figcaption>
+    </figure>
+
+    <h2 id="what-it-is">What is a supplemental feed?</h2>
+    <p><a href="https://support.google.com/merchants/answer/15624457" target="_blank" rel="noopener">Google's own definition</a> is short: "Additional data sources you can use to enhance or override information in your primary data source." The primary data source is your main feed, the one the shop or its app sends. <a href="https://support.google.com/merchants/answer/14990942" target="_blank" rel="noopener">Google's page on creating data sources</a> adds the limits:</p>
+    <ul>
+      <li><strong>It can't add or remove products.</strong> Only the main feed does that. Nor can it be used on its own.</li>
+      <li><strong>It can be a file, a Google Sheet or the API.</strong></li>
+      <li><strong>It needs an add-on.</strong> The Supplemental sources tab only appears once "Advanced data source management" is switched on.</li>
+    </ul>
+    <p>The names have changed. Google now writes "data source" for feed, and what used to be feed rules are now "attribute rules". I use the older word here, as most people still do.</p>
+
+    <h2 id="when-to-use">When should I use one?</h2>
+    <p>When the product data needs to be better for ads than the shop can make it. I use supplemental feeds to add or correct product data without touching the shop:</p>
+    <ul>
+      <li><strong>Better titles.</strong> The shop keeps the title that suits its pages. The ad gets one with the brand, the product type and the detail people search for.</li>
+      <li><strong>Custom labels</strong> for margin, bestsellers, season and price band. <a href="https://support.google.com/merchants/answer/6324473" target="_blank" rel="noopener">Google's custom labels</a> are for reporting and bidding on groups of products, and Google says they "won't be shown to customers", so they don't belong on a product page.</li>
+      <li><strong>Missing identifiers,</strong> such as a GTIN the shop holds no value for.</li>
+      <li><strong>Product types:</strong> your own category path for each product.</li>
+    </ul>
+    <p>I also use one on top of the shop's own app where the app can't set a field. That keeps what works and fills the gap, as I describe in <a href="/insights/shopify-google-and-meta-apps-limits/">Shopify's own Google and Meta apps: what they set up, and what they miss</a>. Why these fields matter is in <a href="/insights/product-feed-fixes-shopping-performance-max/">product feed fixes that lift Shopping and Performance Max ROAS</a>.</p>
+
+    <h2 id="which-fix">Main feed, supplemental feed or attribute rule?</h2>
+    <p>A supplemental feed isn't the fix for everything. Price and availability have to match the product page, so they are put right in the shop, as I explain in <a href="/insights/merchant-center-disapprovals-causes-and-fixes/">Merchant Center disapprovals: the causes I see most, and the fix for each</a>.</p>
+    <p>Merchant Center also has <a href="https://support.google.com/merchants/answer/14994083" target="_blank" rel="noopener">attribute rules</a>, which "give you the ability to transform your data" after it arrives: Prepend and Append add words to the start or end of a value, and Find &amp; Replace swaps one phrase for another. A rule suits one change made to every product. A supplemental feed suits values that differ from product to product.</p>
+    <div class="table-wrap" role="region" aria-label="Which fix suits which feed problem" tabindex="0">
+      <table>
+        <thead><tr><th>Problem</th><th>Fix it in</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Price or availability is wrong</td><td>The shop, so the main feed follows</td><td>A sale price the page doesn't show</td></tr>
+          <tr><td>A product is missing from Google</td><td>The main feed</td><td>A supplemental feed can't add products</td></tr>
+          <tr><td>The title is too vague for ads</td><td>Supplemental feed</td><td>A title with brand, product type and size</td></tr>
+          <tr><td>You want to bid by margin or bestseller</td><td>Supplemental feed</td><td><code>custom_label_0</code> set to "high margin"</td></tr>
+          <tr><td>An identifier is missing</td><td>Supplemental feed</td><td>A GTIN the shop doesn't hold</td></tr>
+          <tr><td>The shop's app can't set a field</td><td>Supplemental feed</td><td>A product type for each product</td></tr>
+          <tr><td>Every product needs the same change</td><td>Attribute rule</td><td>The brand added to the start of every title</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="matching">How does a supplemental feed match the main feed?</h2>
+    <p>On the product ID. Google's set-up says the ID "helps match the product details from your supplemental data source to your primary data sources", and asks you to match it exactly. So my first check is that the IDs in the supplemental feed are exactly those in the main feed.</p>
+    <ul>
+      <li><strong>Same characters, same case.</strong> <a href="https://support.google.com/merchants/answer/6324405" target="_blank" rel="noopener">Google's ID page</a> says IDs are case-sensitive, and that IDs differing only by case can cause "issues matching them across supplemental and primary data source".</li>
+      <li><strong>IDs that don't change.</strong> Google asks for a stable ID for each product: "If you change the ID, you'll overwrite your product and its history." A changed ID also leaves its old row in the supplemental feed matching nothing.</li>
+      <li><strong>The same label.</strong> The supplemental feed's label has to match the main feed's feed label exactly, or the two don't link.</li>
+    </ul>
+
+    <h2 id="set-up">How do I set one up?</h2>
+    <ul>
+      <li><strong>Switch on the add-on.</strong> In Merchant Center, go to Settings, then Add-ons, and add Advanced data source management.</li>
+      <li><strong>Add the source.</strong> Go to Settings, then Data sources, open the Supplemental sources tab and select "Add supplemental product data". Choose a file, a Google Sheets template or the API.</li>
+      <li><strong>Match the label</strong> to the main feed's feed label.</li>
+      <li><strong>Attach it</strong> to the primary data source it should change.</li>
+      <li><strong>Fill it in.</strong> One column for the ID, then a column for each field you're changing, such as <code>title</code> or <code>custom_label_0</code>. One row per product.</li>
+    </ul>
+    <p>I keep the supplemental feed in a sheet or file the team can read. <a href="https://support.google.com/merchants/answer/2364723" target="_blank" rel="noopener">With Google Sheets</a>, Google says changes to the spreadsheet are reflected in Merchant Center automatically, and that "the default syncing schedule is every 24 hours".</p>
+    <p>I've worked with feed tools as well as supplemental feeds. A supplemental feed needs only Merchant Center and a sheet or file.</p>
+
+    <h2 id="checks">How do I check the changes took?</h2>
+    <p>A supplemental feed changes nothing until Merchant Center has fetched it. <a href="https://support.google.com/merchants/answer/14991445" target="_blank" rel="noopener">Scheduled fetches</a> run daily, weekly or monthly, and selecting Update on the Data source setup tab fetches at once. After each fetch I check that the changes took: that products in Merchant Center now carry the new titles and labels.</p>
+    <p>If nothing changed, go back to what the set-up asks for:</p>
+    <ul>
+      <li><strong>The IDs match exactly.</strong></li>
+      <li><strong>The label matches</strong> the main feed's feed label.</li>
+      <li><strong>It's attached</strong> to the right primary data source.</li>
+      <li><strong>No rule is in the way.</strong> By default, Google's rule for each attribute takes the value "from either your supplemental or primary data source". A custom attribute rule can change that.</li>
+    </ul>
+    <p>Then keep it current. A supplemental feed only covers the IDs in it, so a product added to the shop next month has no row until someone adds one. And a label such as "bestseller" is only true for as long as someone updates it.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>What is a supplemental feed in Google Merchant Center?</h3>
+    <p>A second data source that adds to or overrides fields in your main feed, matched on the product ID. Google now calls it a supplemental data source. It cannot add or remove products.</p>
+    <h3>Can a supplemental feed add new products?</h3>
+    <p>No. Google says a supplemental data source cannot be used to add or remove products, or be used on its own. New products have to come from the main feed.</p>
+    <h3>How does a supplemental feed match products?</h3>
+    <p>On the product ID. The ID in the supplemental feed has to be exactly the ID in the main feed, including its case, and the supplemental feed's label has to match the main feed's feed label.</p>
+    <h3>How often does a Google Sheets supplemental feed update?</h3>
+    <p>Google says the default syncing schedule for a Google Sheets data source is every 24 hours. Scheduled fetches can run daily, weekly or monthly, and selecting Update in Merchant Center fetches at once.</p>
+    <h3>Should I use a supplemental feed or an attribute rule?</h3>
+    <p>Use an attribute rule when every product needs the same change, such as adding the brand to the start of each title. Use a supplemental feed when the value differs from product to product, such as a margin label.</p>
+    <h3>Do I need a feed tool to use a supplemental feed?</h3>
+    <p>No. A supplemental feed can be a file or a Google Sheet, added in Merchant Center once the Advanced data source management add-on is switched on.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/merchants/answer/15624457" target="_blank" rel="noopener">Supplemental data source</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/14990942" target="_blank" rel="noopener">Create a product data source</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/6324473" target="_blank" rel="noopener">Custom label 0–4 [custom_label_0–4]</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/14994083" target="_blank" rel="noopener">Set up your attribute rules</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/6324405" target="_blank" rel="noopener">ID [id]</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/2364723" target="_blank" rel="noopener">Add products to Merchant Center using Google Sheets</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/merchants/answer/14991445" target="_blank" rel="noopener">Update your product data source on a schedule</a>, Google Merchant Center Help</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+      <li><a href="/insights/merchant-center-disapprovals-causes-and-fixes/">Merchant Center disapprovals: the causes I see most, and the fix for each</a></li>
+      <li><a href="/insights/shopify-google-and-meta-apps-limits/">Shopify's own Google and Meta apps: what they set up, and what they miss</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want better product data without changing your shop?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fsupplemental-feeds-google-merchant-center%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

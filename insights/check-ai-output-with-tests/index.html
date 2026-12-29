@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check AI output with tests — Cai Thomas</title>
+  <meta name="description" content="Too much AI-written copy to read? Count every line against its limit, check it against the brand's rules, test the checks, and keep a person to judge.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/check-ai-output-with-tests/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/check-ai-output-with-tests/">
+  <meta property="og:title" content="Check AI output with tests, not by eye">
+  <meta property="og:description" content="How to check AI-written ad copy when there is too much to read: automatic tests on every line, test lines that must fail, and a person for the judgement.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/check-ai-output-with-tests/ai-output-tests-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of four steps that replace reading every line of AI-written copy. First, every line is tested for length, banned words, unapproved claims, repeats and missing parts. Second, the tests are tested with lines known to be wrong. Third, all stored copy is checked again when a rule or a check changes. Fourth, a person signs off.">
+  <meta property="article:published_time" content="2027-01-08T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-08T09:00:00+00:00">
+  <meta property="article:section" content="AI in paid media">
+  <meta property="article:tag" content="AI ad copy">
+  <meta property="article:tag" content="AI evaluation">
+  <meta property="article:tag" content="Automated checks">
+  <meta property="article:tag" content="Responsive search ads">
+  <meta property="article:tag" content="Brand rules for AI">
+  <meta property="article:tag" content="Ad copy limits">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/check-ai-output-with-tests/#article",
+      "headline": "Check AI output with tests, not by eye",
+      "description": "How Cai Thomas checks AI-written ad copy when there is too much of it to read: every line counted against its platform limit and checked against the brand's written rules, test lines that must raise a flag, everything checked again when a rule changes, and a person for the judgement.",
+      "url": "https://www.caithomas.com/insights/check-ai-output-with-tests/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/check-ai-output-with-tests/",
+      "image": "https://www.caithomas.com/insights/check-ai-output-with-tests/ai-output-tests-diagram.png",
+      "datePublished": "2027-01-08T09:00:00+00:00",
+      "dateModified": "2027-01-08T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Testing AI-written ad copy",
+        "AI evaluation",
+        "Automated copy checks",
+        "Ad copy character limits",
+        "Brand rules for AI",
+        "Human sign-off"
+      ],
+      "articleSection": "AI in paid media",
+      "keywords": [
+        "AI ad copy",
+        "AI evaluation",
+        "Automated checks",
+        "Responsive search ads",
+        "Brand rules for AI",
+        "Ad copy limits"
+      ],
+      "wordCount": 1563,
+      "timeRequired": "PT7M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Ads",
+          "url": "https://ads.google.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Ads",
+          "url": "https://www.facebook.com/business/ads"
+        },
+        {
+          "@type": "Thing",
+          "name": "LinkedIn Ads",
+          "url": "https://business.linkedin.com/marketing-solutions/ads"
+        },
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://claude.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "OpenAI",
+          "url": "https://openai.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "About responsive search ads",
+          "url": "https://support.google.com/google-ads/answer/7684791",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Facebook Ads guide: image ad specs for Facebook Feed",
+          "url": "https://www.facebook.com/business/ads-guide/update/image/facebook-feed",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Single image ads advertising specifications",
+          "url": "https://www.linkedin.com/help/lms/answer/a426534",
+          "publisher": {
+            "@type": "Organization",
+            "name": "LinkedIn Marketing Solutions Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Define success criteria and build evaluations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Evaluation best practices",
+          "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+          "publisher": {
+            "@type": "Organization",
+            "name": "OpenAI"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/check-ai-output-with-tests/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you check AI-written ad copy at scale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn every rule that can be checked mechanically into an automatic test: length against the platform's limit, banned words, claims outside the approved list, repeats and missing required elements. Run the tests on every line before a person sees it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can an automatic check not judge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything that depends on taste, such as whether a line sounds like the brand. Mark those lines to check and send them to a person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you test the checks themselves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep a small set of test lines for each brand that are known to be wrong, each with the flag it must raise. If one of them passes, the fault is in the check."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should happen when a rule or a check changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check every stored set of copy again and read the differences before accepting the change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can a Google responsive search ad headline be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google says the headline fields support up to 30 characters and the description fields up to 90. A length test should treat both as hard limits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a person still need to sign off AI-written copy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The tests remove the mechanical reading, not the judgement. A person still signs off."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/check-ai-output-with-tests/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Check AI output with tests",
+          "item": "https://www.caithomas.com/insights/check-ai-output-with-tests/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Check AI output with tests</li></ol>
+    </nav>
+    <span class="label">AI in paid media</span>
+    <h1>Check AI output with tests, <span class="accent">not by eye</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-08">8 January 2027</time> · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-not-by-eye">Why not by eye</a></li>
+        <li><a class="chip" href="#what-to-test">What to test</a></li>
+        <li><a class="chip" href="#which-limit">Which limit</a></li>
+        <li><a class="chip" href="#test-the-tests">Test the tests</a></li>
+        <li><a class="chip" href="#when-things-change">Changes</a></li>
+        <li><a class="chip" href="#to-check">To check</a></li>
+        <li><a class="chip" href="#sign-off">Sign-off</a></li>
+        <li><a class="chip" href="#how-to-start">How to start</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>You stop relying on reading it. Every rule that can be checked mechanically becomes an automatic test: length against the platform's limit, banned words, claims outside the approved list, repeats and missing required elements. The tests run on every line before a person sees it, the tests themselves are tested with lines known to be wrong, and everything is checked again when a rule changes. A person still signs off, and spends that time on judgement, not on counting characters.</p>
+    <p>This is the checking step from <a href="/insights/ai-ad-copy-at-scale/">using AI to write ad copy for many brands</a>, taken apart.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/check-ai-output-with-tests/ai-output-tests-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/check-ai-output-with-tests/ai-output-tests-diagram.png" width="1600" height="900" alt="Diagram of four steps that replace reading every line of AI-written copy. First, every line is tested for length, banned words, unapproved claims, repeats and missing parts. Second, the tests are tested with lines known to be wrong. Third, all stored copy is checked again when a rule or a check changes. Fourth, a person signs off." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Tests take over the mechanical reading, and a person keeps the judgement.</figcaption>
+    </figure>
+
+    <h2 id="why-not-by-eye">Why isn't reading it enough?</h2>
+    <p>Because there is too much of it, and reading is weakest at the things that matter most. One Google responsive search ad takes <a href="https://support.google.com/google-ads/answer/7684791" target="_blank" rel="noopener">up to 15 headlines and 4 descriptions</a>. Multiply that by campaigns, audiences, platforms and brands, and nobody reads the last line as carefully as the first. Nobody can see by eye whether a headline is 30 characters or 31.</p>
+    <p>AI adds a second problem: it does not make the same mistake in the same place each time. OpenAI's guidance on evaluation starts from that point: <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">"Generative AI is variable. Models sometimes produce different output from the same input"</a>. It lists "it seems like it's working" among the things not to do, under the name "vibe-based evals". A read-through that found nothing wrong last week says little about this week's copy.</p>
+
+    <h2 id="what-to-test">What can a test check?</h2>
+    <p>Anything with a right answer that does not depend on taste. Every line of AI-written ad copy I work with is counted against its platform limit and checked against <a href="/insights/ai-brand-rules-file/">the brand's written rules</a>, automatically, before a person sees it. The examples are for a made-up outdoor shop.</p>
+    <div class="table-wrap" role="region" aria-label="Automatic checks on AI-written copy" tabindex="0">
+      <table>
+        <thead><tr><th>Check</th><th>What it catches</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Length</td><td>A line over the limit for its platform and field</td><td>"Waterproof walking boots for winter" as a Google headline: 35 characters against 30</td></tr>
+          <tr><td>Banned words</td><td>Words the brand's rules say never to use</td><td>"Cheap tents for summer", when the rules say never "cheap"</td></tr>
+          <tr><td>Unapproved claims</td><td>A number, award or claim that is not on the approved list</td><td>"Rated five stars by walkers", when no rating is on the list</td></tr>
+          <tr><td>Repeats</td><td>Lines that say the same thing in nearly the same words</td><td>"Free UK delivery" and "UK delivery is free" in one set</td></tr>
+          <tr><td>Missing elements</td><td>Something the rules require that is not there</td><td>An offer line without its end date</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Repeats matter more than they look. Google says that in a responsive search ad <a href="https://support.google.com/google-ads/answer/7684791" target="_blank" rel="noopener">"headlines and descriptions may appear in any order"</a>, and asks for "as many unique headlines as you can". Two lines that say the same thing can end up in the same ad.</p>
+    <p>Anthropic's guidance on building tests says to <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">"automate when possible"</a>, and rates checks done by code as the "fastest and most reliable" kind.</p>
+
+    <h2 id="which-limit">Which limit should a length test use?</h2>
+    <p>The one for that platform and that field. It also has to know whether the limit is hard or soft.</p>
+    <ul>
+      <li><strong>Hard limits.</strong> Google says its responsive search ad <a href="https://support.google.com/google-ads/answer/7684791" target="_blank" rel="noopener">headline fields "support up to 30 characters"</a> and its description fields up to 90. A line over that fails.</li>
+      <li><strong>Soft limits.</strong> LinkedIn says to use <a href="https://www.linkedin.com/help/lms/answer/a426534" target="_blank" rel="noopener">up to 150 characters of introductory text "to avoid truncation"</a>, with a maximum of 3,000. A longer line is allowed but gets cut off, so the test should flag it, not fail it.</li>
+      <li><strong>Recommendations.</strong> For an image ad in the Facebook feed, <a href="https://www.facebook.com/business/ads-guide/update/image/facebook-feed" target="_blank" rel="noopener">Meta recommends a 27-character headline</a> and 50 to 150 characters of primary text, at the time of writing.</li>
+    </ul>
+    <p>Count the way the platform counts: LinkedIn's 150 includes "spaces, emojis, and punctuation". The limits for each brand's platforms sit in its rules file, and I list the main ones in <a href="/insights/ai-ad-copy-at-scale/#platform-limits">the AI ad copy article</a>.</p>
+
+    <h2 id="test-the-tests">How do you know the tests themselves work?</h2>
+    <p>A broken check and clean copy look the same: no flags. So the checks are tested too. Each brand has its own small set of test lines with the flags they must raise: a line that should fail on length, one with a banned word, one with an unapproved claim. If one of those lines passes, the fault is in the check, not the copy.</p>
+    <p>Both vendors ask for the awkward cases on purpose. Anthropic's guidance says <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">"Don't forget to factor in edge cases!"</a>, and OpenAI's says test data should include <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">"typical cases, edge cases, and adversarial cases"</a>. For copy, that means the line one character over the limit, the banned word inside a longer word, and the claim reworded just enough to slip past.</p>
+
+    <h2 id="when-things-change">What happens when a rule or a check changes?</h2>
+    <p>Every stored set of copy is checked again, and I read the differences before the change is accepted. A new rule might flag lines that passed last month. A changed check might stop flagging something it should. Either way, the effect of the change is a list I can read.</p>
+    <p>OpenAI's guidance describes the same habit for any AI system: <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">"run evals on every change"</a>, and grow the set of tests over time.</p>
+
+    <h2 id="to-check">What about lines a test can't judge?</h2>
+    <p>They are marked "to check" and go to a person. A test can count characters and match words. It can't tell whether a line sounds like the brand, or whether a claim that is on the list is being stretched.</p>
+    <p>Anthropic's guidance is plain about the trade-off. Grading by code is fast and reliable, but it <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">"lacks nuance for more complex judgments"</a>. Both vendors also describe using a second model to grade the first. Anthropic's advice on that is to "test to ensure reliability first, then scale".</p>
+
+    <h2 id="sign-off">Does a person still sign off?</h2>
+    <p>Yes. The tests remove the mechanical reading, not the judgement. By the time a set of copy reaches a person, every line has been counted and checked, so their attention goes to the lines marked "to check" and to whether the set as a whole is good.</p>
+    <p>OpenAI's guidance says human review gives <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">"the highest quality" but is "slow and expensive"</a>. That is the reason to spend it only where a person is needed.</p>
+
+    <h2 id="how-to-start">How do you start?</h2>
+    <ul>
+      <li><strong>Write the rules down first.</strong> A test needs something to test against: the limits, the banned words, the approved claims. That is <a href="/insights/ai-brand-rules-file/">the rules file</a>.</li>
+      <li><strong>Turn each mechanical rule into a check.</strong> Start with length, because it has an exact answer.</li>
+      <li><strong>Write the lines that must fail.</strong> One for each check, for each brand, with the flag it should raise.</li>
+      <li><strong>Keep the copy.</strong> Stored copy is what lets you check everything again when a rule changes.</li>
+      <li><strong>Leave room for "to check".</strong> A check that can't decide should say so, not guess.</li>
+    </ul>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>How do you check AI-written ad copy at scale?</h3>
+    <p>Turn every rule that can be checked mechanically into an automatic test: length against the platform's limit, banned words, claims outside the approved list, repeats and missing required elements. Run the tests on every line before a person sees it.</p>
+    <h3>What can an automatic check not judge?</h3>
+    <p>Anything that depends on taste, such as whether a line sounds like the brand. Mark those lines to check and send them to a person.</p>
+    <h3>How do you test the checks themselves?</h3>
+    <p>Keep a small set of test lines for each brand that are known to be wrong, each with the flag it must raise. If one of them passes, the fault is in the check.</p>
+    <h3>What should happen when a rule or a check changes?</h3>
+    <p>Check every stored set of copy again and read the differences before accepting the change.</p>
+    <h3>How long can a Google responsive search ad headline be?</h3>
+    <p>Google says the headline fields support up to 30 characters and the description fields up to 90. A length test should treat both as hard limits.</p>
+    <h3>Does a person still need to sign off AI-written copy?</h3>
+    <p>Yes. The tests remove the mechanical reading, not the judgement. A person still signs off.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/google-ads/answer/7684791" target="_blank" rel="noopener">About responsive search ads</a>, Google Ads Help</li>
+      <li><a href="https://www.facebook.com/business/ads-guide/update/image/facebook-feed" target="_blank" rel="noopener">Facebook Ads guide: image ad specs for Facebook Feed</a>, Meta</li>
+      <li><a href="https://www.linkedin.com/help/lms/answer/a426534" target="_blank" rel="noopener">Single image ads advertising specifications</a>, LinkedIn Marketing Solutions Help</li>
+      <li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener">Define success criteria and build evaluations</a>, Anthropic</li>
+      <li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">Evaluation best practices</a>, OpenAI</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/ai-brand-rules-file/">The rules file: how to brief AI so it writes like the brand</a></li>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI copy that is tested before you read it?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fcheck-ai-output-with-tests%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI and the weekly review — Cai Thomas</title>
+  <meta name="description" content="Which parts of a weekly paid media review an AI agent can prepare, why it should only read, and where a person must decide and make the change.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/ai-weekly-paid-media-review/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/ai-weekly-paid-media-review/">
+  <meta property="og:title" content="Letting AI prepare the weekly review: read everything, change nothing">
+  <meta property="og:description" content="How an AI agent prepares the weekly review across Google Ads, Merchant Center and Meta: it reads everything, writes one decision sheet and changes nothing.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/ai-weekly-paid-media-review/ai-weekly-review-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of a weekly paid media review prepared by an AI agent, in four steps. First the agent reads Google Ads, Merchant Center, Meta and the budget with read-only access. Second it writes one decision sheet, one line per problem. Third a person approves, denies or parks each line. Fourth each approved change is made as its own confirmed step.">
+  <meta property="article:published_time" content="2027-01-23T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-23T09:00:00+00:00">
+  <meta property="article:section" content="AI in paid media">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Weekly paid media review">
+  <meta property="article:tag" content="Google Ads">
+  <meta property="article:tag" content="Merchant Center">
+  <meta property="article:tag" content="Meta Ads">
+  <meta property="article:tag" content="Human oversight">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/#article",
+      "headline": "Letting AI prepare the weekly review: read everything, change nothing",
+      "description": "Cai Thomas explains which parts of a weekly paid media review an AI agent can prepare, why it has read-only access, how its suggestions are checked, and where a person must decide and make the change.",
+      "url": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/",
+      "image": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/ai-weekly-review-diagram.png",
+      "datePublished": "2027-01-23T09:00:00+00:00",
+      "dateModified": "2027-01-23T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents in paid media",
+        "Weekly paid media review",
+        "Read-only access to ad accounts",
+        "Google Ads recommendations",
+        "Google Merchant Center",
+        "Meta Ads Manager"
+      ],
+      "articleSection": "AI in paid media",
+      "keywords": [
+        "AI agents",
+        "Weekly paid media review",
+        "Google Ads",
+        "Merchant Center",
+        "Meta Ads",
+        "Human oversight"
+      ],
+      "wordCount": 1658,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Ads",
+          "url": "https://business.google.com/uk/google-ads/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Merchant Center",
+          "url": "https://business.google.com/uk/merchant-center/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Ads Manager",
+          "url": "https://www.facebook.com/business/tools/ads-manager"
+        },
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://www.anthropic.com/claude"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "About recommendations",
+          "url": "https://support.google.com/google-ads/answer/3448398",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About optimisation score",
+          "url": "https://support.google.com/google-ads/answer/9061546",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About access levels in your Google Ads account",
+          "url": "https://support.google.com/google-ads/answer/9978556",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About change history",
+          "url": "https://support.google.com/google-ads/answer/19888",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Permissions Reference for Meta Technologies APIs",
+          "url": "https://developers.facebook.com/docs/permissions",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Our framework for developing safe and trustworthy agents",
+          "url": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Building effective AI agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an AI agent run a weekly paid media review on its own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can do the reading and write up what it finds. A person should still decide on every suggested change, and each approved change should be made as its own confirmed step."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an AI agent have edit access to an ad account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not to prepare a review. Reading is enough. Google Ads has a Read only access level that can view campaigns and run performance reports but cannot edit campaigns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Google Ads optimisation score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google's estimate of how well an account is set to perform, from 0% to 100%. Applying or dismissing a recommendation changes it, and Google says it is not used by Quality Score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you check an AI agent's suggestions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each suggestion should carry the numbers behind it and where to see them. Open that view in the account and compare. If the figures do not match, the line is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I see what was changed in a Google Ads account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change history lists the changes made to the account, its campaigns and ad groups during the past two years, with the email address of the user who made each one."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI and the weekly review",
+          "item": "https://www.caithomas.com/insights/ai-weekly-paid-media-review/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">AI and the weekly review</li></ol>
+    </nav>
+    <span class="label">AI in paid media</span>
+    <h1>Letting AI prepare the weekly review: <span class="accent">read everything, change nothing</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-23">23 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-it-reads">What it reads</a></li>
+        <li><a class="chip" href="#why-read-only">Why read-only</a></li>
+        <li><a class="chip" href="#who-does-what">Who does what</a></li>
+        <li><a class="chip" href="#decision-sheet">Decision sheet</a></li>
+        <li><a class="chip" href="#checking">Checking</a></li>
+        <li><a class="chip" href="#google-recommendations">Google's suggestions</a></li>
+        <li><a class="chip" href="#person-takes-over">Person takes over</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>An AI agent can do the reading for a weekly paid media review: every campaign, product issue and budget line across Google Ads, Merchant Center and Meta, in the same order each week. It writes what it finds as one sheet of decisions, each line carrying the numbers behind it and where to see them. It changes nothing in any account. A person approves, denies or parks each line, and each approved change is then made as its own, separately confirmed step.</p>
+    <p>This is how the weekly review is prepared for brands I've worked with at We Are Crank. The agent I work with is Claude.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/ai-weekly-paid-media-review/ai-weekly-review-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/ai-weekly-paid-media-review/ai-weekly-review-diagram.png" width="1600" height="900" alt="Diagram of a weekly paid media review prepared by an AI agent, in four steps. First the agent reads Google Ads, Merchant Center, Meta and the budget with read-only access. Second it writes one decision sheet, one line per problem. Third a person approves, denies or parks each line. Fourth each approved change is made as its own confirmed step." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>The agent does the reading; a person makes every decision, and every change is confirmed on its own.</figcaption>
+    </figure>
+
+    <h2 id="what-it-reads">What does the agent read, and in what order?</h2>
+    <p>An AI agent is an AI model that can use tools over many steps. Here the tools read ad accounts. For each brand, the agent reads four things:</p>
+    <ul>
+      <li><strong>The Google Ads account:</strong> conversion tracking, budgets, campaigns and what sits inside them.</li>
+      <li><strong>Merchant Center:</strong> the products and their issues.</li>
+      <li><strong>The Meta ads account:</strong> events, ad sets, audiences and ads.</li>
+      <li><strong>The budget:</strong> what the brand has to spend this month.</li>
+    </ul>
+    <p>It works in the same order as <a href="/insights/weekly-paid-media-optimisation-check/">my weekly paid media check</a>: trust the numbers first, then the budget, then results, then inside the campaigns, then decisions. The order matters to an agent for the same reason it matters to a person. A result means nothing until the tracking behind it can be trusted.</p>
+    <p>What comes out is one decision sheet per brand: the problems found and the changes suggested. No change is made in any account.</p>
+
+    <h2 id="why-read-only">Why should the agent change nothing?</h2>
+    <p>A wrong reading costs one line on a sheet, which I can deny. A wrong change costs money until somebody notices it.</p>
+    <p>Anthropic, which makes Claude, draws the same line in <a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents" target="_blank" rel="noopener">its framework for safe and trustworthy agents</a>. It describes its own coding agent as read-only by default: the agent can analyse and review, but has to ask a person before it modifies anything. The same page says people should keep control before high-stakes decisions are made. Moving a brand's budget is one of those.</p>
+    <p>There's a second reason. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic's guide to building agents</a> warns that an agent working on its own brings higher costs and "the potential for compounding errors". An agent that acts on its first reading can build a second change on a first mistake. An agent that only reads can't.</p>
+
+    <h2 id="who-does-what">Which parts can the AI prepare, and which stay with a person?</h2>
+    <p>The agent prepares every step. A person decides at every step. The split, in the order of the review:</p>
+    <div class="table-wrap" role="region" aria-label="What the AI prepares and what the person decides at each step of the review" tabindex="0">
+      <table>
+        <thead><tr><th>Step of the review</th><th>What the AI prepares</th><th>What the person decides</th></tr></thead>
+        <tbody>
+          <tr><td>1. Trust the numbers</td><td>Which conversion actions and events are recording, anything counted twice, values that look wrong</td><td>Whether a gap is a fault or a known change, and whether this week's results can be judged at all</td></tr>
+          <tr><td>2. Budget</td><td>Spend to date against the budget, and where the month ends at the current rate</td><td>Whether to move money, and whether the budget itself should change</td></tr>
+          <tr><td>3. Results</td><td>Each campaign against its target, with the figures</td><td>Whether the target is still the right one</td></tr>
+          <tr><td>4. Inside the campaigns</td><td>The search terms, products, audiences and ads that stand out, with the numbers</td><td>Which to act on, because the brand knows its stock, margins and plans</td></tr>
+          <tr><td>5. Decisions</td><td>One line per problem, with one suggested change</td><td>Approve, deny or park each line</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The pattern is the same in every row. The agent can read all of it, every week, in the same order. What it can't know is anything that isn't in the accounts: what was agreed with the brand, what's about to go on sale, why a weak campaign is being kept. That part is the person's.</p>
+
+    <h2 id="decision-sheet">What goes on each line of the decision sheet?</h2>
+    <p>Each suggestion is a single line I can approve, deny or park. A line holds:</p>
+    <ul>
+      <li><strong>What was found,</strong> in plain words.</li>
+      <li><strong>The numbers behind it:</strong> the figures and the dates they cover.</li>
+      <li><strong>Where to see them:</strong> the account, the report and the date range, so the same view can be opened.</li>
+      <li><strong>One suggested change.</strong> One, not a menu of options.</li>
+    </ul>
+    <p>Park is the third choice because some lines are neither a yes nor a no this week. A sheet with only two boxes forces an answer too early.</p>
+
+    <h2 id="checking">How do you check what the AI wrote?</h2>
+    <p>By making it show its working. Every suggestion carries the numbers behind it and where to see them, so checking a line means opening that view and comparing.</p>
+    <ul>
+      <li><strong>The figure on the sheet should be the figure in the account.</strong> If it isn't, the line is wrong, however good the reasoning sounds.</li>
+      <li><strong>A line without numbers isn't a suggestion yet.</strong> Send it back.</li>
+      <li><strong>Check the evidence, not the prose.</strong> An AI model writes a fluent explanation for a wrong number as easily as for a right one.</li>
+    </ul>
+    <p>The same principle, applied to AI-written ad copy, is in <a href="/insights/check-ai-output-with-tests/">Check AI output with tests, not by eye</a>.</p>
+
+    <h2 id="google-recommendations">Aren't Google's own recommendations the same thing?</h2>
+    <p>They are machine-written suggestions too, and Google presents them as something to review. Google says <a href="https://support.google.com/google-ads/answer/3448398" target="_blank" rel="noopener">its Recommendations page</a> works from the account's performance history, its campaign settings and trends across Google. The brand's margins, its stock and what was agreed last week aren't on that list.</p>
+    <p>Beside the recommendations sits the optimisation score. <a href="https://support.google.com/google-ads/answer/9061546" target="_blank" rel="noopener">Google defines it</a> as an estimate of how well the account is set to perform, from 0% to 100%. Applying a recommendation changes the score, and so does dismissing one, which is what Google says you can do with a recommendation that doesn't seem relevant to the campaign. The score is Google's estimate. It isn't a measure of results against the brand's own target.</p>
+    <p>An agent's suggestions deserve the same treatment: read each one against the target, and apply nothing just because a machine proposed it.</p>
+
+    <h2 id="person-takes-over">Where must a person take over?</h2>
+    <p>Twice: at the decision, and at the change.</p>
+    <ul>
+      <li><strong>The decision.</strong> Approve, deny or park, line by line. The agent suggests; it doesn't decide.</li>
+      <li><strong>The change.</strong> Anything approved is then made as its own step, confirmed separately. Approving a line on the sheet doesn't make the change.</li>
+    </ul>
+    <p>The platforms can enforce the reading half, so it doesn't rest on trust:</p>
+    <ul>
+      <li><strong>Google Ads has a Read only access level.</strong> In <a href="https://support.google.com/google-ads/answer/9978556" target="_blank" rel="noopener">Google's table of access levels</a>, a Read only user can view campaigns and run performance reports, but can't edit campaigns.</li>
+      <li><strong>Meta's API splits reading from managing.</strong> In <a href="https://developers.facebook.com/docs/permissions" target="_blank" rel="noopener">Meta's permissions reference</a>, <code>ads_read</code> gives an app access to ad reports through the Ads Insights API, while <code>ads_management</code> lets it both read and manage the ad account.</li>
+    </ul>
+    <p>Afterwards there's a record to check against. <a href="https://support.google.com/google-ads/answer/19888" target="_blank" rel="noopener">Google Ads change history</a> lists the changes made to an account, its campaigns and ad groups during the past two years, with the email address of the user who made each one. After a review that changes nothing, it should show nothing new.</p>
+    <p>Which actions always wait for a person is a subject of its own: <a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">Where a person must say yes: approval points for AI agents on ad accounts</a>.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Can an AI agent run a weekly paid media review on its own?</h3>
+    <p>It can do the reading and write up what it finds. A person should still decide on every suggested change, and each approved change should be made as its own confirmed step.</p>
+    <h3>Should an AI agent have edit access to an ad account?</h3>
+    <p>Not to prepare a review. Reading is enough. Google Ads has a Read only access level that can view campaigns and run performance reports but cannot edit campaigns.</p>
+    <h3>What is Google Ads optimisation score?</h3>
+    <p>Google's estimate of how well an account is set to perform, from 0% to 100%. Applying or dismissing a recommendation changes it, and Google says it is not used by Quality Score.</p>
+    <h3>How do you check an AI agent's suggestions?</h3>
+    <p>Each suggestion should carry the numbers behind it and where to see them. Open that view in the account and compare. If the figures do not match, the line is wrong.</p>
+    <h3>How can I see what was changed in a Google Ads account?</h3>
+    <p>Change history lists the changes made to the account, its campaigns and ad groups during the past two years, with the email address of the user who made each one.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/google-ads/answer/3448398" target="_blank" rel="noopener">About recommendations</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/9061546" target="_blank" rel="noopener">About optimisation score</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/9978556" target="_blank" rel="noopener">About access levels in your Google Ads account</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/19888" target="_blank" rel="noopener">About change history</a>, Google Ads Help</li>
+      <li><a href="https://developers.facebook.com/docs/permissions" target="_blank" rel="noopener">Permissions Reference for Meta Technologies APIs</a>, Meta for Developers</li>
+      <li><a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents" target="_blank" rel="noopener">Our framework for developing safe and trustworthy agents</a>, Anthropic</li>
+      <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective AI agents</a>, Anthropic</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/weekly-paid-media-optimisation-check/">A weekly paid media check that ends in decisions, not a report</a></li>
+      <li><a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">Where a person must say yes: approval points for AI agents on ad accounts</a></li>
+      <li><a href="/insights/check-ai-output-with-tests/">Check AI output with tests, not by eye</a></li>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want a weekly review that reads everything and changes nothing?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fai-weekly-paid-media-review%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval points for AI agents — Cai Thomas</title>
+  <meta name="description" content="Which actions an AI agent on your ad accounts can take alone, and which always wait for a person: changes, spend, publishing, sign-in and deletes.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/">
+  <meta property="og:title" content="Where a person must say yes: approval points for AI agents on ad accounts">
+  <meta property="og:description" content="Reading is free. Anything that changes an ad account waits for a go-ahead each time, previews are read, and sign-in, keys and permanent deletes stay with a person.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/approval-points-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of six kinds of action an AI agent might take on an ad account, and who decides each. Reading accounts, feeds and reports needs no approval. Suggestions come as one sheet of decisions. Changes are previewed first. Creating or changing anything needs a go-ahead each time. Spending, sending and publishing are confirmed with the exact item. Signing in, entering keys and permanent deletes are never done by the agent.">
+  <meta property="article:published_time" content="2027-01-11T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-11T09:00:00+00:00">
+  <meta property="article:section" content="AI in paid media">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Human approval">
+  <meta property="article:tag" content="Google Ads">
+  <meta property="article:tag" content="Meta ads">
+  <meta property="article:tag" content="Google Ads scripts">
+  <meta property="article:tag" content="Prompt injection">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/#article",
+      "headline": "Where a person must say yes: approval points for AI agents on ad accounts",
+      "description": "The approval points Cai Thomas works to when AI agents work on ad accounts: reading is free, every change needs a go-ahead each time, changes are previewed and the preview read, and signing in, keys and permanent deletes stay with a person.",
+      "url": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/",
+      "image": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/approval-points-diagram.png",
+      "datePublished": "2027-01-11T09:00:00+00:00",
+      "dateModified": "2027-01-11T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents on ad accounts",
+        "Human approval of AI actions",
+        "Google Ads access levels",
+        "Google Ads scripts preview mode",
+        "Meta ad account permissions",
+        "Prompt injection"
+      ],
+      "articleSection": "AI in paid media",
+      "keywords": [
+        "AI agents",
+        "Human approval",
+        "Google Ads",
+        "Meta ads",
+        "Google Ads scripts",
+        "Prompt injection"
+      ],
+      "wordCount": 1700,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Ads",
+          "url": "https://ads.google.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Ads Manager",
+          "url": "https://www.facebook.com/business/tools/ads-manager"
+        },
+        {
+          "@type": "Thing",
+          "name": "OWASP",
+          "url": "https://owasp.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "NIST AI Risk Management Framework",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "LLM06:2025 Excessive Agency",
+          "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "OWASP Gen AI Security Project"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "AI RMF Core",
+          "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "National Institute of Standards and Technology"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About access levels in your Google Ads account",
+          "url": "https://support.google.com/google-ads/answer/9978556",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Ad Accounts, Business Management APIs",
+          "url": "https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/ad-accounts/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Preview Mode",
+          "url": "https://developers.google.com/google-ads/scripts/docs/concepts/preview",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Scripts, Google for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About change history",
+          "url": "https://support.google.com/google-ads/answer/19888",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Mitigating the risk of prompt injections in browser use",
+          "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can an AI agent manage my ad account on its own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can read the account and prepare changes on its own. Anything that creates or changes something should wait for a person's go-ahead, each time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does one approval cover later changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Approval for one action does not carry over to the next. The exception is a standing permission, and only when it is written down with the date and who gave it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is preview mode in Google Ads scripts completely safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It makes no changes to campaign data, but Google says calls to other services proceed as normal. An email is still sent and a spreadsheet is still updated in preview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an AI agent have my ad account password?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Signing in and entering passwords or keys stay with a person, and so do permanent deletes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is prompt injection, and why does it matter on ad accounts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is an instruction hidden in content an AI reads, such as a web page or an email. An agent working on an ad account should treat anything it finds there as data, not as an order."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Approval points for AI agents",
+          "item": "https://www.caithomas.com/insights/approval-points-for-ai-agents-on-ad-accounts/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Approval points for AI agents</li></ol>
+    </nav>
+    <span class="label">AI in paid media</span>
+    <h1>Where a person must say yes: approval points for AI agents <span class="accent">on ad accounts</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-11">11 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-approval-points">Why it matters</a></li>
+        <li><a class="chip" href="#who-decides">Who decides</a></li>
+        <li><a class="chip" href="#reading">Reading</a></li>
+        <li><a class="chip" href="#changes">Changes</a></li>
+        <li><a class="chip" href="#preview">Preview</a></li>
+        <li><a class="chip" href="#never">Never the agent</a></li>
+        <li><a class="chip" href="#standing">Standing permission</a></li>
+        <li><a class="chip" href="#injected">Injected orders</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>An AI agent can read an ad account, its feeds and its reports without asking. Anything that creates or changes something waits for a person's go-ahead, each time, and spending money, sending a message or publishing is confirmed with the exact item first. Signing in, entering passwords or keys, and deleting permanently are never the agent's to do. Instructions it finds inside a web page, an email or a file are data, not orders.</p>
+    <p>These are the approval points I work to when AI agents work on ad accounts.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/approval-points-for-ai-agents-on-ad-accounts/approval-points-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/approval-points-for-ai-agents-on-ad-accounts/approval-points-diagram.png" width="1600" height="900" alt="Diagram of six kinds of action an AI agent might take on an ad account, and who decides each. Reading accounts, feeds and reports needs no approval. Suggestions come as one sheet of decisions. Changes are previewed first. Creating or changing anything needs a go-ahead each time. Spending, sending and publishing are confirmed with the exact item. Signing in, entering keys and permanent deletes are never done by the agent." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Reading is free. Everything that changes an account waits for a yes.</figcaption>
+    </figure>
+
+    <h2 id="why-approval-points">Why do ad accounts need approval points?</h2>
+    <p>An ad account spends real money and publishes in public. An agent that can change one can also change it wrongly, quickly and many times over.</p>
+    <p>OWASP's Gen AI Security Project lists this risk as <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">excessive agency</a>: "the vulnerability that enables damaging actions to be performed in response to unexpected, ambiguous or manipulated outputs from an LLM". It names three root causes: too much functionality, too many permissions and too much autonomy. Approval points deal with the third. The agent keeps the reading and the preparing, and a person keeps the decision.</p>
+    <p>NIST's <a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener">AI Risk Management Framework</a> asks for the same thing at the scale of an organisation: "Processes for human oversight are defined, assessed, and documented".</p>
+
+    <h2 id="who-decides">Which actions wait for a person?</h2>
+    <p>Every action an agent might take on an ad account falls into one of these rows:</p>
+    <div class="table-wrap" role="region" aria-label="Actions on an ad account, who decides each, and why" tabindex="0">
+      <table>
+        <thead><tr><th>Action</th><th>Who decides</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Reading accounts, feeds and reports</td><td>The agent, without asking</td><td>Reading changes nothing</td></tr>
+          <tr><td>Suggesting a change</td><td>The agent, on one sheet of decisions</td><td>A suggestion does nothing until it is approved</td></tr>
+          <tr><td>Previewing a change</td><td>The agent runs it; I read it</td><td>It shows what would change before anything does</td></tr>
+          <tr><td>Creating or changing anything in the account</td><td>Me, each time</td><td>One yes covers one action</td></tr>
+          <tr><td>Spending money, sending a message, publishing</td><td>Me, with the exact item in front of me</td><td>These reach people outside the account</td></tr>
+          <tr><td>Saving work in a named place</td><td>A standing permission, written down</td><td>It is on record: what, when and who allowed it</td></tr>
+          <tr><td>Signing in, entering passwords or keys, deleting permanently</td><td>Me only</td><td>The agent never does these</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="reading">What can the agent do without asking?</h2>
+    <p>Read. An agent may read accounts, feeds and reports without asking, because reading changes nothing. Finding what is wrong and preparing what to do about it are both reading jobs.</p>
+    <p>The platforms have access levels to match. Google Ads has <a href="https://support.google.com/google-ads/answer/9978556" target="_blank" rel="noopener">a Read-only level</a> that can "view campaigns and use planning tools"; the permission to "edit campaigns" starts at the Standard level. Meta's ad account permissions include <a href="https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/ad-accounts/" target="_blank" rel="noopener">a reporting-only level</a> that can "see data on ad performance". OWASP's advice is to limit an agent's permissions "to the minimum necessary". Where reading is all the job needs, a read-only level is the one that fits.</p>
+
+    <h2 id="changes">What needs a yes every time?</h2>
+    <p>Anything that creates or changes something in an ad account: a budget, a bid, a negative keyword, a new campaign, an ad switched on or off. Two rules apply:</p>
+    <ul>
+      <li><strong>Each time.</strong> Approval for one action does not carry over to the next. A yes to one budget change is not a yes to budget changes.</li>
+      <li><strong>The exact item.</strong> Spending money, sending a message and publishing are confirmed with the exact item first: this amount, this message to this person, this ad.</li>
+    </ul>
+    <p>Suggested changes reach me as one sheet of decisions, each a line to approve, deny or park, the same form as <a href="/insights/weekly-paid-media-optimisation-check/">my weekly paid media check</a>. A decision that turns up in the middle of a job comes as <a href="/insights/make-ai-ask-before-it-decides/">a direct question with a recommended answer</a>.</p>
+    <p>OWASP's guidance is the same: "require a human to approve high-impact actions before they are taken". It adds that the check belongs in the system being changed, not in the model: "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not." On an ad platform, that check is the access level of the login the work runs through.</p>
+
+    <h2 id="preview">How is a change checked before and after it runs?</h2>
+    <p>Before it runs, a change is previewed, and the preview is read. Google Ads scripts have <a href="https://developers.google.com/google-ads/scripts/docs/concepts/preview" target="_blank" rel="noopener">a preview mode</a> for this. Scripts run in it "make no changes to the actual campaign data"; the run "shows the changes that would have been made".</p>
+    <p>Preview has a limit worth knowing. Google's page says calls to other services "will proceed as normal": an email is sent whether the script was previewed or run, and spreadsheets are updated either way. A preview protects the campaigns, not everything else the script touches.</p>
+    <p>Any script that can write to an account is read-only by default, and it is put back to read-only after an approved change has run.</p>
+    <p>Afterwards, Google Ads keeps <a href="https://support.google.com/google-ads/answer/19888" target="_blank" rel="noopener">a change history</a> of "the changes made to your account, campaigns, and ad groups during the past 2 years". Its User column shows the email address of the person who made a change in the interface, and a change made through the API "might show 'Google Ads API' or a specific tool name". That is where to check that what was done matches what was approved.</p>
+
+    <h2 id="never">What does the agent never do?</h2>
+    <ul>
+      <li><strong>Sign in.</strong> The agent never signs in to anything.</li>
+      <li><strong>Enter passwords or keys.</strong> Not in an ad platform, and not anywhere else.</li>
+      <li><strong>Delete permanently.</strong> A permanent delete can't be put back, so it is mine.</li>
+    </ul>
+    <p>These are not approval points, because they are never offered for approval. The agent tells me the step is mine to do.</p>
+    <p>The platforms keep a top level of their own. On Google Ads, only an Admin can "give account access, change access levels, and cancel invitations from other users". On Meta, the admin level can "manage all aspects of campaigns, reporting, billing and ad account permissions". Who gets in, and who pays, sit at that level.</p>
+
+    <h2 id="standing">Can a permission ever stand?</h2>
+    <p>Yes, when it is written down. A standing permission, for example to save work in a named place, is recorded with the date and who gave it. Anything not on that record falls back to the rule above: one yes, one action.</p>
+    <p>The record does two jobs. The agent can check it instead of asking again, and anyone reading later can see what was allowed and since when. It is the same habit as keeping a brand's rules in <a href="/insights/ai-brand-rules-file/">one written file</a>: what is permitted is on the page, not in someone's memory.</p>
+
+    <h2 id="injected">What if a page or an email tells the agent to do something?</h2>
+    <p>It is treated as data, not as an order. An agent working on ads reads a great deal of text that neither of us wrote: landing pages, product feeds, other advertisers' sites, emails, documents. Any of it can hold a line addressed to the agent.</p>
+    <p>Anthropic calls these prompt injections, "adversarial instructions hidden within the content that AI models process". Its <a href="https://www.anthropic.com/research/prompt-injection-defenses" target="_blank" rel="noopener">research on browser agents</a> is plain about the risk: "every webpage an agent visits is a potential vector for attack", and "No browser agent is immune to prompt injection".</p>
+    <p>So the rule is about where an instruction comes from. Orders come from me. Text found along the way is material to read and report on, never something to act on. The approval points above are the second line of defence: an instruction that did slip through would still meet a step that needs my yes.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Can an AI agent manage my ad account on its own?</h3>
+    <p>It can read the account and prepare changes on its own. Anything that creates or changes something should wait for a person's go-ahead, each time.</p>
+    <h3>Does one approval cover later changes?</h3>
+    <p>No. Approval for one action does not carry over to the next. The exception is a standing permission, and only when it is written down with the date and who gave it.</p>
+    <h3>Is preview mode in Google Ads scripts completely safe?</h3>
+    <p>It makes no changes to campaign data, but Google says calls to other services proceed as normal. An email is still sent and a spreadsheet is still updated in preview.</p>
+    <h3>Should an AI agent have my ad account password?</h3>
+    <p>No. Signing in and entering passwords or keys stay with a person, and so do permanent deletes.</p>
+    <h3>What is prompt injection, and why does it matter on ad accounts?</h3>
+    <p>It is an instruction hidden in content an AI reads, such as a web page or an email. An agent working on an ad account should treat anything it finds there as data, not as an order.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">LLM06:2025 Excessive Agency</a>, OWASP Gen AI Security Project</li>
+      <li><a href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/" target="_blank" rel="noopener">AI RMF Core</a>, AI Risk Management Framework, National Institute of Standards and Technology</li>
+      <li><a href="https://support.google.com/google-ads/answer/9978556" target="_blank" rel="noopener">About access levels in your Google Ads account</a>, Google Ads Help</li>
+      <li><a href="https://developers.facebook.com/docs/business-management-apis/business-asset-management/guides/ad-accounts/" target="_blank" rel="noopener">Ad Accounts, Business Management APIs</a>, Meta for Developers</li>
+      <li><a href="https://developers.google.com/google-ads/scripts/docs/concepts/preview" target="_blank" rel="noopener">Preview Mode</a>, Google Ads Scripts, Google for Developers</li>
+      <li><a href="https://support.google.com/google-ads/answer/19888" target="_blank" rel="noopener">About change history</a>, Google Ads Help</li>
+      <li><a href="https://www.anthropic.com/research/prompt-injection-defenses" target="_blank" rel="noopener">Mitigating the risk of prompt injections in browser use</a>, Anthropic</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+      <li><a href="/insights/ai-brand-rules-file/">The rules file: how to brief AI so it writes like the brand</a></li>
+      <li><a href="/insights/weekly-paid-media-optimisation-check/">A weekly paid media check that ends in decisions, not a report</a></li>
+      <li><a href="/insights/check-ai-output-with-tests/">Check AI output with tests, not by eye</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI on your ad accounts with a person in charge?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fapproval-points-for-ai-agents-on-ad-accounts%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

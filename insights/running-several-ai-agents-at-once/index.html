@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Running several AI agents at once — Cai Thomas</title>
+  <meta name="description" content="How to run several AI agents at once: one writer per set of files, turns on anything shared, written handovers and spaced-out checks.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/running-several-ai-agents-at-once/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/running-several-ai-agents-at-once/">
+  <meta property="og:title" content="Running several AI agents at once without them tripping over each other">
+  <meta property="og:description" content="The rules that stop AI agents overwriting each other or acting twice: a lane each, one writer per set of files, turns on shared things, and handovers in writing.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/running-several-ai-agents-at-once/several-ai-agents-rules-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of six rules for running several AI agents at once. Each agent has one named job, and each set of files has one writer who saves only what it changed. Agents take turns on anything shared, hand work over in writing, share answers and space out their checks.">
+  <meta property="article:published_time" content="2027-01-17T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-17T09:00:00+00:00">
+  <meta property="article:section" content="AI agents">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Multi-agent systems">
+  <meta property="article:tag" content="Claude">
+  <meta property="article:tag" content="Locks and turn-taking">
+  <meta property="article:tag" content="Git">
+  <meta property="article:tag" content="Pull request reviews">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/#article",
+      "headline": "Running several AI agents at once without them tripping over each other",
+      "description": "How Cai Thomas runs several AI agents at once: a named job each, one writer per set of files, turns on shared logins, tabs and script slots, written handovers, shared answers and spaced-out checks.",
+      "url": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/",
+      "image": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/several-ai-agents-rules-diagram.png",
+      "datePublished": "2027-01-17T09:00:00+00:00",
+      "dateModified": "2027-01-17T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents",
+        "Multi-agent systems",
+        "Locks and mutual exclusion",
+        "Version control",
+        "Pull request reviews",
+        "Rate limits"
+      ],
+      "articleSection": "AI agents",
+      "keywords": [
+        "AI agents",
+        "Multi-agent systems",
+        "Claude",
+        "Locks and turn-taking",
+        "Git",
+        "Pull request reviews"
+      ],
+      "wordCount": 1680,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://claude.com/product/overview"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Git",
+          "url": "https://git-scm.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "GitHub",
+          "url": "https://github.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "How we built our multi-agent research system",
+          "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Reading 23: Locks and Synchronization",
+          "url": "https://web.mit.edu/6.005/www/fa15/classes/23-locks/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "MIT, 6.005 Software Construction"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "git-add documentation",
+          "url": "https://git-scm.com/docs/git-add",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Git"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Git Branching: Branches in a Nutshell",
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Git"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Pull request reviews",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews",
+          "publisher": {
+            "@type": "Organization",
+            "name": "GitHub Docs"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Best practices for using the REST API",
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+          "publisher": {
+            "@type": "Organization",
+            "name": "GitHub Docs"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can two AI agents work on the same files at the same time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not safely. Give each set of files one writer, and have every agent save only the files it changed itself, never everything in the folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a lock, in plain terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Something only one worker can hold at a time. An agent takes it before opening the shared thing and releases it afterwards. If another agent holds it, the agent stays out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an agent do if it finds another agent's half-finished work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leave it exactly as it is and step back. It does not know what the other agent was about to do, so finishing or tidying the work can break it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do several AI agents cost more to run than one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Anthropic says its multi-agent systems use about 15 times more tokens than chats, so they suit work that splits into separate jobs that can run side by side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should an AI agent check a shared service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I keep checks to no more than once a minute. GitHub's guidance for its own API is to make requests one after another, and to wait at least a minute before retrying after a rate limit error that gives no waiting time."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Running several AI agents at once",
+          "item": "https://www.caithomas.com/insights/running-several-ai-agents-at-once/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Running several AI agents at once</li></ol>
+    </nav>
+    <span class="label">AI agents</span>
+    <h1>Running several AI agents at once <span class="accent">without them tripping over each other</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-17">17 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#one-or-several">One or several</a></li>
+        <li><a class="chip" href="#what-goes-wrong">What goes wrong</a></li>
+        <li><a class="chip" href="#files">Files</a></li>
+        <li><a class="chip" href="#taking-turns">Taking turns</a></li>
+        <li><a class="chip" href="#handovers">Handovers</a></li>
+        <li><a class="chip" href="#checking">Checking</a></li>
+        <li><a class="chip" href="#rules">The rules</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Give each agent its own named job and its own files, so only one agent ever writes to any set of files. Where something can't be split, such as a login, a browser tab or a script slot, make the agents take turns: take the turn before opening it, do one thing, then release it and say what state it was left in. Move work between agents in writing, through handover notes and reviewed changes, and space out their checks on shared services.</p>
+    <p>I work with Claude agents on marketing work and on my family tree, and run many at once. These rules keep them apart.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/running-several-ai-agents-at-once/several-ai-agents-rules-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/running-several-ai-agents-at-once/several-ai-agents-rules-diagram.png" width="1600" height="900" alt="Diagram of six rules for running several AI agents at once. Each agent has one named job, and each set of files has one writer who saves only what it changed. Agents take turns on anything shared, hand work over in writing, share answers and space out their checks." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Six rules that stop several agents overwriting work or acting twice.</figcaption>
+    </figure>
+
+    <h2 id="one-or-several">Do you need several agents, or just one?</h2>
+    <p>Start with one. Anthropic's guide to building agents recommends <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">"finding the simplest solution possible, and only increasing complexity when needed"</a>. Several agents are more complex than one. They also use more: in its account of building a research system from several agents, Anthropic says <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">agents use about 4× more tokens than chat, and multi-agent systems about 15× more</a>. Tokens are the pieces of text an AI reads and writes, and they are what usage is counted in.</p>
+    <p><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">The same account says where that is worth it</a>: on work that splits into separate pieces that can run side by side. Work where every agent needs the same context is a poor fit. So the first test is whether the jobs are truly separate.</p>
+
+    <h2 id="what-goes-wrong">What goes wrong when agents share something?</h2>
+    <p>Three things, mostly:</p>
+    <ul>
+      <li><strong>Work is overwritten.</strong> Two agents change the same file, and the second save replaces the first.</li>
+      <li><strong>An action happens twice.</strong> Two agents each see a job that needs doing, and both do it.</li>
+      <li><strong>Half-done work is finished by the wrong agent.</strong> One agent finds something another left midway and tidies it up, without knowing what came next.</li>
+    </ul>
+    <p>MIT's software construction course warns that <a href="https://web.mit.edu/6.005/www/fa15/classes/23-locks/" target="_blank" rel="noopener">"race conditions caused by concurrent manipulation of shared mutable data are disastrous bugs"</a>. In plain words: two workers change the same thing at the same time, and the result depends on who got there last. Anthropic met the agent version: <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">"Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information."</a></p>
+
+    <h2 id="files">How do you keep agents out of each other's files?</h2>
+    <ul>
+      <li><strong>A named job each.</strong> Every agent I run has its own named job and its own lane. <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic's list of what each agent needs</a> makes a good brief: "an objective, an output format, guidance on the tools and sources to use, and clear task boundaries".</li>
+      <li><strong>One writer per set of files.</strong> If another agent needs a change there, it asks in writing. It does not make the change itself.</li>
+      <li><strong>Save only what you changed.</strong> An agent saves the files it changed itself, never "everything".</li>
+    </ul>
+    <p>That last rule matters most where work is kept in Git, the tool that records each version of a set of files. Its <code>git add</code> command takes the names of the files to save. It also has an "all" option, and <a href="https://git-scm.com/docs/git-add" target="_blank" rel="noopener">Git's documentation for the command</a> is plain about what that does when no files are named: "all files in the entire working tree are updated". In a folder several agents share, that includes work that isn't yours.</p>
+
+    <h2 id="taking-turns">How do agents take turns on something shared?</h2>
+    <p>Some things can't be given to one agent: a single login, one browser tab, a slot that holds one script at a time. For these, my agents take turns using a simple lock. MIT's course notes define one neatly: <a href="https://web.mit.edu/6.005/www/fa15/classes/23-locks/" target="_blank" rel="noopener">"A lock is an abstraction that allows at most one thread to own it at a time."</a> A thread is one strand of work inside a program. Here it is one agent.</p>
+    <p>The rules my agents follow:</p>
+    <ul>
+      <li><strong>Take the turn before opening the shared thing,</strong> not once you're inside.</li>
+      <li><strong>If it's busy, don't open it.</strong> A taken turn means another agent is partway through something.</li>
+      <li><strong>One action per turn.</strong> Then release it.</li>
+      <li><strong>Say what state you left it in,</strong> so the next agent doesn't have to guess.</li>
+      <li><strong>Never take over a session another agent is using.</strong></li>
+      <li><strong>Leave half-done work alone.</strong> If an agent finds something another agent left unfinished, it leaves it as it is and steps back.</li>
+    </ul>
+
+    <h2 id="handovers">How does work move from one agent to another?</h2>
+    <p>In writing. Work moves between my agents through written handovers and reviewed changes, never by one agent reaching into another's work.</p>
+    <p>For changes to files, the usual route is a branch and a review. Git's own book puts it this way: <a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" target="_blank" rel="noopener">"Branching means you diverge from the main line of development and continue to do work without messing with that main line."</a> On GitHub the change then goes into a pull request, where <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews" target="_blank" rel="noopener">reviews "let people comment on changes, suggest improvements, and approve or request changes"</a>, and administrators can require approvals before anything is merged. Someone other than the writer reads the change before it is merged.</p>
+    <p>Answers move the same way. An answer I give one agent is shared, so the others don't ask me again. How an agent should ask in the first place is in <a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask</a>, and which actions always wait for a person is in <a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">approval points for AI agents on ad accounts</a>.</p>
+
+    <h2 id="checking">How often should agents check a shared service?</h2>
+    <p>An agent waiting for a test run or a reply will check again every few seconds if you let it, and several agents doing that look like a flood to the service. My agents space out their checks on shared services: no more than once a minute.</p>
+    <p>GitHub's <a href="https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api" target="_blank" rel="noopener">best practices for its API</a>, the interface programs use to talk to it, give the same advice in more detail:</p>
+    <ul>
+      <li><strong>One request at a time.</strong> It says to "make requests serially instead of concurrently".</li>
+      <li><strong>Be told, don't keep asking.</strong> It says to "subscribe to webhook events instead of polling the API for data". A webhook is a message the service sends when something changes.</li>
+      <li><strong>Back off when refused.</strong> After a rate limit error that doesn't say how long to wait, "wait for at least one minute before retrying". Carrying on regardless "may result in the banning of your integration".</li>
+    </ul>
+    <p>A ban on a shared login stops every agent, not just the one that caused it. The same manners apply on volunteer-run record sites: see <a href="/insights/ai-agents-family-tree-research/">using AI agents on a family tree without inventing ancestors</a>.</p>
+
+    <h2 id="rules">What are the rules, in one table?</h2>
+    <p>The same rules, by the thing being shared:</p>
+    <div class="table-wrap" role="region" aria-label="Rules for things AI agents share" tabindex="0">
+      <table>
+        <thead><tr><th>Shared thing</th><th>The rule</th><th>What goes wrong without it</th></tr></thead>
+        <tbody>
+          <tr><td>A set of files</td><td>One writer, who saves only the files it changed</td><td>One save replaces or sweeps up another agent's work</td></tr>
+          <tr><td>A login, browser tab or script slot</td><td>Take the turn first. If it's busy, don't open it. One action, then release and say what state it's in. Never take over a session in use</td><td>Two agents act at once, an action is done twice, or one agent cuts another off midway</td></tr>
+          <tr><td>Half-done work</td><td>Leave it and step back</td><td>A tidy-up breaks what the other agent was partway through</td></tr>
+          <tr><td>Work passing between agents</td><td>A written handover or a reviewed change</td><td>Detail is lost, or one agent reaches into another's work</td></tr>
+          <tr><td>An answer from me</td><td>Shared with every agent</td><td>The same question is asked again</td></tr>
+          <tr><td>A shared service</td><td>Checks no more than once a minute</td><td>Rate limits, or a block that stops every agent</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Can two AI agents work on the same files at the same time?</h3>
+    <p>Not safely. Give each set of files one writer, and have every agent save only the files it changed itself, never everything in the folder.</p>
+    <h3>What is a lock, in plain terms?</h3>
+    <p>Something only one worker can hold at a time. An agent takes it before opening the shared thing and releases it afterwards. If another agent holds it, the agent stays out.</p>
+    <h3>What should an agent do if it finds another agent's half-finished work?</h3>
+    <p>Leave it exactly as it is and step back. It does not know what the other agent was about to do, so finishing or tidying the work can break it.</p>
+    <h3>Do several AI agents cost more to run than one?</h3>
+    <p>Yes. Anthropic says its multi-agent systems use about 15 times more tokens than chats, so they suit work that splits into separate jobs that can run side by side.</p>
+    <h3>How often should an AI agent check a shared service?</h3>
+    <p>I keep checks to no more than once a minute. GitHub's guidance for its own API is to make requests one after another, and to wait at least a minute before retrying after a rate limit error that gives no waiting time.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a>, Anthropic</li>
+      <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic</li>
+      <li><a href="https://web.mit.edu/6.005/www/fa15/classes/23-locks/" target="_blank" rel="noopener">Reading 23: Locks and Synchronization</a>, MIT, 6.005 Software Construction</li>
+      <li><a href="https://git-scm.com/docs/git-add" target="_blank" rel="noopener">git-add documentation</a>, Git</li>
+      <li><a href="https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell" target="_blank" rel="noopener">Git Branching: Branches in a Nutshell</a>, Git</li>
+      <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews" target="_blank" rel="noopener">Pull request reviews</a>, GitHub Docs</li>
+      <li><a href="https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api" target="_blank" rel="noopener">Best practices for using the REST API</a>, GitHub Docs</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+      <li><a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">Where a person must say yes: approval points for AI agents on ad accounts</a></li>
+      <li><a href="/insights/ai-agents-family-tree-research/">Using AI agents on a family tree without inventing ancestors</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want several AI agents working on your marketing, safely?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Frunning-several-ai-agents-at-once%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

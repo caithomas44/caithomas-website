@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta event match quality: what raises it — Cai Thomas</title>
+  <meta name="description" content="What Meta's event match quality score measures, the score to aim for, the customer details that raise it, and the fixes that make no difference.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/meta-event-match-quality/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/meta-event-match-quality/">
+  <meta property="og:title" content="Meta event match quality: what raises it, and what doesn't">
+  <meta property="og:description" content="What the score out of 10 measures, the number Meta says to aim for, which customer details to send and how to hash them, and what won't move it.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/meta-event-match-quality/event-match-quality-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of what raises Meta's event match quality and what doesn't. What raises it: hashed email and phone sent first; hashed name, town, postcode and country; and the click ID, browser ID, external ID, IP address and user agent. What doesn't: chasing page-view scores, hashing the fields Meta wants unhashed, and changing the click ID.">
+  <meta property="article:published_time" content="2027-01-22T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-22T09:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Event match quality">
+  <meta property="article:tag" content="Meta Conversions API">
+  <meta property="article:tag" content="Meta Pixel">
+  <meta property="article:tag" content="Meta Events Manager">
+  <meta property="article:tag" content="Server-side tracking">
+  <meta property="article:tag" content="Customer information parameters">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/meta-event-match-quality/#article",
+      "headline": "Meta event match quality: what raises it, and what doesn't",
+      "description": "Cai Thomas explains what Meta's event match quality score measures, the score Meta says to aim for, which customer details raise it and how each must be formatted and hashed, and what makes no difference.",
+      "url": "https://www.caithomas.com/insights/meta-event-match-quality/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/meta-event-match-quality/",
+      "image": "https://www.caithomas.com/insights/meta-event-match-quality/event-match-quality-diagram.png",
+      "datePublished": "2027-01-22T09:00:00+00:00",
+      "dateModified": "2027-01-22T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Meta event match quality",
+        "Meta Conversions API",
+        "Meta Pixel",
+        "Customer information parameters",
+        "Server-side tracking",
+        "Event deduplication"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Event match quality",
+        "Meta Conversions API",
+        "Meta Pixel",
+        "Meta Events Manager",
+        "Server-side tracking",
+        "Customer information parameters"
+      ],
+      "wordCount": 1657,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Meta Conversions API",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Pixel",
+          "url": "https://www.facebook.com/business/tools/meta-pixel"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Verifying Your Setup",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Dataset Quality API",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Best Practices - Conversions API",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Customer Information Parameters",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "ClickID and the fbp and fbc Parameters",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Handling Duplicate Pixel and Conversions API Events",
+          "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/meta-event-match-quality/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is event match quality in Meta Events Manager?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A score out of 10 that indicates how effective the customer information sent with your server events may be at matching them to a Meta account. Meta shows it for each event in Events Manager."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good event match quality score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meta's developer guidance says that, where possible, you should aim for 6.0 or higher. Judge it on events where the customer has given details, such as purchases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my page view score lower than my purchase score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A page view fires before the visitor has given any details, so there is little to match on. A purchase carries an email address, phone number, name and address, so it will always score higher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which details have to be hashed for Meta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email, phone number, first name, surname, town, postcode and country are hashed. The IP address, user agent, click ID and browser ID are not. Meta recommends hashing an external ID."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are fbp and fbc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are Meta's browser ID and click ID, kept in the _fbp and _fbc cookies. Meta recommends always sending both with server events."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/meta-event-match-quality/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Meta event match quality",
+          "item": "https://www.caithomas.com/insights/meta-event-match-quality/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Meta event match quality</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
+    <h1>Meta event match quality: what raises it, <span class="accent">and what doesn't</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-22">22 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-it-is">What it is</a></li>
+        <li><a class="chip" href="#good-score">Good score</a></li>
+        <li><a class="chip" href="#what-raises-it">What raises it</a></li>
+        <li><a class="chip" href="#formatting">Formatting</a></li>
+        <li><a class="chip" href="#click-and-browser-ids">Click and browser IDs</a></li>
+        <li><a class="chip" href="#what-doesnt">What doesn't</a></li>
+        <li><a class="chip" href="#deduplication">Deduplication</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Event match quality is Meta's score, out of 10, for how well the customer details sent with your server events can be matched to a Meta account. Meta's developer guidance is to aim for 6.0 or higher where possible. You raise it by sending more of the details Meta can match, formatted and hashed as Meta asks and with the visitor's consent: email and phone first, then name, town, postcode and country, plus the click ID, browser ID, IP address, user agent and an external ID. Events that fire before a visitor has given any details, such as page views, will always score lower than purchases.</p>
+    <p>I read the score for each event in Events Manager as part of <a href="/insights/why-ad-platforms-under-count-sales/">server-side tracking set-ups</a> for brands I've worked with at We Are Crank. This is what I send, and what I leave alone.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/meta-event-match-quality/event-match-quality-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/meta-event-match-quality/event-match-quality-diagram.png" width="1600" height="900" alt="Diagram of what raises Meta's event match quality and what doesn't. What raises it: hashed email and phone sent first; hashed name, town, postcode and country; and the click ID, browser ID, external ID, IP address and user agent. What doesn't: chasing page-view scores, hashing the fields Meta wants unhashed, and changing the click ID." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>More real customer details, on the events where customers give them, formatted and hashed as Meta asks.</figcaption>
+    </figure>
+
+    <h2 id="what-it-is">What is event match quality?</h2>
+    <p>When your server sends an event to Meta through the Conversions API, it sends details of the customer with it. Meta uses them to find the person's account, so the sale can be tied to the ad they saw. <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api" target="_blank" rel="noopener">Meta's Dataset Quality API page</a> defines event match quality as a score out of 10 that indicates how effective that customer information may be at matching events to a Meta account.</p>
+    <p>The same page says the score comes from three things: which customer information parameters arrive from your server, the quality of that information, and the percentage of events matched to a Meta account. It is calculated in real time and, at the time of writing, is available only for web events.</p>
+    <p>It is a score for each event, not one number for the whole pixel. <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices" target="_blank" rel="noopener">Meta's best practices for the Conversions API</a> say you can see it for each event in Events Manager, and that is where I read it.</p>
+
+    <h2 id="good-score">What is a good event match quality score?</h2>
+    <p>Meta gives one number. <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup" target="_blank" rel="noopener">Its guide to verifying a Conversions API set-up</a> says the score runs from 1 to 10 and that, where possible, Meta typically recommends aiming for 6.0 or higher. It adds that a high score can help decrease your cost per action, and that clicking the score shows details and recommendations for improving it.</p>
+    <p>Read that number with the event in mind. A purchase comes from someone who has just typed an email address, phone number and address into a checkout. A page view comes from someone who has typed nothing. So I don't chase the score on events that happen before the visitor has given any details, such as page views and product views: they will always score lower than a purchase.</p>
+
+    <h2 id="what-raises-it">What raises event match quality?</h2>
+    <p>More of the details Meta can match. I send them in this order, and only with the visitor's consent:</p>
+    <ul>
+      <li><strong>Email and phone first.</strong> Meta's best practices name email address and phone number, along with name and IP address, as examples of high-quality customer information.</li>
+      <li><strong>Then name, town, postcode and country,</strong> from the order or the form.</li>
+      <li><strong>The click ID and browser ID.</strong> Two values from Meta's own cookies, explained below.</li>
+      <li><strong>The IP address and user agent.</strong> Meta says the user agent is required for website events sent through the Conversions API, and that sending both may help improve event matching.</li>
+      <li><strong>An external ID.</strong> Your own ID for the customer. Meta's best practices say to include it, and an event ID, on all events.</li>
+    </ul>
+    <p>The parameters, by the names Meta uses:</p>
+    <div class="table-wrap" role="region" aria-label="Meta customer information parameters, what each is, and whether it is hashed" tabindex="0">
+      <table>
+        <thead><tr><th>Parameter</th><th>What it is</th><th>Hashed or not</th></tr></thead>
+        <tbody>
+          <tr><td><code>em</code></td><td>Email address, trimmed, in lower case</td><td>Hashed</td></tr>
+          <tr><td><code>ph</code></td><td>Phone number: digits only, with the country code and no leading zeros</td><td>Hashed</td></tr>
+          <tr><td><code>fn</code>, <code>ln</code></td><td>First name and surname, lower case, no punctuation</td><td>Hashed</td></tr>
+          <tr><td><code>ct</code></td><td>Town or city, lower case, no spaces or punctuation</td><td>Hashed</td></tr>
+          <tr><td><code>zp</code></td><td>Postcode, lower case, no spaces. Meta's UK example is m11ae</td><td>Hashed</td></tr>
+          <tr><td><code>country</code></td><td>Two-letter country code, lower case</td><td>Hashed</td></tr>
+          <tr><td><code>external_id</code></td><td>Your own unique ID for the customer</td><td>Hashing recommended</td></tr>
+          <tr><td><code>fbc</code></td><td>Click ID</td><td>Not hashed</td></tr>
+          <tr><td><code>fbp</code></td><td>Browser ID</td><td>Not hashed</td></tr>
+          <tr><td><code>client_ip_address</code></td><td>The visitor's IP address</td><td>Never hashed</td></tr>
+          <tr><td><code>client_user_agent</code></td><td>The user agent of the visitor's browser</td><td>Not hashed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="formatting">How should the details be formatted and hashed?</h2>
+    <p><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters" target="_blank" rel="noopener">Meta's customer information parameters page</a> gives a rule for each field and marks it hashing required, hashing recommended or do not hash. The points that matter most:</p>
+    <ul>
+      <li><strong>Format first, hash second.</strong> The same email typed two ways gives two different hashes, so tidy the text before hashing it.</li>
+      <li><strong>Meta hashes the address too.</strong> Town, postcode and country are hashed along with email, phone and name. Google's rules differ, as I set out in <a href="/insights/google-enhanced-conversions-what-to-send/">Google enhanced conversions: what to send and how to check it</a>.</li>
+      <li><strong>Phone numbers need the country code.</strong> Meta says a phone number must include one to be used for matching.</li>
+      <li><strong>Always send the country,</strong> even if every customer is in the same one.</li>
+      <li><strong>Never hash the IP address.</strong> The user agent, click ID and browser ID are also sent as they are.</li>
+    </ul>
+    <p>Meta says its systems are designed not to accept contact information that arrives unhashed, and that its Business SDK does the hashing automatically.</p>
+
+    <h2 id="click-and-browser-ids">What are the click ID and the browser ID?</h2>
+    <p>Both come from first-party cookies set by the Meta Pixel. <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc" target="_blank" rel="noopener">Meta's page on the fbp and fbc parameters</a> explains them:</p>
+    <ul>
+      <li><strong>The browser ID, <code>fbp</code>.</strong> The Pixel saves a unique identifier in an <code>_fbp</code> cookie for the website's domain.</li>
+      <li><strong>The click ID, <code>fbc</code>.</strong> When someone arrives from an ad, the page address carries an <code>fbclid</code> value. The click ID is built from it and kept in the <code>_fbc</code> cookie.</li>
+    </ul>
+    <p>Meta recommends always sending both cookie values with server events, and the click ID with every event. It also says the click ID is case sensitive: send it exactly as it arrived. If you store the two values rather than reading them fresh, Meta's best practices say to refresh them regularly.</p>
+
+    <h2 id="what-doesnt">What doesn't raise it?</h2>
+    <p>Some things won't move the score, and some hold it down:</p>
+    <ul>
+      <li><strong>Chasing page views.</strong> An event that fires before the visitor has given any details has little to match on. I leave those scores alone.</li>
+      <li><strong>Placeholder values.</strong> Meta's diagnostics flag events where a large share carry the same placeholder email or phone number rather than a real one.</li>
+      <li><strong>The wrong IP address.</strong> The same diagnostics flag events with no IP address, an IP address that belongs to a privacy relay rather than the customer, and server IP addresses that don't match the Pixel's.</li>
+      <li><strong>A click ID on too few events.</strong> That is flagged as well.</li>
+      <li><strong>Sending details without consent.</strong> A higher score is no reason to send what the visitor hasn't agreed to.</li>
+    </ul>
+
+    <h2 id="deduplication">Where does deduplication fit?</h2>
+    <p>Event match quality is about matching an event to a person. Deduplication is about counting it once. I check both: the same event ID has to be on the browser and server copies of each event. <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">Meta's deduplication page</a> says the Pixel's <code>eventID</code> must match the server's <code>event_id</code>, and that copies are only deduplicated within 48 hours of the first. There is more on this in <a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">Meta catalogue ads: fix the tracking and the catalogue before the creative</a>.</p>
+    <p>After a change, Meta says you should be able to verify events in Events Manager within 20 minutes of sending them. Finding each event there, with its details, is one step of <a href="/insights/conversion-tracking-audit/">a conversion tracking audit</a>.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>What is event match quality in Meta Events Manager?</h3>
+    <p>A score out of 10 that indicates how effective the customer information sent with your server events may be at matching them to a Meta account. Meta shows it for each event in Events Manager.</p>
+    <h3>What is a good event match quality score?</h3>
+    <p>Meta's developer guidance says that, where possible, you should aim for 6.0 or higher. Judge it on events where the customer has given details, such as purchases.</p>
+    <h3>Why is my page view score lower than my purchase score?</h3>
+    <p>A page view fires before the visitor has given any details, so there is little to match on. A purchase carries an email address, phone number, name and address, so it will always score higher.</p>
+    <h3>Which details have to be hashed for Meta?</h3>
+    <p>Email, phone number, first name, surname, town, postcode and country are hashed. The IP address, user agent, click ID and browser ID are not. Meta recommends hashing an external ID.</p>
+    <h3>What are fbp and fbc?</h3>
+    <p>They are Meta's browser ID and click ID, kept in the _fbp and _fbc cookies. Meta recommends always sending both with server events.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/verifying-setup" target="_blank" rel="noopener">Verifying Your Setup</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/dataset-quality-api" target="_blank" rel="noopener">Dataset Quality API</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices" target="_blank" rel="noopener">Best Practices - Conversions API</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/customer-information-parameters" target="_blank" rel="noopener">Customer Information Parameters</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters/fbp-and-fbc" target="_blank" rel="noopener">ClickID and the fbp and fbc Parameters</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events" target="_blank" rel="noopener">Handling Duplicate Pixel and Conversions API Events</a>, Meta for Developers</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">Meta catalogue ads: fix the tracking and the catalogue before the creative</a></li>
+      <li><a href="/insights/google-enhanced-conversions-what-to-send/">Google enhanced conversions: what to send and how to check it</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want to know why your event match quality is low?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fmeta-event-match-quality%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make the AI ask — Cai Thomas</title>
+  <meta name="description" content="How to stop an AI agent guessing at decisions that are yours: one written rule that turns each decision into a question with a recommended answer.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/make-ai-ask-before-it-decides/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/make-ai-ask-before-it-decides/">
+  <meta property="og:title" content="Make the AI ask: decisions as questions, with a recommended answer">
+  <meta property="og:description" content="A written rule for AI agents: ask at once, as a direct question with concrete options and the recommended one first. What is never a question, and how to keep questions few.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/make-ai-ask-before-it-decides/make-ai-ask-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of how an AI agent handles a decision that belongs to a person, in four steps. First it checks any fact it can look up. Then it asks at once: one direct question with concrete options and its recommended option first. It carries on with work that does not depend on the answer, and it records the answer so the question is never asked twice.">
+  <meta property="article:published_time" content="2027-01-05T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-05T09:00:00+00:00">
+  <meta property="article:section" content="AI agents">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Human in the loop">
+  <meta property="article:tag" content="Human oversight of AI">
+  <meta property="article:tag" content="Clarifying questions">
+  <meta property="article:tag" content="Agent instructions">
+  <meta property="article:tag" content="Claude">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/#article",
+      "headline": "Make the AI ask: decisions as questions, with a recommended answer",
+      "description": "Cai Thomas gives every AI agent he works with one written rule: when it needs a decision, it asks at once, as a direct question with concrete options and its recommended option first. What is never a question, and how the questions are kept few.",
+      "url": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/",
+      "image": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/make-ai-ask-diagram.png",
+      "datePublished": "2027-01-05T09:00:00+00:00",
+      "dateModified": "2027-01-05T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents",
+        "Human in the loop",
+        "Human oversight of AI",
+        "Clarifying questions from AI agents",
+        "Written instructions for AI agents",
+        "Claude"
+      ],
+      "articleSection": "AI agents",
+      "keywords": [
+        "AI agents",
+        "Human in the loop",
+        "Human oversight of AI",
+        "Clarifying questions",
+        "Agent instructions",
+        "Claude"
+      ],
+      "wordCount": 1694,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://www.anthropic.com/claude"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "OpenAI Agents SDK",
+          "url": "https://openai.github.io/openai-agents-python/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Commissioner's Office",
+          "url": "https://ico.org.uk/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Building effective agents",
+          "url": "https://www.anthropic.com/engineering/building-effective-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Our framework for developing safe and trustworthy agents",
+          "url": "https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Handle approvals and user input",
+          "url": "https://code.claude.com/docs/en/agent-sdk/user-input",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Claude Agent SDK documentation, Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Human-in-the-loop",
+          "url": "https://openai.github.io/openai-agents-python/human_in_the_loop/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "OpenAI Agents SDK documentation"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "The Cost of Interrupted Work: More Speed and Stress",
+          "url": "https://ics.uci.edu/~gmark/chi08-mark.pdf",
+          "publisher": {
+            "@type": "Organization",
+            "name": "University of California, Irvine (author's copy)"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Gloria Mark"
+            },
+            {
+              "@type": "Person",
+              "name": "Daniela Gudith"
+            },
+            {
+              "@type": "Person",
+              "name": "Ulrich Klocke"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "name": "How do we ensure individual rights in our AI systems?",
+          "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Information Commissioner's Office"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I stop an AI agent guessing at decisions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give it a written rule: when it needs a decision, an answer or direction, it asks at once, as a direct question with concrete options and its recommended option first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should an AI agent ask before every step?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Facts it can check for itself are not questions, and work that does not depend on your answer should carry on. Questions are for decisions that are yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a good question from an AI agent look like?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One direct question, a short list of concrete options, and the option the agent recommends first. You should be able to answer it in a word or two."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an AI agent never offer as an option?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything only you may do. In my rule that is signing in, permanent deletes, and entering passwords or keys. The agent says plainly that the step is mine and sets it out as numbered steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to a question when I am away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The agent carries on with everything that does not depend on the answer, and only that part waits. Its status update ends by asking each open decision."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Make the AI ask",
+          "item": "https://www.caithomas.com/insights/make-ai-ask-before-it-decides/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Make the AI ask</li></ol>
+    </nav>
+    <span class="label">AI agents</span>
+    <h1>Make the AI ask: decisions as questions, <span class="accent">with a recommended answer</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-05">5 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-agents-guess">Why agents guess</a></li>
+        <li><a class="chip" href="#the-rule">The rule</a></li>
+        <li><a class="chip" href="#buried-decisions">Buried decisions</a></li>
+        <li><a class="chip" href="#good-questions">Good questions</a></li>
+        <li><a class="chip" href="#never-a-question">Never a question</a></li>
+        <li><a class="chip" href="#fewer-questions">Fewer questions</a></li>
+        <li><a class="chip" href="#rubber-stamps">Rubber stamps</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Give the agent one written rule. When it needs a decision, an answer or direction from you, it asks at once, as a direct question with concrete options and its recommended option first. Anything it can check for itself is not a question, so it checks. While it waits, it carries on with the work that doesn't depend on your answer, and each answer is recorded so you are not asked twice.</p>
+    <p>That is the standing rule I give every AI agent I work with, on marketing work and on my own family tree.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/make-ai-ask-before-it-decides/make-ai-ask-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/make-ai-ask-before-it-decides/make-ai-ask-diagram.png" width="1600" height="900" alt="Diagram of how an AI agent handles a decision that belongs to a person, in four steps. First it checks any fact it can look up. Then it asks at once: one direct question with concrete options and its recommended option first. It carries on with work that does not depend on the answer, and it records the answer so the question is never asked twice." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>A fact gets checked, a decision gets asked, and the answer is written down once.</figcaption>
+    </figure>
+
+    <h2 id="why-agents-guess">Why does an AI agent guess instead of asking?</h2>
+    <p>An agent is built to finish the task. When it reaches a choice that is really yours, such as which offer leads the ad or whether a campaign is paused, the quickest way to finish is to pick one and keep going. You find out later, or you don't.</p>
+    <p>The second failure is quieter. The agent sees the choice but buries it: one line in the middle of a long update, or a list at the end headed "waiting on you". It hasn't guessed, but it hasn't asked either, and the work stalls.</p>
+    <p>Anthropic's guide to <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">building effective agents</a> describes what should happen: agents "can then pause for human feedback at checkpoints or when encountering blockers". Its <a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents" target="_blank" rel="noopener">framework for safe and trustworthy agents</a> calls the balance between agent autonomy and human oversight a "central tension in agent design", and says people should keep control of how their goals are pursued, "particularly before high-stakes decisions are made". That leaves the practical part: how the agent should ask.</p>
+
+    <h2 id="the-rule">What is the rule I give every agent?</h2>
+    <p>One written rule, the same for every agent. In short:</p>
+    <ul>
+      <li><strong>Ask at once.</strong> The moment the agent needs a decision, an answer or direction, it asks. It doesn't save the question for the end of the job.</li>
+      <li><strong>Ask directly.</strong> One question, put to me, that I can answer in a word or two.</li>
+      <li><strong>Give concrete options.</strong> Real choices I can pick from, not "how would you like to proceed?".</li>
+      <li><strong>Put the recommended option first.</strong> The agent has just read the detail and I haven't, so it says which it would choose.</li>
+    </ul>
+    <p>It is written down once and applies to every job, in the same way as <a href="/insights/ai-brand-rules-file/">the rules file an AI reads before it writes for a brand</a>.</p>
+    <p>The tools already allow for this. The Claude Agent SDK documentation describes <a href="https://code.claude.com/docs/en/agent-sdk/user-input" target="_blank" rel="noopener">a question tool</a> the model calls "when Claude needs more direction on a task with multiple valid approaches", with the questions shown as multiple-choice options. At the time of writing, each call holds one to four questions with two to four options each. OpenAI's Agents SDK has <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">a human-in-the-loop flow</a> that pauses a run "until a person approves or rejects sensitive tool calls". The tools give the agent a way to ask. The rule tells it when and how.</p>
+
+    <h2 id="buried-decisions">What does a buried decision look like?</h2>
+    <p>The rule names three forms a decision must never take:</p>
+    <ul>
+      <li><strong>The "waiting on you" list.</strong> A status update that ends with things that need me. A list is not a question: it doesn't give the choices, or say which the agent would pick.</li>
+      <li><strong>The "check this before you send it" note.</strong> The agent wasn't sure, went ahead, and handed the doubt to me without saying what to look at.</li>
+      <li><strong>The "shall I?" in passing.</strong> A question tucked into a paragraph about something else. It is easy to miss, and silence can then be read as a yes.</li>
+    </ul>
+    <p>In each case the decision is there, but I have to dig it out. Under the rule each one becomes a question of its own, with options.</p>
+
+    <h2 id="good-questions">What does a good question look like?</h2>
+    <p>The examples below are invented, for a made-up shop. The pattern is the same each time: what the agent found, the options, and the one it recommends first.</p>
+    <div class="table-wrap" role="region" aria-label="Buried asks against direct questions" tabindex="0">
+      <table>
+        <thead><tr><th>Instead of</th><th>The agent asks</th></tr></thead>
+        <tbody>
+          <tr><td>"Waiting on you: the sale end date."</td><td>"When does the sale end? 1. Sunday night, as the site banner says (recommended). 2. Another date: tell me which."</td></tr>
+          <tr><td>"Headlines drafted. Check the claims before they go live."</td><td>"Headline 4 says 'award-winning', which is not on the approved list. 1. Swap it for the approved delivery line (recommended). 2. Cut the headline. 3. Add the claim to the approved list."</td></tr>
+          <tr><td>"The search campaign is over its target cost, shall I pause it?", halfway down an update</td><td>"The search campaign has been over its target cost per lead for 14 days. 1. Cut its budget by a fifth and look again in a week (recommended). 2. Pause it. 3. Leave it as it is."</td></tr>
+          <tr><td>"Which currency does the shop sell in?"</td><td>Nothing. It reads the shop's settings and carries on.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each of the first three can be answered with a number, and the answer can't be misread. It is the same idea as <a href="/insights/weekly-paid-media-optimisation-check/">my weekly paid media check</a>, which ends in lines to approve, deny or park instead of a report.</p>
+
+    <h2 id="never-a-question">What should never be a question?</h2>
+    <p>Two things.</p>
+    <ul>
+      <li><strong>Facts the agent can check.</strong> If the answer is in the account, the feed, the site or the files, the agent looks it up. Asking me costs my time and shows it hasn't looked.</li>
+      <li><strong>Things only I may do.</strong> Signing in, deleting anything permanently, and entering passwords or keys are never offered as options. The agent tells me plainly that the step is mine, and sets it out as numbered steps.</li>
+    </ul>
+    <p>The second matters because an option on a list looks like something the agent will do if I pick it. Those steps stay with me, so they never appear as a choice. On my family tree the same line holds: <a href="/insights/ai-agents-family-tree-research/">agents never delete a person</a>, and I decide what is removed.</p>
+
+    <h2 id="fewer-questions">How do you stop it asking every five minutes?</h2>
+    <p>Every question is an interruption, and an interruption costs more than the minute it takes. In <a href="https://ics.uci.edu/~gmark/chi08-mark.pdf" target="_blank" rel="noopener">a study by Gloria Mark, Daniela Gudith and Ulrich Klocke</a>, 48 people answered batches of emails with and without interruptions. Interrupted, they finished sooner and with no loss of quality, but after only 20 minutes they reported more stress, frustration, time pressure and effort.</p>
+    <p>So the aim is few questions, each one worth asking:</p>
+    <ul>
+      <li><strong>Check first.</strong> A fact the agent can look up never reaches me as a question.</li>
+      <li><strong>Ask once.</strong> An answer I give is recorded, so I am not asked again.</li>
+      <li><strong>Keep working.</strong> When I'm away, the agent carries on with everything that doesn't depend on the answer. Only the part that needs me waits.</li>
+      <li><strong>Close the loop.</strong> A status update ends by asking each decision that is still open, one question each.</li>
+    </ul>
+
+    <h2 id="rubber-stamps">Does a recommended answer turn me into a rubber stamp?</h2>
+    <p>It could, if I stopped reading the options. The Information Commissioner's Office makes the point in <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/" target="_blank" rel="noopener">its guidance on AI and data protection</a>. That guidance covers automated decisions about people, a much stricter setting than ad work, but the test carries over. Safeguards "cannot be token gestures", it says, and a decision does not escape the rules on automated decisions "just because a human has 'rubber-stamped' it". Reviewers "must 'weigh-up' and 'interpret' the recommendation".</p>
+    <p>Concrete options are what make that possible. The alternatives sit beside the recommendation, so picking a different one is as easy as agreeing. A bare "shall I?" offers only yes.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>How do I stop an AI agent guessing at decisions?</h3>
+    <p>Give it a written rule: when it needs a decision, an answer or direction, it asks at once, as a direct question with concrete options and its recommended option first.</p>
+    <h3>Should an AI agent ask before every step?</h3>
+    <p>No. Facts it can check for itself are not questions, and work that does not depend on your answer should carry on. Questions are for decisions that are yours.</p>
+    <h3>What does a good question from an AI agent look like?</h3>
+    <p>One direct question, a short list of concrete options, and the option the agent recommends first. You should be able to answer it in a word or two.</p>
+    <h3>What should an AI agent never offer as an option?</h3>
+    <p>Anything only you may do. In my rule that is signing in, permanent deletes, and entering passwords or keys. The agent says plainly that the step is mine and sets it out as numbered steps.</p>
+    <h3>What happens to a question when I am away?</h3>
+    <p>The agent carries on with everything that does not depend on the answer, and only that part waits. Its status update ends by asking each open decision.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>, Anthropic</li>
+      <li><a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents" target="_blank" rel="noopener">Our framework for developing safe and trustworthy agents</a>, Anthropic</li>
+      <li><a href="https://code.claude.com/docs/en/agent-sdk/user-input" target="_blank" rel="noopener">Handle approvals and user input</a>, Claude Agent SDK documentation, Anthropic</li>
+      <li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">Human-in-the-loop</a>, OpenAI Agents SDK documentation</li>
+      <li>Gloria Mark, Daniela Gudith and Ulrich Klocke, <a href="https://ics.uci.edu/~gmark/chi08-mark.pdf" target="_blank" rel="noopener">The Cost of Interrupted Work: More Speed and Stress</a>, University of California, Irvine (author's copy)</li>
+      <li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/" target="_blank" rel="noopener">How do we ensure individual rights in our AI systems?</a>, Information Commissioner's Office</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/ai-brand-rules-file/">The rules file: how to brief AI so it writes like the brand</a></li>
+      <li><a href="/insights/ai-agents-family-tree-research/">Using AI agents on a family tree without inventing ancestors</a></li>
+      <li><a href="/insights/weekly-paid-media-optimisation-check/">A weekly paid media check that ends in decisions, not a report</a></li>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI agents that ask before they decide?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fmake-ai-ask-before-it-decides%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

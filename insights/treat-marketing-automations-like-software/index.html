@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treat automations like software — Cai Thomas</title>
+  <meta name="description" content="Scripts, feed rules and AI prompts run live campaigns. How to change them safely: branches, tests, a findings list and a release record.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/treat-marketing-automations-like-software/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/treat-marketing-automations-like-software/">
+  <meta property="og:title" content="Treat marketing automations like software: tests, a findings list and a release record">
+  <meta property="og:description" content="Treat every script, rule set and prompt that touches live marketing as software: review each change, test every fix, list every finding and record each release.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/treat-marketing-automations-like-software/marketing-automation-change-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of how a change to a marketing script, rule set or prompt reaches live campaigns, in four steps. First the change is made on a branch, a copy and not the live version. Second the tests run automatically, and a fix brings a test that fails without it. Third the change is reviewed, then merged. Fourth the release is recorded: what changed, when, and how to go back.">
+  <meta property="article:published_time" content="2027-01-26T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-26T09:00:00+00:00">
+  <meta property="article:section" content="AI in paid media">
+  <meta property="article:tag" content="Marketing automation">
+  <meta property="article:tag" content="Automated testing">
+  <meta property="article:tag" content="Regression testing">
+  <meta property="article:tag" content="AI prompts">
+  <meta property="article:tag" content="Release records">
+  <meta property="article:tag" content="Change control">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/#article",
+      "headline": "Treat marketing automations like software: tests, a findings list and a release record",
+      "description": "Cai Thomas explains how he changes the scripts, feed rules and AI prompts that run live campaigns without breaking them: a branch and a review, a test with every fix, one numbered findings list, a release record and a read-only status check.",
+      "url": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/",
+      "image": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/marketing-automation-change-diagram.png",
+      "datePublished": "2027-01-26T09:00:00+00:00",
+      "dateModified": "2027-01-26T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Marketing automation",
+        "Automated testing",
+        "Regression testing",
+        "AI prompts",
+        "Release records",
+        "Change control"
+      ],
+      "articleSection": "AI in paid media",
+      "keywords": [
+        "Marketing automation",
+        "Automated testing",
+        "Regression testing",
+        "AI prompts",
+        "Release records",
+        "Change control"
+      ],
+      "wordCount": 1688,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "GitHub",
+          "url": "https://github.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Site Reliability Engineering (book)",
+          "url": "https://sre.google/sre-book/table-of-contents/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Keep a Changelog",
+          "url": "https://keepachangelog.com/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Publishing, versions, and approvals",
+          "url": "https://support.google.com/tagmanager/answer/6107163",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Tag Manager Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Pull requests",
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+          "publisher": {
+            "@type": "Organization",
+            "name": "GitHub Docs"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Self Testing Code",
+          "url": "https://martinfowler.com/bliki/SelfTestingCode.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "martinfowler.com"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Continuous integration",
+          "url": "https://docs.github.com/en/actions/get-started/continuous-integration",
+          "publisher": {
+            "@type": "Organization",
+            "name": "GitHub Docs"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Test Coverage",
+          "url": "https://martinfowler.com/bliki/TestCoverage.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "martinfowler.com"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Keep a Changelog",
+          "url": "https://keepachangelog.com/en/1.1.0/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Keep a Changelog"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Site Reliability Engineering, chapter 8: Release Engineering",
+          "url": "https://sre.google/sre-book/release-engineering/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do marketing scripts and AI prompts really need tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If they touch live campaigns, yes. One change to a script, a feed rule or a prompt can alter everything it produces, and a test shows that before the change goes live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a regression test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A test that is run again after every change to confirm that something which worked before still works. A test written for a fixed fault becomes one, because it fails if the fault returns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a pull request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GitHub describes it as a proposal to merge code changes into a project. It lets people discuss and review the changes, and see the results of automated tests, before they are merged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much test coverage is enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no magic number. Martin Fowler calls coverage useful for finding untested code and says figures below half are a sign of trouble, but warns against making a high number the goal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a release record contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "What changed, when, and how to go back. The Keep a Changelog convention asks for an entry for every version, the latest first, each with its release date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Google Tag Manager keep versions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tag Manager saves versions, each a snapshot of the container at a particular time, and lets you revert a workspace to a previous version."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Treat automations like software",
+          "item": "https://www.caithomas.com/insights/treat-marketing-automations-like-software/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Treat automations like software</li></ol>
+    </nav>
+    <span class="label">AI in paid media</span>
+    <h1>Treat marketing automations like software: <span class="accent">tests, a findings list and a release record</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-26">26 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-software">Why software</a></li>
+        <li><a class="chip" href="#habits">The habits</a></li>
+        <li><a class="chip" href="#branch-and-review">Branch and review</a></li>
+        <li><a class="chip" href="#tests">Tests</a></li>
+        <li><a class="chip" href="#stored-output">Stored output</a></li>
+        <li><a class="chip" href="#findings-list">Findings list</a></li>
+        <li><a class="chip" href="#release-record">Release record</a></li>
+        <li><a class="chip" href="#status">Status check</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>A script, a set of feed rules or an AI prompt that runs live campaigns is software, and it breaks the way software breaks: a small change in one place quietly alters something in another. So change it the way software is changed. Make the change on a copy and have it reviewed, give every fix a test that fails without it, keep one numbered list of everything found, and record each release with how to go back.</p>
+    <p>That is how I treat every script, rule set and prompt that touches live marketing for brands I've worked with at We Are Crank.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/treat-marketing-automations-like-software/marketing-automation-change-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/treat-marketing-automations-like-software/marketing-automation-change-diagram.png" width="1600" height="900" alt="Diagram of how a change to a marketing script, rule set or prompt reaches live campaigns, in four steps. First the change is made on a branch, a copy and not the live version. Second the tests run automatically, and a fix brings a test that fails without it. Third the change is reviewed, then merged. Fourth the release is recorded: what changed, when, and how to go back." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>A change to a script, a rule set or a prompt takes the same four steps before it touches a live campaign.</figcaption>
+    </figure>
+
+    <h2 id="why-software">Why treat a script or a prompt as software?</h2>
+    <p>Because it behaves like software. It runs without anyone watching. It applies the same instruction to every product or every line of copy. And one edit changes all of its output at once. A prompt is no different from a script here: change a sentence in the rules an AI writes from, and everything it writes afterwards changes.</p>
+    <p>Marketing already has one tool that works this way. Google Tag Manager saves versions, and <a href="https://support.google.com/tagmanager/answer/6107163" target="_blank" rel="noopener">its help page describes a version</a> as a snapshot of the container at a particular time. It asks for a name and description when you publish, and it lets you revert a workspace to a previous version. Feed rules, scripts and prompts get no such safety net unless you give them one.</p>
+
+    <h2 id="habits">Which software habits carry over?</h2>
+    <p>Seven, each with a plain marketing version:</p>
+    <div class="table-wrap" role="region" aria-label="Software habits, their marketing version and what each prevents" tabindex="0">
+      <table>
+        <thead><tr><th>Software habit</th><th>The marketing version</th><th>What it prevents</th></tr></thead>
+        <tbody>
+          <tr><td>A branch and a review</td><td>A change to a script, feed rule or prompt is made on a copy and read before it goes live</td><td>An unread edit going straight into live campaigns</td></tr>
+          <tr><td>A test with every fix</td><td>The line, product or case that went wrong becomes a test that fails without the fix</td><td>The same fault coming back</td></tr>
+          <tr><td>Tests on every change</td><td>Every check runs automatically each time, with a minimum share of the code covered</td><td>A fix in one place breaking another</td></tr>
+          <tr><td>A run against stored output</td><td>A rule change is run over everything already produced, and the differences are read</td><td>Side effects nobody saw</td></tr>
+          <tr><td>A numbered findings list</td><td>Every bug, risk and gap in one list, with its status</td><td>Fixing something twice, or forgetting it</td></tr>
+          <tr><td>A release record</td><td>What changed, when, and how to go back</td><td>Not knowing what is live, or how to undo it</td></tr>
+          <tr><td>A read-only status check</td><td>One command that shows the current state and changes nothing</td><td>A check that changes things by accident</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="branch-and-review">How should a change be made?</h2>
+    <p>On a branch, and reviewed before it is merged. A branch is a separate copy of the files, where a change can be made and tested without touching the live version. Merging joins that copy back into the live one.</p>
+    <p>The review sits in between. GitHub's name for it is a pull request, which <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank" rel="noopener">its documentation describes</a> as a proposal to merge changes, so they can be discussed and reviewed first. The reviewer sees the exact difference between the old files and the new, with the results of the automated tests beside it.</p>
+    <p>When an AI agent made the change, the review is where a person reads it. That makes it one of the <a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">approval points for AI agents on ad accounts</a>.</p>
+
+    <h2 id="tests">What is a test that fails without the fix?</h2>
+    <p>Every fix comes with a test that fails without it. The test reproduces the fault: a headline over its limit, say, or a product that lost a label, or a claim that slipped past a check. Run against the old version, it fails. Run against the fix, it passes. From then on it runs with every change, so the same fault can't come back unnoticed. Software teams call that a regression test.</p>
+    <p>The habit is an old one. Martin Fowler's note on <a href="https://martinfowler.com/bliki/SelfTestingCode.html" target="_blank" rel="noopener">self-testing code</a> says how a team that works this way reacts to a bug in production: the test that shows the bug is written first, and the fix comes second.</p>
+    <p>The tests run automatically on every change. GitHub's guide to <a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">continuous integration</a> describes the set-up: a workflow runs the tests when new code is pushed, and the result of each test appears in the pull request.</p>
+    <p>There is also a minimum share of the code that the tests must cover. It's a floor, not a score. Fowler <a href="https://martinfowler.com/bliki/TestCoverage.html" target="_blank" rel="noopener">calls test coverage useful</a> for finding untested parts of the code and says figures below half are a sign of trouble. He also warns that once a level of coverage becomes a target, people work to hit the number.</p>
+
+    <h2 id="stored-output">How do you test a change to a brand's rules or a prompt?</h2>
+    <p>A script has code to test. A prompt or a rules file has output. So a change to a brand's rules is run against all the stored output first, and the differences are read before the change is accepted.</p>
+    <p>The list of differences is the test result. If it shows what the change was meant to do and nothing else, the change goes in. If it shows anything else, the change has a side effect, and it was found before it reached an ad.</p>
+    <p>When the documented rules and the code disagree, the documented rules win. The code is the thing that's wrong, and the mismatch is a finding. The checks themselves are in <a href="/insights/check-ai-output-with-tests/">Check AI output with tests, not by eye</a>, and the rules in <a href="/insights/ai-brand-rules-file/">The rules file: how to brief AI so it writes like the brand</a>.</p>
+
+    <h2 id="findings-list">What is a findings list, and why number it?</h2>
+    <p>It's one list of everything found: bugs, risks and gaps. Each finding has a number and a status.</p>
+    <ul>
+      <li><strong>One list, not several.</strong> A finding in a chat, another in an email and a third in someone's head get fixed twice or not at all.</li>
+      <li><strong>A number,</strong> so a fix, its test and the release record can all point at the same finding.</li>
+      <li><strong>A status,</strong> so anyone can see what is still open without asking.</li>
+    </ul>
+
+    <h2 id="release-record">What goes in a release record?</h2>
+    <p>Three things: what changed, when, and how to go back.</p>
+    <p>The first two make a changelog. The <a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">Keep a Changelog convention</a> defines one as a hand-kept list, in date order, of the notable changes in each version, with the newest version at the top and every release dated. One of its guiding principles: "Changelogs are for humans, not machines." Google does the same at scale. In its Site Reliability Engineering book, free to read online, <a href="https://sre.google/sre-book/release-engineering/" target="_blank" rel="noopener">the chapter on release engineering by Dinah McNutt</a> says Google's release system produces a report of all the changes contained in each release.</p>
+    <p>The third line, how to go back, is written at the time of the release. That is when the answer is known, not during the problem it's needed for.</p>
+
+    <h2 id="status">How do you check the current state without changing it?</h2>
+    <p>With one command that shows the current state and changes nothing.</p>
+    <p>A check that can change something will sooner or later be run at the wrong moment. A check that can't is safe to run before every change, and safe to hand to an AI agent. It's the same rule as in <a href="/insights/ai-weekly-paid-media-review/">Letting AI prepare the weekly review: read everything, change nothing</a>.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Do marketing scripts and AI prompts really need tests?</h3>
+    <p>If they touch live campaigns, yes. One change to a script, a feed rule or a prompt can alter everything it produces, and a test shows that before the change goes live.</p>
+    <h3>What is a regression test?</h3>
+    <p>A test that is run again after every change to confirm that something which worked before still works. A test written for a fixed fault becomes one, because it fails if the fault returns.</p>
+    <h3>What is a pull request?</h3>
+    <p>GitHub describes it as a proposal to merge code changes into a project. It lets people discuss and review the changes, and see the results of automated tests, before they are merged.</p>
+    <h3>How much test coverage is enough?</h3>
+    <p>There is no magic number. Martin Fowler calls coverage useful for finding untested code and says figures below half are a sign of trouble, but warns against making a high number the goal.</p>
+    <h3>What should a release record contain?</h3>
+    <p>What changed, when, and how to go back. The Keep a Changelog convention asks for an entry for every version, the latest first, each with its release date.</p>
+    <h3>Does Google Tag Manager keep versions?</h3>
+    <p>Yes. Tag Manager saves versions, each a snapshot of the container at a particular time, and lets you revert a workspace to a previous version.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://support.google.com/tagmanager/answer/6107163" target="_blank" rel="noopener">Publishing, versions, and approvals</a>, Tag Manager Help</li>
+      <li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests" target="_blank" rel="noopener">Pull requests</a>, GitHub Docs</li>
+      <li><a href="https://martinfowler.com/bliki/SelfTestingCode.html" target="_blank" rel="noopener">Self Testing Code</a>, Martin Fowler</li>
+      <li><a href="https://docs.github.com/en/actions/get-started/continuous-integration" target="_blank" rel="noopener">Continuous integration</a>, GitHub Docs</li>
+      <li><a href="https://martinfowler.com/bliki/TestCoverage.html" target="_blank" rel="noopener">Test Coverage</a>, Martin Fowler</li>
+      <li><a href="https://keepachangelog.com/en/1.1.0/" target="_blank" rel="noopener">Keep a Changelog</a>, keepachangelog.com</li>
+      <li><a href="https://sre.google/sre-book/release-engineering/" target="_blank" rel="noopener">Site Reliability Engineering, chapter 8: Release Engineering</a>, by Dinah McNutt, Google</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/check-ai-output-with-tests/">Check AI output with tests, not by eye</a></li>
+      <li><a href="/insights/approval-points-for-ai-agents-on-ad-accounts/">Where a person must say yes: approval points for AI agents on ad accounts</a></li>
+      <li><a href="/insights/ai-weekly-paid-media-review/">Letting AI prepare the weekly review: read everything, change nothing</a></li>
+      <li><a href="/insights/ai-ad-copy-at-scale/">Using AI to write ad copy for many brands without breaking the rules</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want automations you can change without breaking them?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Ftreat-marketing-automations-like-software%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

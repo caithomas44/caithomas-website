@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify's Google and Meta apps — Cai Thomas</title>
+  <meta name="description" content="What Shopify's Google and Meta apps set up for your product feed and tracking, where they fall short, and what to add on top of them.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/">
+  <meta property="og:title" content="Shopify's own Google and Meta apps: what they set up, and what they miss">
+  <meta property="og:description" content="What Shopify's Google and Meta sales channel apps sync and track, the limits on titles, custom labels, bundles and product IDs, and how to fill the gaps.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/shopify-apps-check-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of three steps for the Google and Meta apps on a Shopify shop. First, start with the apps: products sync to Google and Meta, and the tags, the pixel and server events are set up. Second, check what they send: titles, labels, IDs, bundles, and one purchase event per sale. Third, add what is missing with a supplemental feed or a feed tool on top, without replacing everything.">
+  <meta property="article:published_time" content="2027-01-13T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-13T09:00:00+00:00">
+  <meta property="article:section" content="Shopping">
+  <meta property="article:tag" content="Shopify">
+  <meta property="article:tag" content="Google Merchant Center">
+  <meta property="article:tag" content="Product feed">
+  <meta property="article:tag" content="Meta catalogue">
+  <meta property="article:tag" content="Conversion tracking">
+  <meta property="article:tag" content="Supplemental feeds">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/#article",
+      "headline": "Shopify's own Google and Meta apps: what they set up, and what they miss",
+      "description": "Shopify's Google and Meta sales channel apps sync products and set up tracking. Cai Thomas sets out what they do, where they fall short on titles, custom labels, bundles, product IDs and field mapping, and what to add on top of them.",
+      "url": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/",
+      "image": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/shopify-apps-check-diagram.png",
+      "datePublished": "2027-01-13T09:00:00+00:00",
+      "dateModified": "2027-01-13T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Shopify sales channel apps",
+        "Google and YouTube app on Shopify",
+        "Facebook and Instagram by Meta app on Shopify",
+        "Product feeds",
+        "Conversion tracking",
+        "Supplemental data sources"
+      ],
+      "articleSection": "Shopping",
+      "keywords": [
+        "Shopify Google and YouTube app",
+        "Shopify Facebook and Instagram app",
+        "Google Merchant Center",
+        "is_bundle",
+        "Custom labels",
+        "Supplemental feed"
+      ],
+      "wordCount": 1696,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Shopify",
+          "url": "https://www.shopify.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google and YouTube app on Shopify",
+          "url": "https://apps.shopify.com/google"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Merchant Center",
+          "url": "https://www.google.com/retail/merchant-center/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Commerce Manager",
+          "url": "https://www.facebook.com/business/tools/commerce-manager"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Conversions API",
+          "url": "https://developers.facebook.com/documentation/ads-commerce/conversions-api"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Syncing your products",
+          "url": "https://support.google.com/merchants/answer/13693394",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Customizing product data for sales channels",
+          "url": "https://help.shopify.com/en/manual/online-sales-channels/channel-mapping",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Bundle [is_bundle]",
+          "url": "https://support.google.com/merchants/answer/6324449",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Set up conversion tracking with the Google & YouTube app on Shopify",
+          "url": "https://support.google.com/google-ads/answer/13494537",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Data sharing in Facebook and Instagram by Meta",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Publishing products on Facebook and Instagram by Meta",
+          "url": "https://help.shopify.com/en/manual/online-sales-channels/social-commerce/facebook-instagram-by-meta/publishing-products",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Create a product data source",
+          "url": "https://support.google.com/merchants/answer/14990942",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Merchant Center Help"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are Shopify's own Google and Meta apps enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a starting point, yes, and for a simple shop they can be all you need. They fall short where you need control: titles and custom labels set by rule, bundles, and field mapping by product group."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shopify's Google app support bundles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not properly. It does not set the is_bundle attribute, which Google requires for Shopping ads in the UK on a bundle you have put together around a main product. Add it with a supplemental feed or a feed tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Shopify's Meta app send server events?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, unless an older setting blocks it. Shopify says connecting a Meta pixel turns on both the pixel and the Conversions API, but a shop that saved the Standard level or turned sharing off before 11 November 2026 still sends no server events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a supplemental feed with Shopify's Google app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A supplemental data source in Merchant Center adds or updates details on products the app has already sent, matched by product ID. It cannot add or remove products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Google Ads count my Shopify sales twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because two things report the same purchase: the app's conversion action and an older tag in the theme, in Tag Manager or in a custom pixel. Google's advice is to remove the legacy tags."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Shopify's Google and Meta apps",
+          "item": "https://www.caithomas.com/insights/shopify-google-and-meta-apps-limits/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Shopify's Google and Meta apps</li></ol>
+    </nav>
+    <span class="label">Shopping</span>
+    <h1>Shopify's own Google and Meta apps: what they set up, <span class="accent">and what they miss</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-13">13 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-they-set-up">What's set up</a></li>
+        <li><a class="chip" href="#titles-and-labels">Titles and labels</a></li>
+        <li><a class="chip" href="#bundles">Bundles</a></li>
+        <li><a class="chip" href="#product-ids">Product IDs</a></li>
+        <li><a class="chip" href="#tracking">Tracking</a></li>
+        <li><a class="chip" href="#what-i-add">What I add</a></li>
+        <li><a class="chip" href="#checks">Checks</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Shopify's Google &amp; YouTube app and its Facebook &amp; Instagram app are a sound starting point, and for a simple shop they can be all you need. They put your products into Merchant Center and a Meta catalogue, keep them in sync, and set up conversion tracking with little work. They fall short where you need control: titles and custom labels set by rule, bundles, the choice of product ID, and field mapping by product group. Keep the apps, check what they send, and fill the gaps with a supplemental feed or a feed tool on top.</p>
+    <p>That's how I use them for brands I've worked with at We Are Crank.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/shopify-google-and-meta-apps-limits/shopify-apps-check-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/shopify-google-and-meta-apps-limits/shopify-apps-check-diagram.png" width="1600" height="900" alt="Diagram of three steps for the Google and Meta apps on a Shopify shop. First, start with the apps: products sync to Google and Meta, and the tags, the pixel and server events are set up. Second, check what they send: titles, labels, IDs, bundles, and one purchase event per sale. Third, add what is missing with a supplemental feed or a feed tool on top, without replacing everything." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Keep the apps, check what they send, and fix the gaps on top.</figcaption>
+    </figure>
+
+    <h2 id="what-they-set-up">What do the two apps set up?</h2>
+    <p>Between them the apps do two jobs: the product feed and the tracking.</p>
+    <ul>
+      <li><strong>The Google &amp; YouTube app</strong> <a href="https://support.google.com/merchants/answer/13693394" target="_blank" rel="noopener">syncs the products available to your online shop with Merchant Center</a>, and carries on syncing when their details change. It also sets up conversion tracking.</li>
+      <li><strong>The Facebook &amp; Instagram app</strong> fills one Meta catalogue, <a href="https://help.shopify.com/en/manual/online-sales-channels/social-commerce/facebook-instagram-by-meta/publishing-products" target="_blank" rel="noopener">shared by every Meta feature you turn on</a>, and connects a Meta pixel with the Conversions API behind it.</li>
+    </ul>
+    <p>What each does, and what it leaves to you:</p>
+    <div class="table-wrap" role="region" aria-label="What Shopify's Google and Meta apps do and what they leave to you" tabindex="0">
+      <table>
+        <thead><tr><th>Job</th><th>What the app does</th><th>What it does not</th></tr></thead>
+        <tbody>
+          <tr><td>Products into Google</td><td>Syncs products available to the online shop</td><td>Set a field it doesn't have, such as <code>is_bundle</code></td></tr>
+          <tr><td>Titles</td><td>Sends the product title, or the search engine title</td><td>Rewrite titles by rule, group by group</td></tr>
+          <tr><td>Custom labels</td><td>Holds a value per product</td><td>Set labels by rule as sales change</td></tr>
+          <tr><td>Google conversions</td><td>Maps Shopify events to purchase, add to cart and checkout started</td><td>Link a second Google Ads account directly, or remove older tags</td></tr>
+          <tr><td>Meta catalogue</td><td>One catalogue, usually updated within a few minutes</td><td>Sync collections outside the United States, so product sets are built in Commerce Manager</td></tr>
+          <tr><td>Meta events</td><td>Pixel and Conversions API once a pixel is connected</td><td>Send server events where an old Standard or off setting was saved</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="titles-and-labels">How much control do I get over titles and custom labels?</h2>
+    <p>Less than a feed tool or a supplemental feed gives. It's a limit I've met with the apps.</p>
+    <ul>
+      <li><strong>Titles.</strong> Google's page for the app offers two choices: your product titles and descriptions, or "the title tag and meta description from the search engine listing". That's one alternative title per product.</li>
+      <li><strong>Custom labels.</strong> The same page lists custom labels among the data you can add, on each product's page or in the bulk editor. A label for margin or bestsellers has to change as sales change, and in the app that's a value for someone to keep up to date. A feed tool sets it by rule.</li>
+      <li><strong>Field mapping.</strong> <a href="https://help.shopify.com/en/manual/online-sales-channels/channel-mapping" target="_blank" rel="noopener">Shopify's channel mapping</a> lets you choose which store data fills a field on a channel, such as a title kept in a metafield. But "A channel field mapping applies to all of the products that you publish to that channel", and "You can't set a different field mapping for a specific product category".</li>
+    </ul>
+    <p>So you get one title pattern for the whole shop, not one for trainers and another for tents. What makes a good title, and which labels to use, is in <a href="/insights/product-feed-fixes-shopping-performance-max/">product feed fixes that lift Shopping and Performance Max ROAS</a>.</p>
+
+    <h2 id="bundles">Why don't bundles go through properly?</h2>
+    <p>Google has an attribute for a bundle you've put together yourself: a main product grouped "with other, different products, sold together as one package for a single price". <a href="https://support.google.com/merchants/answer/6324449" target="_blank" rel="noopener">Google requires <code>is_bundle</code></a> for Shopping ads in the countries it lists, the UK among them. If it isn't sent, Google takes the answer as "no".</p>
+    <p>The app doesn't set it. That's the limit I've met on shops that sell bundles: the bundle reaches Google as an ordinary product.</p>
+    <p>The fix is one extra column: <code>is_bundle</code> set to <code>yes</code> against each bundle's ID, in a supplemental feed or a feed tool. Don't send it for a bundle the manufacturer put together.</p>
+
+    <h2 id="product-ids">Which product IDs do the apps use, and why does it matter?</h2>
+    <p>The app decides what goes in Google's ID field: Google's page gives <code>shopify_ZZ_</code> as an example. The ID and variant choices are the app's, and that's a limit I've met, because everything else has to match them:</p>
+    <ul>
+      <li><strong>A supplemental feed</strong> matches rows on ID, so it must hold each ID exactly as Merchant Center shows it.</li>
+      <li><strong>Tracking events</strong> must carry the same product IDs as the feed and the catalogue. If a second tool sends a different kind of ID, events stop matching products, as I explain in <a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">my article on Meta catalogue ads</a>.</li>
+    </ul>
+
+    <h2 id="tracking">What tracking do the apps set up?</h2>
+    <p>On Google, the app is what <a href="https://support.google.com/google-ads/answer/13494537" target="_blank" rel="noopener">Google calls "the easiest way to set up conversion tracking"</a> on Shopify. Connect a Google Ads account, and purchase, add to cart and checkout started are the suggested default conversion actions. Enhanced conversions can be turned on as you connect. The app links only one Google Ads account directly, and it doesn't clear up what was there before: Google tells you to "remove legacy tags to prevent duplicate measurement".</p>
+    <p>On Meta, at the time of writing, <a href="https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing" target="_blank" rel="noopener">Shopify's data sharing page</a> says the Standard, Enhanced and Maximum levels stopped being offered on 11 November 2026. Connecting a pixel now turns on both the pixel and the Conversions API, which sends events from server to server, where ad blockers can't stop them. One catch for older shops: if Standard was chosen, or sharing turned off, before that date, the choice still applies and no Conversions API events are sent.</p>
+    <p>The purchase value Meta receives is the order's total price, which Shopify says includes duties, taxes and discounts. An older tag in the theme, Tag Manager or a custom pixel can still send the same purchase twice, so check for one purchase per sale on each platform. Where to look is in <a href="/insights/shopify-checkout-tracking-customer-events/">tracking in Shopify's checkout</a>.</p>
+
+    <h2 id="what-i-add">What do I add when the app falls short?</h2>
+    <p>I add to the app rather than replace it. The app keeps products in step with the shop, and the extra layer carries only what's missing.</p>
+    <ul>
+      <li><strong>A supplemental feed.</strong> Google now calls it a supplemental data source: <a href="https://support.google.com/merchants/answer/14990942" target="_blank" rel="noopener">"a secondary data source used to provide more details or update existing details"</a>. It matches on product ID and "can't be used to add or remove products", so it only changes products the app has already sent. It can be a file or a Google Sheet, and its tab only appears once the "Advanced data source management" add-on is on. This is where I put <code>is_bundle</code>, custom labels and better titles.</li>
+      <li><strong>A feed tool,</strong> where the shop needs rules across many products, such as labels set from sales. I've worked with both.</li>
+    </ul>
+
+    <h2 id="checks">How do I check what the apps actually send?</h2>
+    <p>"Synced" isn't the same as right. Three checks:</p>
+    <ul>
+      <li><strong>Count the products</strong> in the shop against Merchant Center and the Meta catalogue. Google's page warns that its errors and warnings differ from Shopify's, so read both. The usual causes are in <a href="/insights/merchant-center-disapprovals-causes-and-fixes/">my guide to Merchant Center disapprovals</a>.</li>
+      <li><strong>Read a few products as the platform holds them:</strong> the ID, the title, the labels, and whether a bundle is marked as one.</li>
+      <li><strong>Count the purchases.</strong> One order should arrive as one purchase on each platform, with the same product IDs as the feed.</li>
+    </ul>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Are Shopify's own Google and Meta apps enough?</h3>
+    <p>As a starting point, yes, and for a simple shop they can be all you need. They fall short where you need control: titles and custom labels set by rule, bundles, and field mapping by product group.</p>
+    <h3>Does Shopify's Google app support bundles?</h3>
+    <p>Not properly. It does not set the is_bundle attribute, which Google requires for Shopping ads in the UK on a bundle you have put together around a main product. Add it with a supplemental feed or a feed tool.</p>
+    <h3>Does Shopify's Meta app send server events?</h3>
+    <p>Yes, unless an older setting blocks it. Shopify says connecting a Meta pixel turns on both the pixel and the Conversions API, but a shop that saved the Standard level or turned sharing off before 11 November 2026 still sends no server events.</p>
+    <h3>Can I use a supplemental feed with Shopify's Google app?</h3>
+    <p>Yes. A supplemental data source in Merchant Center adds or updates details on products the app has already sent, matched by product ID. It cannot add or remove products.</p>
+    <h3>Why does Google Ads count my Shopify sales twice?</h3>
+    <p>Usually because two things report the same purchase: the app's conversion action and an older tag in the theme, in Tag Manager or in a custom pixel. Google's advice is to remove the legacy tags.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/merchants/answer/13693394" target="_blank" rel="noopener">Syncing your products</a>, Google Merchant Center Help</li>
+      <li><a href="https://help.shopify.com/en/manual/online-sales-channels/channel-mapping" target="_blank" rel="noopener">Customizing product data for sales channels</a>, Shopify Help Center</li>
+      <li><a href="https://support.google.com/merchants/answer/6324449" target="_blank" rel="noopener">Bundle [is_bundle]</a>, Google Merchant Center Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/13494537" target="_blank" rel="noopener">Set up conversion tracking with the Google &amp; YouTube app on Shopify</a>, Google Ads Help</li>
+      <li><a href="https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing" target="_blank" rel="noopener">Data sharing in Facebook and Instagram by Meta</a>, Shopify Help Center</li>
+      <li><a href="https://help.shopify.com/en/manual/online-sales-channels/social-commerce/facebook-instagram-by-meta/publishing-products" target="_blank" rel="noopener">Publishing products on Facebook and Instagram by Meta</a>, Shopify Help Center</li>
+      <li><a href="https://support.google.com/merchants/answer/14990942" target="_blank" rel="noopener">Create a product data source</a>, Google Merchant Center Help</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/product-feed-fixes-shopping-performance-max/">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>
+      <li><a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">Meta catalogue ads: fix the tracking and the catalogue before the creative</a></li>
+      <li><a href="/insights/shopify-checkout-tracking-customer-events/">Tracking in Shopify's checkout: Customer Events and pixels</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want your Shopify feed and tracking checked?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fshopify-google-and-meta-apps-limits%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

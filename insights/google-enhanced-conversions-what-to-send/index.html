@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google enhanced conversions: what to send — Cai Thomas</title>
+  <meta name="description" content="What Google enhanced conversions send, how to format and hash each field, the consent they need, and how to check they are recording in Google Ads.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/">
+  <meta property="og:title" content="Google enhanced conversions: what to send and how to check it">
+  <meta property="og:description" content="What customer data enhanced conversions send, Google's formatting rules, the consent signal they depend on, and the checks that prove they work.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/enhanced-conversions-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of the four steps of Google enhanced conversions. First, the customer's own email, phone, name and address are taken from the confirmation step. Second, they are formatted and hashed with SHA256. Third, they are sent with the conversion only when the visitor has consented. Fourth, diagnostics in Google Ads show the data recording.">
+  <meta property="article:published_time" content="2027-01-16T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-16T09:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Enhanced conversions">
+  <meta property="article:tag" content="Google Ads">
+  <meta property="article:tag" content="Conversion tracking">
+  <meta property="article:tag" content="Consent Mode v2">
+  <meta property="article:tag" content="Google Tag Manager">
+  <meta property="article:tag" content="SHA256 hashing">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/#article",
+      "headline": "Google enhanced conversions: what to send and how to check it",
+      "description": "Cai Thomas explains what Google enhanced conversions send, how each field must be formatted and hashed, the consent they need under Consent Mode v2, and how to check they are recording in Google Ads.",
+      "url": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/",
+      "image": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/enhanced-conversions-diagram.png",
+      "datePublished": "2027-01-16T09:00:00+00:00",
+      "dateModified": "2027-01-16T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Google enhanced conversions",
+        "Google Ads conversion tracking",
+        "Hashed customer data",
+        "Google Consent Mode",
+        "Google Tag Manager",
+        "Conversion diagnostics"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Enhanced conversions",
+        "Google Ads",
+        "Conversion tracking",
+        "Consent Mode v2",
+        "Google Tag Manager",
+        "SHA256 hashing"
+      ],
+      "wordCount": 1729,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Ads",
+          "url": "https://ads.google.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google consent mode",
+          "url": "https://developers.google.com/tag-platform/security/guides/consent"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "About enhanced conversions for web",
+          "url": "https://support.google.com/google-ads/answer/15712870",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Set up enhanced conversions for web using the Google tag",
+          "url": "https://support.google.com/google-ads/answer/13258081",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Set up enhanced conversions for web using Google Tag Manager",
+          "url": "https://support.google.com/google-ads/answer/13262500",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Consent mode reference",
+          "url": "https://support.google.com/google-ads/answer/13802165",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Customer data policies",
+          "url": "https://support.google.com/adspolicy/answer/7475709",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Advertising Policies Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "About the enhanced conversions for web tag diagnostics report",
+          "url": "https://support.google.com/google-ads/answer/11956168",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Use a transaction ID to minimise duplicate conversions",
+          "url": "https://support.google.com/google-ads/answer/6386790",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google Ads Help"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are enhanced conversions in Google Ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enhanced conversions send a hashed copy of the customer's own details, such as their email address, with each conversion. Google matches it to the Google account the person was signed in to when they engaged with your ad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What data do enhanced conversions need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least an email address, or a first name, surname, postcode and country together. Google marks the email address as preferred. A phone number, street, town and region can be added."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should the data be formatted before hashing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Remove spaces from the start and end, convert the text to lower case, and put phone numbers in E.164 format with a plus sign and country code. Then hash with SHA256, written as hex."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do enhanced conversions need consent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Google's customer data policies say to get customer consent where the law requires it. Under consent mode the ad_user_data signal must be granted, or Google does not use the customer's details for advertising."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check enhanced conversions are working?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Complete a conversion with the browser's Network tab open and find the em parameter in the Google Ads conversion request, with a long string after tv.1~em. Then read the Diagnostics tab in Google Ads, which Google says is ready about 48 to 72 hours after set-up."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Google enhanced conversions",
+          "item": "https://www.caithomas.com/insights/google-enhanced-conversions-what-to-send/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Google enhanced conversions</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
+    <h1>Google enhanced conversions: what to send <span class="accent">and how to check it</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-16">16 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-they-are">What they are</a></li>
+        <li><a class="chip" href="#what-to-send">What to send</a></li>
+        <li><a class="chip" href="#hashing">Hashing</a></li>
+        <li><a class="chip" href="#set-up">Set-up</a></li>
+        <li><a class="chip" href="#consent">Consent</a></li>
+        <li><a class="chip" href="#checking">Checking</a></li>
+        <li><a class="chip" href="#double-counting">Double counting</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Enhanced conversions send a hashed (scrambled) copy of the customer's own details, such as their email address, with each Google Ads conversion, so Google can match the sale or lead to a signed-in Google account that engaged with your ad. Send the email address first, then the phone number, name and address, taken from the order or form, formatted the way Google asks, and only when the visitor has consented. To confirm it works, find the hashed value in the conversion request in your browser, then read the enhanced conversions diagnostics in Google Ads.</p>
+    <p>I set up and check enhanced conversions as part of <a href="/insights/why-ad-platforms-under-count-sales/">fixing under-counted sales</a> for brands I've worked with at We Are Crank. This is what I send and how I check it.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/google-enhanced-conversions-what-to-send/enhanced-conversions-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/google-enhanced-conversions-what-to-send/enhanced-conversions-diagram.png" width="1600" height="900" alt="Diagram of the four steps of Google enhanced conversions. First, the customer's own email, phone, name and address are taken from the confirmation step. Second, they are formatted and hashed with SHA256. Third, they are sent with the conversion only when the visitor has consented. Fourth, diagnostics in Google Ads show the data recording." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>The customer's own details go with the conversion, hashed and with consent. Then Google Ads has to show them recording.</figcaption>
+    </figure>
+
+    <h2 id="what-they-are">What are enhanced conversions?</h2>
+    <p>A standard conversion tag ties a sale to an ad click through cookies and click IDs kept in the browser. When those are blocked or missing, Google can't say which ad earned the sale.</p>
+    <p>Enhanced conversions add a second way to match. As <a href="https://support.google.com/google-ads/answer/15712870" target="_blank" rel="noopener">Google's page on enhanced conversions for web</a> describes it, first-party customer data such as an email address, name, home address or phone number is captured by your conversion tag, hashed, and sent to Google in hashed form. Google matches it to the Google accounts people were signed in to when they engaged with your ads.</p>
+    <p>The same page says that, as of April 2026, the versions for web and for leads have been combined into a single setting. This article is about the website tag.</p>
+
+    <h2 id="what-to-send">What customer data should I send?</h2>
+    <p>The customer's own details, as they gave them in the checkout or form. <a href="https://support.google.com/google-ads/answer/13258081" target="_blank" rel="noopener">Google's instructions for the Google tag</a> say at least one of these must be provided:</p>
+    <ul>
+      <li><strong>Email address.</strong> Google marks it as preferred, and it is the one I send first.</li>
+      <li><strong>Name and address.</strong> Google needs first name, surname, postcode and country together. Street, town and region are optional extras.</li>
+      <li><strong>Phone number.</strong> Google's two set-up pages differ: the Google tag page says it can't be sent by itself, while <a href="https://support.google.com/google-ads/answer/13262500" target="_blank" rel="noopener">the Tag Manager page</a> accepts it alone but recommends sending it with an email. So add it to the email, not in place of it.</li>
+    </ul>
+    <p>My order is email first, then phone, then name and address. How Google wants each field:</p>
+    <div class="table-wrap" role="region" aria-label="Enhanced conversions fields, how to format each, and whether it is required" tabindex="0">
+      <table>
+        <thead><tr><th>Field</th><th>How to format it</th><th>Required or optional</th></tr></thead>
+        <tbody>
+          <tr><td>Email address</td><td>Trimmed, lower case. Remove the full stops before the @ in gmail.com and googlemail.com addresses</td><td>Preferred. This or the address set is required</td></tr>
+          <tr><td>Phone number</td><td>E.164: plus sign and country code, 11 to 15 digits, no spaces, dashes or brackets</td><td>Optional, with an email</td></tr>
+          <tr><td>First name and surname</td><td>Trimmed, lower case</td><td>Required with an address</td></tr>
+          <tr><td>Postcode</td><td>Plain text, not hashed</td><td>Required with an address</td></tr>
+          <tr><td>Country</td><td>Two-letter ISO 3166-1 alpha-2 code, not hashed</td><td>Required with an address</td></tr>
+          <tr><td>Street, town and region</td><td>Plain text, not hashed</td><td>Optional</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="hashing">Do I have to hash the data myself?</h2>
+    <p>No. Google says you can send unhashed data for its tag to normalise and hash automatically, or send data you've hashed yourself. If you hash it yourself, the Google tag has hashed fields for four things only: email, phone number, first name and surname.</p>
+    <p>The order matters, because an email typed with a capital letter and the same email without one give different hashes. So the text is formatted first and hashed second: spaces trimmed, lower case, then SHA256 written out as hex.</p>
+    <p>That order is what I check: formatted as Google asks, then hashed.</p>
+
+    <h2 id="set-up">Which way should I set it up?</h2>
+    <p>Google lists three routes: the Google tag, Google Tag Manager and the Google Ads API. <a href="https://support.google.com/google-ads/answer/13262500" target="_blank" rel="noopener">The Tag Manager instructions</a> give three ways to find the customer's details: automatic collection, where the tag inspects the page for matching strings; manual configuration, where you point it at the CSS selectors or JavaScript variables that hold each detail; and code, where your site passes the details itself.</p>
+    <p>Whichever you choose, Google's instruction is to make sure the customer data is available on the page where the conversion tag fires. I take it from the confirmation step: the order's own email, phone, name and address, or the fields of the form just sent. On Shopify that step is inside the checkout, which I cover in <a href="/insights/shopify-checkout-tracking-customer-events/">tracking in Shopify's checkout</a>.</p>
+    <p>In Google Ads, enhanced conversions must be turned on and the customer data terms agreed: Google says collection won't begin until they are.</p>
+
+    <h2 id="consent">Do enhanced conversions need consent?</h2>
+    <p>I send the customer's details only with consent. Hashing protects them on the way to Google. It doesn't replace the visitor's permission.</p>
+    <p>Consent Mode v2 has a signal for this, <code>ad_user_data</code>. <a href="https://support.google.com/google-ads/answer/13802165" target="_blank" rel="noopener">Google's consent mode reference</a> describes it as consent for sending user data related to advertising to Google, and says it is required for measurement uses such as enhanced conversions. When it is denied, Google says the use of personal data for online advertising is disabled, including user-provided data. This site goes further and <a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">loads no tags at all until a visitor accepts</a>.</p>
+    <p><a href="https://support.google.com/adspolicy/answer/7475709" target="_blank" rel="noopener">Google's customer data policies</a> add rules of their own: send only first-party data, say in your privacy policy that you share customers' information with third parties for ad measurement, and get consent for that sharing where the law requires it. Conversions related to sensitive categories can't be used.</p>
+
+    <h2 id="checking">How do I check enhanced conversions are working?</h2>
+    <p>In the browser first, then in Google Ads.</p>
+    <ul>
+      <li><strong>The request.</strong> Complete a conversion with the developer tools open on the Network tab, and find the request to <code>googleadservices.com/pagead/conversion/</code>. Google's test is the <code>em</code> parameter: its value should start <code>tv.1~em</code>, followed by a long string of characters, which is the hashed data.</li>
+      <li><strong>An empty value.</strong> If <code>tv.1~em</code> has nothing after it, the parameter is empty. Google says that can happen when the customer's details weren't available at the time of the conversion.</li>
+      <li><strong>The status.</strong> In Google Ads, open Goals, then Summary, and choose the Diagnostics tab. <a href="https://support.google.com/google-ads/answer/11956168" target="_blank" rel="noopener">The diagnostics report</a> rates the set-up Excellent, Good or Needs attention, or shows No recent data when nothing has been recorded in the last seven days.</li>
+      <li><strong>Coverage.</strong> One test proves the wiring, not that real orders carry the details. Coverage does: Google divides the enhanced conversion events that carry the parameter by all conversion events, over the last seven days by default.</li>
+      <li><strong>Match rate.</strong> How well your data matches Google's signed-in data, shown as a band: low between 0% and 15%, high above 15%.</li>
+    </ul>
+    <p>Allow time. Google's set-up pages say the diagnostics report is ready about 48 hours after set-up (the Tag Manager page) or about 72 (the Google tag page), and the impact on your conversions shows after about 30 days. Reading the requests at every step is the method in <a href="/insights/conversion-tracking-audit/">a conversion tracking audit</a>.</p>
+
+    <h2 id="double-counting">How do I stop the same sale counting twice?</h2>
+    <p>Enhanced conversions add data to a conversion you already record. They shouldn't add a second one. So I check that the same sale isn't also arriving a second way, imported from another source as well as tagged.</p>
+    <p>Google's guard is the transaction ID. Send the order number with the conversion, and <a href="https://support.google.com/google-ads/answer/6386790" target="_blank" rel="noopener">when two conversions arrive for the same conversion action with the same transaction ID</a>, Google treats the second as a duplicate and doesn't count it. A second source's ID has to match the tag's exactly: Google says prefixes, suffixes or extra spaces prevent deduplication.</p>
+    <p>That rule is written for one conversion action, so I also look for a second conversion action recording the same purchase.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>What are enhanced conversions in Google Ads?</h3>
+    <p>Enhanced conversions send a hashed copy of the customer's own details, such as their email address, with each conversion. Google matches it to the Google account the person was signed in to when they engaged with your ad.</p>
+    <h3>What data do enhanced conversions need?</h3>
+    <p>At least an email address, or a first name, surname, postcode and country together. Google marks the email address as preferred. A phone number, street, town and region can be added.</p>
+    <h3>How should the data be formatted before hashing?</h3>
+    <p>Remove spaces from the start and end, convert the text to lower case, and put phone numbers in E.164 format with a plus sign and country code. Then hash with SHA256, written as hex.</p>
+    <h3>Do enhanced conversions need consent?</h3>
+    <p>Google's customer data policies say to get customer consent where the law requires it. Under consent mode the ad_user_data signal must be granted, or Google does not use the customer's details for advertising.</p>
+    <h3>How do I check enhanced conversions are working?</h3>
+    <p>Complete a conversion with the browser's Network tab open and find the em parameter in the Google Ads conversion request, with a long string after tv.1~em. Then read the Diagnostics tab in Google Ads, which Google says is ready about 48 to 72 hours after set-up.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/google-ads/answer/15712870" target="_blank" rel="noopener">About enhanced conversions for web</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/13258081" target="_blank" rel="noopener">Set up enhanced conversions for web using the Google tag</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/13262500" target="_blank" rel="noopener">Set up enhanced conversions for web using Google Tag Manager</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/13802165" target="_blank" rel="noopener">Consent mode reference</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/adspolicy/answer/7475709" target="_blank" rel="noopener">Customer data policies</a>, Google Advertising Policies Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/11956168" target="_blank" rel="noopener">About the enhanced conversions for web tag diagnostics report</a>, Google Ads Help</li>
+      <li><a href="https://support.google.com/google-ads/answer/6386790" target="_blank" rel="noopener">Use a transaction ID to minimise duplicate conversions</a>, Google Ads Help</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/conversion-tracking-audit/">A conversion tracking audit: walk the funnel and read every request</a></li>
+      <li><a href="/insights/shopify-checkout-tracking-customer-events/">Tracking in Shopify's checkout: Customer Events and pixels</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want to know if your enhanced conversions are recording?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fgoogle-enhanced-conversions-what-to-send%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

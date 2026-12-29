@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A conversion tracking audit — Cai Thomas</title>
+  <meta name="description" content="How to check a site's conversion tracking works: walk the funnel in a real browser, read every tracking request and compare it with what is installed.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/conversion-tracking-audit/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/conversion-tracking-audit/">
+  <meta property="og:title" content="A conversion tracking audit: walk the funnel and read every request">
+  <meta property="og:description" content="Walk the whole funnel in a real, visible browser, read every tracking request at each step, and compare what fires with what is installed.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/conversion-tracking-audit/conversion-tracking-audit-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of a conversion tracking audit as five funnel steps in a row. Home: accept the banner as a visitor would and note which tags load. Product or landing page: a view event from each tag, with the product's ID. Add to basket: an event with the product ID, value and currency. Checkout or form: one start event, nothing sent twice, and the first pass stops here. Confirmation, only on an agreed test: one sale, with the right value, sent once.">
+  <meta property="article:published_time" content="2027-01-04T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-04T09:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Conversion tracking audit">
+  <meta property="article:tag" content="Google Tag Manager">
+  <meta property="article:tag" content="GA4">
+  <meta property="article:tag" content="Meta Pixel">
+  <meta property="article:tag" content="Consent mode">
+  <meta property="article:tag" content="Chrome DevTools">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/conversion-tracking-audit/#article",
+      "headline": "A conversion tracking audit: walk the funnel and read every request",
+      "description": "How Cai Thomas checks that a site's conversion tracking really works: walking the whole funnel in a real, visible browser, reading every tracking request at each step, and comparing what fires with the shop's pixel list and each Tag Manager container.",
+      "url": "https://www.caithomas.com/insights/conversion-tracking-audit/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/conversion-tracking-audit/",
+      "image": "https://www.caithomas.com/insights/conversion-tracking-audit/conversion-tracking-audit-diagram.png",
+      "datePublished": "2027-01-04T09:00:00+00:00",
+      "dateModified": "2027-01-04T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Conversion tracking audits",
+        "Google Tag Manager",
+        "Google Analytics 4",
+        "Meta Pixel",
+        "Google consent mode",
+        "Chrome DevTools Network panel"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Conversion tracking audit",
+        "Google Tag Manager",
+        "GA4",
+        "Meta Pixel",
+        "Consent mode",
+        "Chrome DevTools"
+      ],
+      "wordCount": 1724,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Tag Assistant",
+          "url": "https://tagassistant.google.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Analytics 4",
+          "url": "https://marketingplatform.google.com/about/analytics/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Meta Pixel",
+          "url": "https://www.facebook.com/business/tools/meta-pixel"
+        },
+        {
+          "@type": "Thing",
+          "name": "Chrome DevTools",
+          "url": "https://developer.chrome.com/docs/devtools"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Preview and debug containers",
+          "url": "https://support.google.com/tagmanager/answer/6107056",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Tag Manager Help"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Network features reference",
+          "url": "https://developer.chrome.com/docs/devtools/network/reference",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Chrome for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Recommended events",
+          "url": "https://developers.google.com/analytics/devguides/collection/ga4/reference/events",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Meta Pixel API reference",
+          "url": "https://developers.facebook.com/docs/meta-pixel/reference",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Meta Ads Data Advisor",
+          "url": "https://developers.facebook.com/docs/meta-pixel/support/pixel-helper",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Meta for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Troubleshoot consent mode with Tag Assistant",
+          "url": "https://developers.google.com/tag-platform/security/guides/consent-debugging",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Google for Developers"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Monitor events in DebugView",
+          "url": "https://support.google.com/analytics/answer/7201382",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Analytics Help"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/conversion-tracking-audit/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I check that conversion tracking is working?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walk the funnel in a real, visible browser with the Network panel open, and read every tracking request at each step. Then compare what fired with the shop's pixel list and each Tag Manager container."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which details should a purchase event carry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For GA4, Google lists transaction_id and items as required on the purchase event, and says currency is required if you set value. For the Meta Pixel, Meta requires currency and value on Purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I tell if a sale is being counted twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for two purchase requests to the same platform for one order, for example one from Tag Manager and one from the shop's own pixel. In GA4, check every copy carries the same transaction_id, which Google says helps you avoid duplicate events for a purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why use a visible browser for a tracking audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because some tags send nothing from a hidden (headless) browser, so tracking can look broken when it is fine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to place a test order to audit tracking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on the first pass, which walks the funnel as far as the checkout or form and submits nothing. A test lead or test order is a separate step, agreed first, because it creates a real record and sends real conversion events."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/conversion-tracking-audit/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A conversion tracking audit",
+          "item": "https://www.caithomas.com/insights/conversion-tracking-audit/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">A conversion tracking audit</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
+    <h1>A conversion tracking audit: walk the funnel and <span class="accent">read every request</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-04">4 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#installed">What is installed</a></li>
+        <li><a class="chip" href="#the-walk">The walk</a></li>
+        <li><a class="chip" href="#each-step">Each step</a></li>
+        <li><a class="chip" href="#faults">Faults</a></li>
+        <li><a class="chip" href="#consent">Consent</a></li>
+        <li><a class="chip" href="#platform-side">Platform side</a></li>
+        <li><a class="chip" href="#test-order">Test orders</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>To check that conversion tracking really works, walk the site's whole funnel in a real, visible browser and read every tracking request that leaves the page at each step. Then compare what fired with what is installed: the shop's pixel list and each Tag Manager container. The settings say what should happen. The requests show what did.</p>
+    <p>Tracking fixes and catalogue work were behind 77% higher return on paid social than the beauty industry benchmark, across three beauty brands I've worked with at We Are Crank.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/conversion-tracking-audit/conversion-tracking-audit-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/conversion-tracking-audit/conversion-tracking-audit-diagram.png" width="1600" height="900" alt="Diagram of a conversion tracking audit as five funnel steps in a row. Home: accept the banner as a visitor would and note which tags load. Product or landing page: a view event from each tag, with the product's ID. Add to basket: an event with the product ID, value and currency. Checkout or form: one start event, nothing sent twice, and the first pass stops here. Confirmation, only on an agreed test: one sale, with the right value, sent once." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>At every step, read what actually leaves the page, not what the settings say should.</figcaption>
+    </figure>
+
+    <h2 id="installed">What is installed, before I open the site?</h2>
+    <p>A tag is a piece of code that sends data to a platform such as Meta or Google. Each time it does, the browser makes a request, and a request can be read. Before reading any, I list what is meant to be sending them:</p>
+    <ul>
+      <li><strong>The shop's pixel list.</strong> On Shopify this is the Customer Events list.</li>
+      <li><strong>Each Tag Manager container.</strong> A container is the set of tags Tag Manager loads on a site. I read every one.</li>
+    </ul>
+    <p>With both written down, what is installed can be compared with what actually fires. Anything installed that never fires stands out, and so do two things doing one job.</p>
+    <p>I've worked with Segment, AppsFlyer, Google Tag Manager, server-to-server events for Meta and Google, enhanced conversions and Consent Mode v2. Events sent from a server never pass through the browser, so the walk won't show them.</p>
+    <p>To watch a container at work, Tag Manager's <a href="https://support.google.com/tagmanager/answer/6107056" target="_blank" rel="noopener">preview and debug mode</a> opens the site connected to Tag Assistant "so that you can inspect which tags fired and in which order". Google says the debug interface "is not visible to your regular website visitors".</p>
+
+    <h2 id="the-walk">How do I walk the funnel?</h2>
+    <p>The funnel is the path a visitor takes from arriving to buying or sending a form: home page, product or landing page, add to basket, checkout or form, confirmation. I walk it in a real, visible browser and accept the cookie banner as a visitor would. At each step I record every tracking request that leaves the page: Meta Pixel, GA4, Google Ads, Tag Manager, TikTok, HubSpot, server-side tools and others.</p>
+    <p>The browser is visible on purpose. Some tags send nothing from a hidden (headless) browser, so a check run in one can report tracking as broken when it's fine.</p>
+    <p>On the first pass I submit and buy nothing. The walk stops at the checkout or the form.</p>
+    <p>You can do the same walk by hand in Chrome's developer tools (DevTools). <a href="https://developer.chrome.com/docs/devtools/network/reference" target="_blank" rel="noopener">Chrome's Network panel reference</a> covers what you need:</p>
+    <ul>
+      <li><strong>Open the Network panel before the page loads.</strong> Chrome records network requests only "so long as DevTools is open".</li>
+      <li><strong>Tick Preserve log.</strong> It saves requests across page loads, and most funnel steps are a new page.</li>
+      <li><strong>Filter to one platform at a time.</strong> The Filter box matches text against each request's address, and <code>domain:</code> shows one domain's requests only.</li>
+    </ul>
+    <p>Then click a request and open its Payload tab. It shows the request's "query string parameters and form data": the event name, the value, the currency and the product IDs.</p>
+
+    <h2 id="each-step">What should fire at each step?</h2>
+    <p>Google and Meta both publish the events they expect and what each must carry. The table gives GA4's name first, then the Meta Pixel's.</p>
+    <div class="table-wrap" role="region" aria-label="Events to expect at each funnel step, and what to read in each request" tabindex="0">
+      <table>
+        <thead><tr><th>Funnel step</th><th>Events that should fire</th><th>What to read in the request</th></tr></thead>
+        <tbody>
+          <tr><td>Home page</td><td>A page view from each tag, once</td><td>The tag's ID is on the list. What was sent before the banner was answered</td></tr>
+          <tr><td>Product or landing page</td><td><code>view_item</code>, ViewContent</td><td>The product's ID, and that it is the ID the feed uses</td></tr>
+          <tr><td>Add to basket</td><td><code>add_to_cart</code>, AddToCart</td><td>Product ID, value and currency</td></tr>
+          <tr><td>Checkout</td><td><code>begin_checkout</code>, InitiateCheckout</td><td>The basket's products and value. One event, not two</td></tr>
+          <tr><td>Confirmation (agreed test only)</td><td><code>purchase</code> and Purchase for a sale; <code>generate_lead</code> and Lead for a form</td><td>Value, currency and order ID. One request to each platform</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events" target="_blank" rel="noopener">Google's list of recommended events</a> marks <code>transaction_id</code> and <code>items</code> as required on <code>purchase</code>, and says "<code>currency</code> is required if you set <code>value</code>". <a href="https://developers.facebook.com/docs/meta-pixel/reference" target="_blank" rel="noopener">Meta's Pixel reference</a> makes currency and value required on Purchase. So a purchase that arrives without a currency, or with the wrong value, is a fault even though the event fired.</p>
+
+    <h2 id="faults">Which faults am I looking for?</h2>
+    <ul>
+      <li><strong>An event missing at a step.</strong> The tag is installed and listed, but no request leaves the page.</li>
+      <li><strong>The same sale sent twice.</strong> Two purchase requests to one platform for one order, such as one from Tag Manager and one from the shop's own pixel. Google says <code>transaction_id</code> "helps you avoid getting duplicate events for a purchase", so check every copy carries the same one.</li>
+      <li><strong>Wrong or missing value and currency.</strong> The value in the request should be the basket on screen, with its currency.</li>
+      <li><strong>Product IDs that don't match the feed.</strong> An event has to name a product by the ID the feed uses, or the platform can't tie the two together. More in <a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">Meta catalogue ads: fix the tracking and the catalogue before the creative</a>.</li>
+      <li><strong>Tags firing before consent.</strong> See the next section.</li>
+      <li><strong>Two containers doing the same job.</strong> Each sends its own copy of every event.</li>
+    </ul>
+    <p>I look for doubles as hard as for gaps. What both do to bidding is in <a href="/insights/why-ad-platforms-under-count-sales/">why Meta and Google under-count your sales</a>.</p>
+    <p>For Meta, the browser extension <a href="https://developers.facebook.com/docs/meta-pixel/support/pixel-helper" target="_blank" rel="noopener">Meta Ads Data Advisor, formerly Meta Pixel Helper</a>, gives a second opinion. Meta says it shows "what Pixels were found on the webpage and whether they have loaded successfully", and flags missing parameters such as <code>content_ids</code>, <code>value</code> and <code>currency</code>.</p>
+
+    <h2 id="consent">How do I check that nothing fires before consent?</h2>
+    <p>Before I touch the banner, I read what has already left the page. Then I reject it and read again, and then accept, as a visitor would, and read a third time. Any tag that sent an event before the visitor agreed, or after they refused, goes on the list.</p>
+    <p>Google's own tags need a closer look, because they can be set to load before a choice. I compare the two set-ups in <a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">consent-first analytics</a>. Either way, Google's guide to <a href="https://developers.google.com/tag-platform/security/guides/consent-debugging" target="_blank" rel="noopener">troubleshooting consent mode with Tag Assistant</a> says a site must set its default consent state "before any tags or other code uses or updates consent". In Tag Assistant's summary:</p>
+    <ul>
+      <li><strong>The earliest Consent event</strong> shows the default the page set.</li>
+      <li><strong>The most recent Consent event</strong> shows whether the banner updated it.</li>
+      <li><strong>The Tags tab</strong> shows "which tags fired or were blocked by the consent state".</li>
+    </ul>
+
+    <h2 id="platform-side">How do I confirm what the platforms received?</h2>
+    <p>A request leaving the browser is half the journey. Google and Meta each give a live view of what arrived:</p>
+    <ul>
+      <li><strong>GA4's DebugView.</strong> <a href="https://support.google.com/analytics/answer/7201382" target="_blank" rel="noopener">Google says DebugView</a> "displays the events and user properties that Analytics collects from a user in real time".</li>
+      <li><strong>Meta's test events tool,</strong> in Events Manager. <a href="https://developers.facebook.com/docs/meta-pixel/support/pixel-helper" target="_blank" rel="noopener">Meta's Data Advisor page</a> sends you there "for comprehensive tracking details and in-depth troubleshooting".</li>
+    </ul>
+    <p>The check is the same in both: the event seen leaving the page arrived, once, with the same value.</p>
+
+    <h2 id="test-order">When do I send a test lead or place a test order?</h2>
+    <p>As a separate step, agreed first. The first pass submits and buys nothing, so no order or lead is created. A test lead or test order is a real record in the shop or the customer database, and it sends real conversion events to the ad platforms.</p>
+    <p>Once it's agreed, I follow that one lead or order onto the confirmation page and read it the same way: one request to each platform, with the right value, currency and product IDs.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>How do I check that conversion tracking is working?</h3>
+    <p>Walk the funnel in a real, visible browser with the Network panel open, and read every tracking request at each step. Then compare what fired with the shop's pixel list and each Tag Manager container.</p>
+    <h3>Which details should a purchase event carry?</h3>
+    <p>For GA4, Google lists transaction_id and items as required on the purchase event, and says currency is required if you set value. For the Meta Pixel, Meta requires currency and value on Purchase.</p>
+    <h3>How do I tell if a sale is being counted twice?</h3>
+    <p>Look for two purchase requests to the same platform for one order, for example one from Tag Manager and one from the shop's own pixel. In GA4, check every copy carries the same transaction_id, which Google says helps you avoid duplicate events for a purchase.</p>
+    <h3>Why use a visible browser for a tracking audit?</h3>
+    <p>Because some tags send nothing from a hidden (headless) browser, so tracking can look broken when it is fine.</p>
+    <h3>Do I need to place a test order to audit tracking?</h3>
+    <p>Not on the first pass, which walks the funnel as far as the checkout or form and submits nothing. A test lead or test order is a separate step, agreed first, because it creates a real record and sends real conversion events.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://support.google.com/tagmanager/answer/6107056" target="_blank" rel="noopener">Preview and debug containers</a>, Tag Manager Help</li>
+      <li><a href="https://developer.chrome.com/docs/devtools/network/reference" target="_blank" rel="noopener">Network features reference</a>, Chrome for Developers</li>
+      <li><a href="https://developers.google.com/analytics/devguides/collection/ga4/reference/events" target="_blank" rel="noopener">Recommended events</a>, Google for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/meta-pixel/reference" target="_blank" rel="noopener">Meta Pixel API reference</a>, Meta for Developers</li>
+      <li><a href="https://developers.facebook.com/docs/meta-pixel/support/pixel-helper" target="_blank" rel="noopener">Meta Ads Data Advisor</a>, Meta for Developers</li>
+      <li><a href="https://developers.google.com/tag-platform/security/guides/consent-debugging" target="_blank" rel="noopener">Troubleshoot consent mode with Tag Assistant</a>, Google for Developers</li>
+      <li><a href="https://support.google.com/analytics/answer/7201382" target="_blank" rel="noopener">Monitor events in DebugView</a>, Analytics Help</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts</a></li>
+      <li><a href="/insights/paid-media-audit-order/">A paid media audit for a new account: the order I work in</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want to know what your funnel really sends?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fconversion-tracking-audit%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

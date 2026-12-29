@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking in Shopify's checkout — Cai Thomas</title>
+  <meta name="description" content="Why tracking scripts stopped working in Shopify's checkout, where tracking goes now (Customer Events and pixels), and what to check after the move.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/">
+  <meta property="og:title" content="Tracking in Shopify's checkout: Customer Events and pixels">
+  <meta property="og:description" content="Shopify retired checkout.liquid and the Additional scripts box. Where checkout tracking lives now, what a pixel can't do, and how to stop sales counting twice.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/shopify-checkout-tracking-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of where Shopify checkout tracking lives now, as four steps. Old places: checkout.liquid, the Additional scripts box and app script tags, which Shopify has been retiring. Customer Events: tracking now lives here, as app pixels and custom pixels. The sandbox: pixels receive Shopify's events and cannot read the page. checkout_completed: the purchase event, sent once per checkout with value, currency and products.">
+  <meta property="article:published_time" content="2027-01-10T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-10T09:00:00+00:00">
+  <meta property="article:section" content="Tracking">
+  <meta property="article:tag" content="Shopify checkout tracking">
+  <meta property="article:tag" content="Shopify Customer Events">
+  <meta property="article:tag" content="Shopify pixels">
+  <meta property="article:tag" content="checkout_completed">
+  <meta property="article:tag" content="Google Tag Manager">
+  <meta property="article:tag" content="Cookie consent">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/#article",
+      "headline": "Tracking in Shopify's checkout: Customer Events and pixels",
+      "description": "Why tracking scripts stopped working in Shopify's checkout and where tracking goes now: Customer Events, app pixels and custom pixels, the sandbox they run in, the checkout_completed event, consent, and how Cai Thomas checks for sales counted twice.",
+      "url": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/",
+      "image": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/shopify-checkout-tracking-diagram.png",
+      "datePublished": "2027-01-10T09:00:00+00:00",
+      "dateModified": "2027-01-10T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Shopify checkout tracking",
+        "Shopify Customer Events",
+        "Shopify web pixels",
+        "The checkout_completed event",
+        "Google Tag Manager on Shopify",
+        "Cookie consent on Shopify"
+      ],
+      "articleSection": "Tracking",
+      "keywords": [
+        "Shopify checkout tracking",
+        "Shopify Customer Events",
+        "Shopify pixels",
+        "checkout_completed",
+        "Google Tag Manager",
+        "Cookie consent"
+      ],
+      "wordCount": 1720,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Shopify",
+          "url": "https://www.shopify.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Shopify Web Pixels API",
+          "url": "https://shopify.dev/docs/api/web-pixels-api"
+        },
+        {
+          "@type": "Thing",
+          "name": "Shopify Customer Privacy API",
+          "url": "https://shopify.dev/docs/api/customer-privacy"
+        },
+        {
+          "@type": "Thing",
+          "name": "Google Tag Manager",
+          "url": "https://marketingplatform.google.com/about/tag-manager/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Extensibility is now available for Plus merchants on thank you and order status pages",
+          "url": "https://changelog.shopify.com/posts/extensibility-is-now-available-for-plus-merchants-on-thank-you-and-order-status-pages",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Changelog"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Order status script tags",
+          "url": "https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify developer documentation"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "How pixels work",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/overview",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Migrating pixels",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "App pixels",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Creating a Google Tag Manager custom pixel",
+          "url": "https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels/gtm-tutorial",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "checkout_completed",
+          "url": "https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Shopify developer documentation"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why did my tracking stop working in Shopify's checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopify has been retiring the old places for checkout code. Its changelog for Plus merchants gave 28 August 2025 as the removal date for checkout.liquid, apps with script tags and additional scripts on the Thank you and Order status pages. Tracking there now runs as pixels under Customer Events."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Google Tag Manager in Shopify's checkout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, inside a custom pixel. Shopify says tag managers loaded in its sandbox have the same restrictions as any other pixel, and that Google Tag Assistant's Troubleshoot tag feature isn't compatible with custom pixels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does Shopify's checkout_completed event fire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once for each checkout, typically on the Thank you page. With upsells and post-purchase offers it fires on the first upsell offer page instead, and if the page where it should fire fails to load, it doesn't fire at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are my Shopify sales counted twice in Meta or Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because the same event is sent from two places. Shopify says the same event can be tracked in more than 1 place, such as your theme code, an app, or the Customer events section of your admin. Find both and remove one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Shopify pixels respect cookie consent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shopify says web pixels always respect the store's privacy settings. In markets set to require consent, usually the EEA and the UK, they run only when the visitor has given the permissions the pixel needs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tracking in Shopify's checkout",
+          "item": "https://www.caithomas.com/insights/shopify-checkout-tracking-customer-events/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Tracking in Shopify's checkout</li></ol>
+    </nav>
+    <span class="label">Tracking</span>
+    <h1>Tracking in Shopify's checkout: <span class="accent">Customer Events and pixels</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-10">10 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#what-changed">What changed</a></li>
+        <li><a class="chip" href="#where-now">Where now</a></li>
+        <li><a class="chip" href="#sandbox">The sandbox</a></li>
+        <li><a class="chip" href="#purchase-event">Purchase event</a></li>
+        <li><a class="chip" href="#double-counting">Double counting</a></li>
+        <li><a class="chip" href="#consent">Consent</a></li>
+        <li><a class="chip" href="#server-side">Server-side</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>Shopify has been retiring the old places where checkout tracking code lived: the <code>checkout.liquid</code> file, the Additional scripts box and app script tags. Tracking in the checkout now runs as pixels, listed under Customer Events in the Shopify admin: app pixels, installed by an app, and custom pixels, added as code. They run in a sandbox, receive Shopify's own events, such as <code>checkout_completed</code> for a purchase, and follow the shop's customer privacy settings.</p>
+    <p>I read that list as part of every tracking audit on a Shopify shop.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/shopify-checkout-tracking-customer-events/shopify-checkout-tracking-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/shopify-checkout-tracking-customer-events/shopify-checkout-tracking-diagram.png" width="1600" height="900" alt="Diagram of where Shopify checkout tracking lives now, as four steps. Old places: checkout.liquid, the Additional scripts box and app script tags, which Shopify has been retiring. Customer Events: tracking now lives here, as app pixels and custom pixels. The sandbox: pixels receive Shopify's events and cannot read the page. checkout_completed: the purchase event, sent once per checkout with value, currency and products." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Checkout tracking moved from code in the page to pixels that receive Shopify's own events.</figcaption>
+    </figure>
+
+    <h2 id="what-changed">Why did my checkout tracking stop working?</h2>
+    <p>Because the place it lived has gone. Shopify's dates:</p>
+    <ul>
+      <li><strong>13 August 2024.</strong> <a href="https://changelog.shopify.com/posts/extensibility-is-now-available-for-plus-merchants-on-thank-you-and-order-status-pages" target="_blank" rel="noopener">Shopify's changelog for Plus merchants</a> gave this as "the removal date of checkout.liquid for in-checkout pages".</li>
+      <li><strong>28 August 2025.</strong> The same post's date for removing <code>checkout.liquid</code>, apps with script tags and additional scripts on the Thank you and Order status pages.</li>
+      <li><strong>26 August 2026.</strong> A script tag is code an app adds to a shop's pages. <a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status" target="_blank" rel="noopener">Shopify's developer documentation</a> says script tags on the Order status page were sunset for Plus stores on 28 August 2025 and "for all other stores" on this date.</li>
+      <li><strong>1 March 2027.</strong> The same page says script tags stop running on storefronts on this date.</li>
+    </ul>
+    <p>Outside the checkout, <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration" target="_blank" rel="noopener">Shopify's guide to migrating pixels</a> says that, as of February 2025, Meta pixels and Google Universal Analytics tags "that haven't been set up through the respective app" have been removed from the Preferences page of the online store.</p>
+
+    <h2 id="where-now">Where does tracking go now?</h2>
+    <p>Into Customer Events, as pixels: tracking scripts that Shopify loads and feeds with events. <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/overview" target="_blank" rel="noopener">Shopify's guide to how pixels work</a> describes two kinds:</p>
+    <ul>
+      <li><strong>App pixels,</strong> "which are installed through marketing and data collection apps".</li>
+      <li><strong>Custom pixels,</strong> "which can be manually added by a developer" in the same part of the admin.</li>
+    </ul>
+    <p>Shopify says pixels "automatically load on the Storefront, Checkout, Thank you page, and Order status page", so one pixel can cover the whole journey.</p>
+    <div class="table-wrap" role="region" aria-label="Where Shopify tracking used to live, where it lives now and what changes" tabindex="0">
+      <table>
+        <thead><tr><th>Old place</th><th>New place</th><th>What changes</th></tr></thead>
+        <tbody>
+          <tr><td>Tracking code in <code>checkout.liquid</code></td><td>An app pixel or a custom pixel</td><td>The pixel receives Shopify's events. It can't read the page</td></tr>
+          <tr><td>The Additional scripts box</td><td>An app pixel or a custom pixel</td><td>The purchase comes from <code>checkout_completed</code>, once per checkout</td></tr>
+          <tr><td>Pixel code pasted into <code>theme.liquid</code></td><td>An app pixel or a custom pixel</td><td>Remove the old code, or the same event is sent twice</td></tr>
+          <tr><td>Script tags added by apps</td><td>Web pixels, built by the app's maker</td><td>Gone from the Order status page. Storefronts follow on 1 March 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="sandbox">What can't a pixel do in the sandbox?</h2>
+    <p>Both kinds run in what <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/overview" target="_blank" rel="noopener">Shopify calls a secure sandbox</a>: "an isolated environment that allows you to run scripts without affecting the rest of your online store". A pixel there is restricted to the data the sandbox gives it. It can't read the page. Shopify lists what a sandboxed pixel can't detect by itself, including:</p>
+    <ul>
+      <li>customer details scraped from the page, such as email and phone number</li>
+      <li>clicks on outbound links</li>
+      <li>page scrolling</li>
+      <li>clicks and mouse movement for heatmaps</li>
+    </ul>
+    <p>So an old script that read the order total off the confirmation page has nothing to read. A pixel has to take its figures from the event Shopify hands it.</p>
+    <p>Google Tag Manager can run inside a custom pixel, and <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels/gtm-tutorial" target="_blank" rel="noopener">Shopify has a tutorial for it</a>. Two cautions from that page: "tag managers loaded in our sandbox have the same restrictions as any other pixels", and Google Tag Assistant's Troubleshoot tag feature "isn't compatible with custom pixels".</p>
+
+    <h2 id="purchase-event">What does the purchase event look like now?</h2>
+    <p>The purchase is Shopify's <code>checkout_completed</code> event, which each pixel translates. <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels" target="_blank" rel="noopener">Shopify's example</a> is that it "might be mapped to the purchase event on the other platform". <a href="https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed" target="_blank" rel="noopener">Shopify's reference for the event</a> gives three things worth knowing:</p>
+    <ul>
+      <li><strong>It fires once for each checkout,</strong> "typically on the Thank you page".</li>
+      <li><strong>Upsells move it.</strong> With upsells (extra offers after payment) it fires "on the first upsell offer page instead", and not again on the Thank you page.</li>
+      <li><strong>It can fail to fire.</strong> If the page where it should fire fails to load, the event "isn't triggered at all".</li>
+    </ul>
+    <p>On every purchase event I check three things:</p>
+    <ul>
+      <li><strong>Value.</strong> Shopify defines the checkout's total price as "the sum of all the prices of all the items in the checkout, including duties, taxes, and discounts". Know which figure each pixel sends, and that it is the one you report on.</li>
+      <li><strong>Currency.</strong> The total carries a currency code, and it should reach the ad platform with the value.</li>
+      <li><strong>Product IDs that match the feed.</strong> The event carries each variant's ID and its SKU (stock code). The pixel has to send whichever the feed uses. What a mismatch costs is in <a href="/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/">fixing tracking before creative on Meta catalogue ads</a>.</li>
+    </ul>
+
+    <h2 id="double-counting">Why are sales counted twice after the move?</h2>
+    <p>Because the same event is being sent from two places. In my audits that is the usual cause of double counting, and <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration" target="_blank" rel="noopener">Shopify's migration guide</a> says much the same: "A common issue when migrating is tracking the same event more than 1 time." It can be tracked "in more than 1 place, such as your theme code, an app, or the Customer events section of your admin".</p>
+    <p>So I read the Customer Events list, every app pixel and every custom pixel, and compare it with what Tag Manager and the theme are doing.</p>
+    <p>The list has a limit. Shopify <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels" target="_blank" rel="noopener">adds only apps that use its Web Pixels API</a> to the Customer events page. An app that tracks another way won't be on it, which is why the theme and Tag Manager have to be read as well.</p>
+    <p>Shopify's check for duplicates is to open the browser's developer tools and look for "multiple requests to the same analytics endpoint during a single page load or event". That is the walk in <a href="/insights/conversion-tracking-audit/">my conversion tracking audit</a>.</p>
+    <p>When you replace an old pixel, Shopify offers a choice: connect the new one first to miss fewer events, or remove the old one first to avoid duplicates.</p>
+
+    <h2 id="consent">Do pixels respect cookie consent?</h2>
+    <p>Yes. <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration" target="_blank" rel="noopener">Shopify says</a> "Web pixels always respect your store's privacy settings". <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/overview" target="_blank" rel="noopener">In markets set to require consent</a>, "usually the European Economic Area (EEA) and the United Kingdom", pixels run only when visitors have given the permissions the pixel is set to need. By default a new pixel requires Marketing and Analytics permissions. Two things follow:</p>
+    <ul>
+      <li><strong>Fewer events can be correct.</strong> If the old set-up ignored the privacy settings, Shopify says "you might see fewer tracked events after migrating". It also expects "single-digit percentage dips", because some bots don't trigger the sandbox.</li>
+      <li><strong>A third-party cookie banner must tell Shopify.</strong> If a consent tool doesn't sync each choice to Shopify through the Customer Privacy API, pixels might not fire for those customers.</li>
+    </ul>
+    <p>So I check that pixels respect the shop's customer privacy setting. How I handle consent on my own site is in <a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">consent-first analytics</a>.</p>
+
+    <h2 id="server-side">Where does server-side tracking fit?</h2>
+    <p>Alongside the pixels. I've worked with server-side tracking tools for Shopify alongside the platform's own pixels. <a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels" target="_blank" rel="noopener">Shopify calls the app version a server pixel</a>, and says server pixels "are still subject to your store's customer privacy and consent settings".</p>
+    <p>A server event and a browser event for one sale are two copies of one thing, so the double-counting check covers them too. Why server events matter is in <a href="/insights/why-ad-platforms-under-count-sales/">why Meta and Google under-count your sales</a>.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Why did my tracking stop working in Shopify's checkout?</h3>
+    <p>Shopify has been retiring the old places for checkout code. Its changelog for Plus merchants gave 28 August 2025 as the removal date for checkout.liquid, apps with script tags and additional scripts on the Thank you and Order status pages. Tracking there now runs as pixels under Customer Events.</p>
+    <h3>Can I use Google Tag Manager in Shopify's checkout?</h3>
+    <p>Yes, inside a custom pixel. Shopify says tag managers loaded in its sandbox have the same restrictions as any other pixel, and that Google Tag Assistant's Troubleshoot tag feature isn't compatible with custom pixels.</p>
+    <h3>When does Shopify's checkout_completed event fire?</h3>
+    <p>Once for each checkout, typically on the Thank you page. With upsells and post-purchase offers it fires on the first upsell offer page instead, and if the page where it should fire fails to load, it doesn't fire at all.</p>
+    <h3>Why are my Shopify sales counted twice in Meta or Google?</h3>
+    <p>Usually because the same event is sent from two places. Shopify says the same event can be tracked in more than 1 place, such as your theme code, an app, or the Customer events section of your admin. Find both and remove one.</p>
+    <h3>Do Shopify pixels respect cookie consent?</h3>
+    <p>Yes. Shopify says web pixels always respect the store's privacy settings. In markets set to require consent, usually the EEA and the UK, they run only when the visitor has given the permissions the pixel needs.</p>
+
+    <h2 id="sources">Official guidance</h2>
+    <ul>
+      <li><a href="https://changelog.shopify.com/posts/extensibility-is-now-available-for-plus-merchants-on-thank-you-and-order-status-pages" target="_blank" rel="noopener">Extensibility is now available for Plus merchants on thank you and order status pages</a>, Shopify Changelog</li>
+      <li><a href="https://shopify.dev/docs/apps/build/online-store/script-tag-deprecation/order-status" target="_blank" rel="noopener">Order status script tags</a>, Shopify developer documentation</li>
+      <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/overview" target="_blank" rel="noopener">How pixels work</a>, Shopify Help Center</li>
+      <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/pixel-migration" target="_blank" rel="noopener">Migrating pixels</a>, Shopify Help Center</li>
+      <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/app-pixels" target="_blank" rel="noopener">App pixels</a>, Shopify Help Center</li>
+      <li><a href="https://help.shopify.com/en/manual/promoting-marketing/pixels/custom-pixels/gtm-tutorial" target="_blank" rel="noopener">Creating a Google Tag Manager custom pixel</a>, Shopify Help Center</li>
+      <li><a href="https://shopify.dev/docs/api/web-pixels-api/standard-events/checkout_completed" target="_blank" rel="noopener">checkout_completed</a>, Shopify developer documentation</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/conversion-tracking-audit/">A conversion tracking audit: walk the funnel and read every request</a></li>
+      <li><a href="/insights/why-ad-platforms-under-count-sales/">Why Meta and Google under-count your sales, and how to fix it</a></li>
+      <li><a href="/insights/consent-first-analytics-ga4-meta-pixel-clarity/">Consent-first analytics: GA4, Meta Pixel and Clarity only after a visitor accepts</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want your Shopify tracking checked after the move?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fshopify-checkout-tracking-customer-events%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

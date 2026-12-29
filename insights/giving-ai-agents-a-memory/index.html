@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giving AI agents a memory — Cai Thomas</title>
+  <meta name="description" content="AI agents forget between sessions. What to write down so the next one carries on: a short index, dated decisions, a handover file, and what to leave out.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/giving-ai-agents-a-memory/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/giving-ai-agents-a-memory/">
+  <meta property="og:title" content="Giving AI agents a memory: handover notes, dated decisions, and what not to store">
+  <meta property="og:description" content="What an AI agent should read at the start of every session, how to record a decision so it can't be reinterpreted, and what never belongs in its notes.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/giving-ai-agents-a-memory/ai-agent-memory-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of what to keep in the memory of an AI agent and what to leave out. Keep a short index read at the start of every session, dated decisions and a handover file. Leave out passwords and keys, anything the project files already record, and passing status.">
+  <meta property="article:published_time" content="2027-01-20T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-20T09:00:00+00:00">
+  <meta property="article:section" content="AI agents">
+  <meta property="article:tag" content="AI agents">
+  <meta property="article:tag" content="Agent memory">
+  <meta property="article:tag" content="Context window">
+  <meta property="article:tag" content="Handover notes">
+  <meta property="article:tag" content="Decision records">
+  <meta property="article:tag" content="Claude">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/#article",
+      "headline": "Giving AI agents a memory: handover notes, dated decisions, and what not to store",
+      "description": "AI agents start each session with a fresh context. Cai Thomas explains what to write down so the next session carries on: a short index, one fact per note, decisions quoted with their date, a handover file, and what to leave out.",
+      "url": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/",
+      "image": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/ai-agent-memory-diagram.png",
+      "datePublished": "2027-01-20T09:00:00+00:00",
+      "dateModified": "2027-01-20T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "AI agents",
+        "Agent memory",
+        "Context window",
+        "Handover notes",
+        "Architecture decision records",
+        "SBAR"
+      ],
+      "articleSection": "AI agents",
+      "keywords": [
+        "AI agents",
+        "Agent memory",
+        "Context window",
+        "Handover notes",
+        "Decision records",
+        "Claude"
+      ],
+      "wordCount": 1615,
+      "timeRequired": "PT7M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Claude",
+          "url": "https://claude.com/product/overview"
+        },
+        {
+          "@type": "Thing",
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "OpenAI",
+          "url": "https://openai.com/"
+        },
+        {
+          "@type": "Thing",
+          "name": "World Health Organization",
+          "url": "https://www.who.int/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "How Claude remembers your project",
+          "url": "https://code.claude.com/docs/en/memory",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Claude Code Docs, Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Memory tool",
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Claude Platform Docs, Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Effective context engineering for AI agents",
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Memory in ChatGPT",
+          "url": "https://help.openai.com/en/articles/8590148-memory-faq",
+          "publisher": {
+            "@type": "Organization",
+            "name": "OpenAI Help Center"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Documenting Architecture Decisions",
+          "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Cognitect (2011)"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Michael Nygard"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "name": "Communication During Patient Hand-Overs",
+          "url": "https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution3-communication-during-patient-handovers.pdf",
+          "publisher": {
+            "@type": "Organization",
+            "name": "World Health Organization, Patient Safety Solutions, volume 1, solution 3 (2007)"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Impact of the communication and patient hand-off tool SBAR on patient safety: a systematic review",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112409/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "BMJ Open, volume 8, e022202 (2018)"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Martin Müller"
+            },
+            {
+              "@type": "Person",
+              "name": "Jonas Jürgens"
+            },
+            {
+              "@type": "Person",
+              "name": "Marcus Redaèlli"
+            },
+            {
+              "@type": "Person",
+              "name": "Karsten Klingberg"
+            },
+            {
+              "@type": "Person",
+              "name": "Wolf E Hautz"
+            },
+            {
+              "@type": "Person",
+              "name": "Stephanie Stock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do AI agents remember previous sessions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not unless something is written down. A session starts with a fresh context, so what carries over is whatever was saved to files or a memory feature and is read back in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an AI agent's memory contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A short index read at the start of every session, notes that each hold one fact, decisions quoted in the exact words with their date, cautions, and a handover file for when work passes to another agent or machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should never go in an AI agent's memory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Passwords, keys and tokens. Also leave out anything the project's own files and history already record, and status that will be stale next week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should an AI agent's memory index be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Short enough to read at the start of every session. At the time of writing, Anthropic's coding agent loads only the first 200 lines or 25KB of its memory index when a session starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why write the full date in a note?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the note will be read weeks or months later, when a word like yesterday means nothing. A full date means the same thing however old the note is."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an architecture decision record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A short text file that records one significant decision, with its context, the decision, its status and its consequences. Michael Nygard described the format in 2011."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Giving AI agents a memory",
+          "item": "https://www.caithomas.com/insights/giving-ai-agents-a-memory/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">Giving AI agents a memory</li></ol>
+    </nav>
+    <span class="label">AI agents</span>
+    <h1>Giving AI agents a memory: handover notes, dated decisions, <span class="accent">and what not to store</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-20">20 January 2027</time> · 7 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-they-forget">Why they forget</a></li>
+        <li><a class="chip" href="#the-index">The index</a></li>
+        <li><a class="chip" href="#decision-notes">Decision notes</a></li>
+        <li><a class="chip" href="#handovers">Handovers</a></li>
+        <li><a class="chip" href="#leave-out">Leave out</a></li>
+        <li><a class="chip" href="#stale-notes">Stale notes</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>An AI agent starts each session with nothing from the last one, so its memory has to be files it reads at the start. Keep a short index that points to notes holding one fact each, and record every decision with who made it, the date, the exact words, the reason and how to apply it. Add a handover file for when work passes to another agent or machine. Leave out passwords and keys, anything the project's own files already record, and status that will be stale next week.</p>
+    <p>This is how I keep memory for the Claude agents I work with, on marketing work and on my family tree.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/giving-ai-agents-a-memory/ai-agent-memory-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/giving-ai-agents-a-memory/ai-agent-memory-diagram.png" width="1600" height="900" alt="Diagram of what to keep in the memory of an AI agent and what to leave out. Keep a short index read at the start of every session, dated decisions and a handover file. Leave out passwords and keys, anything the project files already record, and passing status." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Three things to write down, and three to leave out.</figcaption>
+    </figure>
+
+    <h2 id="why-they-forget">Why do AI agents forget between sessions?</h2>
+    <p>A model only knows what is in its context window, the text it can see at once, and a new session starts with a new one. Anthropic's documentation for its coding agent says so plainly: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">"Each Claude Code session begins with a fresh context window."</a></p>
+    <p>One endless session is not the fix. Anthropic's engineers describe <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">"context rot"</a>: as the context fills up, "the model's ability to accurately recall information from that context decreases". Their answer is notes kept outside the context window and "pulled back into the context window at later times". So the question is what to put in the notes.</p>
+
+    <h2 id="the-index">What should the agent read first?</h2>
+    <p>A short index. Each of my projects has one, and the agent reads it at the start of every session. The index doesn't hold the facts. It points to notes, and each note holds one fact.</p>
+    <p>Short matters, because only what is read at the start is sure to be read. Anthropic's own tools set limits here. At the time of writing, its coding agent loads only <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">"the first 200 lines or 25KB"</a> of its memory index when a session starts, and reads the notes behind it when it needs them. The same page sets a target of under 200 lines for an instruction file, because longer files "consume more context and reduce adherence". Michael Nygard made the human version of the point in 2011: <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">"Large documents are never kept up to date."</a></p>
+
+    <h2 id="decision-notes">What goes in a note about a decision?</h2>
+    <p>Five things:</p>
+    <ul>
+      <li><strong>Who decided.</strong></li>
+      <li><strong>When,</strong> as a full date. Never "yesterday": the note will be read months later.</li>
+      <li><strong>The words used.</strong> I quote my own decisions word for word, with the date, so a later session cannot reinterpret them.</li>
+      <li><strong>Why.</strong></li>
+      <li><strong>How to apply it.</strong></li>
+    </ul>
+    <p>For a made-up outdoor shop, a note might read: "Owner, 14 January 2027: 'Never promise next-day delivery in an ad.' Why: the courier can't guarantee it. Apply: flag any line that says next-day."</p>
+    <p>Software teams call this kind of note an architecture decision record. <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">Nygard's original article</a> describes it as "a short text file" holding the context, the decision, its status and its consequences. His reason for writing decisions down fits agents well. Someone new who finds a past decision with no reason attached has two choices, he says: "Blindly accept the decision" or "Blindly change it". An agent starting a session is that newcomer every time.</p>
+    <p>How an agent should ask for a decision in the first place is in <a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask</a>.</p>
+
+    <h2 id="handovers">What is a handover file, and when is it read?</h2>
+    <p>When work passes to another agent or another machine, a handover file is read first.</p>
+    <p>Hospitals face the same moment at every change of shift. The World Health Organization's guidance on patient hand-overs warns that a hand-over <a href="https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution3-communication-during-patient-handovers.pdf" target="_blank" rel="noopener">"might not include all the essential information, or information may be misunderstood"</a>. It recommends a standard approach, such as SBAR (Situation, Background, Assessment, Recommendation), with time for the receiver to ask questions. A 2018 systematic review by Martin Müller, Jonas Jürgens, Marcus Redaèlli, Karsten Klingberg, Wolf E Hautz and Stephanie Stock in BMJ Open found <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6112409/" target="_blank" rel="noopener">"moderate evidence for improved patient safety through SBAR implementation"</a>, while noting "a lack of high-quality research".</p>
+    <p>The same four headings suit an agent: where things stand, how they got there, what the last agent made of it, and what to do next. Anthropic's memory documentation describes the agent's version: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener">a session ends by recording "what was completed and what remains"</a>, and the next one opens by reading it.</p>
+    <p>Handovers also carry work between agents that run side by side, which I cover in <a href="/insights/running-several-ai-agents-at-once/">running several AI agents at once</a>.</p>
+
+    <h2 id="leave-out">What should you leave out?</h2>
+    <p>As much as you can. Anthropic's advice on context is to find <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">"the smallest set of high-signal tokens"</a> that does the job, and <a href="https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution3-communication-during-patient-handovers.pdf" target="_blank" rel="noopener">the WHO says much the same of hand-overs</a>: limit the exchange to what is necessary.</p>
+    <div class="table-wrap" role="region" aria-label="What to write down in an AI agent's memory and what to leave out" tabindex="0">
+      <table>
+        <thead><tr><th>Thing</th><th>Write it down?</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>A decision</td><td>Yes: who, the date, the exact words, why, how to apply it</td><td>A later session can't reinterpret it</td></tr>
+          <tr><td>A caution</td><td>Yes, and it stays until a person lifts it</td><td>An agent shouldn't decide a warning has expired</td></tr>
+          <tr><td>Work passing to another agent or machine</td><td>Yes, in a handover file</td><td>It is read first</td></tr>
+          <tr><td>A password, key or token</td><td>Never</td><td>A note is a plain file that every later session reads</td></tr>
+          <tr><td>Anything the project's own files and history already record</td><td>No</td><td>The files are the record, and a copy drifts</td></tr>
+          <tr><td>Passing status</td><td>No</td><td>It will be stale next week</td></tr>
+          <tr><td>"Yesterday" or "last week"</td><td>No: write the date</td><td>The note will be read months later</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On secrets, the vendors' own pages are cautious. Anthropic's memory documentation says <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener">Claude "usually refuses to write sensitive information to memory files"</a>, and tells developers to add their own check for stronger guarantees. OpenAI's help page for ChatGPT is blunter: <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">"Sensitive information can appear in Memory if you share it with ChatGPT."</a></p>
+
+    <h2 id="stale-notes">How do you stop old notes misleading the agent?</h2>
+    <ul>
+      <li><strong>Check before acting.</strong> An old note is checked against the real state before the agent acts on it. A note says what was true on the day it was written. I hold agents to the same rule on my family tree: <a href="/insights/ai-agents-family-tree-research/">read the source immediately before the change</a>.</li>
+      <li><strong>Cautions stay.</strong> A caution stays until a person lifts it.</li>
+      <li><strong>Fix wrong notes.</strong> A note that turns out wrong is corrected or removed, not left to contradict a newer one. Anthropic's documentation gives the reason: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">"if two instructions contradict each other, Claude may pick one arbitrarily"</a>.</li>
+    </ul>
+    <p>Nygard handles a changed decision differently: the old record is kept, but marked "superseded". Either way, an old note must never read as current.</p>
+    <p>Last, treat memory as guidance, not a guard. Anthropic says its agent treats these files <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">"as context"</a>, and adds: "They aren't enforced configuration." Anything that must never happen needs a real block, not a note.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Do AI agents remember previous sessions?</h3>
+    <p>Not unless something is written down. A session starts with a fresh context, so what carries over is whatever was saved to files or a memory feature and is read back in.</p>
+    <h3>What should an AI agent's memory contain?</h3>
+    <p>A short index read at the start of every session, notes that each hold one fact, decisions quoted in the exact words with their date, cautions, and a handover file for when work passes to another agent or machine.</p>
+    <h3>What should never go in an AI agent's memory?</h3>
+    <p>Passwords, keys and tokens. Also leave out anything the project's own files and history already record, and status that will be stale next week.</p>
+    <h3>How long should an AI agent's memory index be?</h3>
+    <p>Short enough to read at the start of every session. At the time of writing, Anthropic's coding agent loads only the first 200 lines or 25KB of its memory index when a session starts.</p>
+    <h3>Why write the full date in a note?</h3>
+    <p>Because the note will be read weeks or months later, when a word like yesterday means nothing. A full date means the same thing however old the note is.</p>
+    <h3>What is an architecture decision record?</h3>
+    <p>A short text file that records one significant decision, with its context, the decision, its status and its consequences. Michael Nygard described the format in 2011.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>, Claude Code Docs, Anthropic</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener">Memory tool</a>, Claude Platform Docs, Anthropic</li>
+      <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>, Anthropic</li>
+      <li><a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener">Memory in ChatGPT</a>, OpenAI Help Center</li>
+      <li>Michael Nygard, <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">Documenting Architecture Decisions</a>, Cognitect (2011)</li>
+      <li><a href="https://cdn.who.int/media/docs/default-source/patient-safety/patient-safety-solutions/ps-solution3-communication-during-patient-handovers.pdf" target="_blank" rel="noopener">Communication During Patient Hand-Overs</a>, World Health Organization, Patient Safety Solutions, volume 1, solution 3 (2007)</li>
+      <li>Martin Müller, Jonas Jürgens, Marcus Redaèlli, Karsten Klingberg, Wolf E Hautz and Stephanie Stock, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6112409/" target="_blank" rel="noopener">Impact of the communication and patient hand-off tool SBAR on patient safety: a systematic review</a>, BMJ Open, volume 8, e022202 (2018)</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/running-several-ai-agents-at-once/">Running several AI agents at once without them tripping over each other</a></li>
+      <li><a href="/insights/make-ai-ask-before-it-decides/">Make the AI ask: decisions as questions, with a recommended answer</a></li>
+      <li><a href="/insights/ai-agents-family-tree-research/">Using AI agents on a family tree without inventing ancestors</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>Want AI agents that pick up where they left off?</h2>
+    <p>Talk to Cai about how We Are Crank can help.</p>
+    <a class="btn btn-accent" href="https://wearecrank.com/" target="_blank" rel="noopener">Get in touch at wearecrank.com</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fgiving-ai-agents-a-memory%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

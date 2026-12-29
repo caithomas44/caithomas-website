@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How wrong are census ages? — Cai Thomas</title>
+  <meta name="description" content="How accurate census ages are in England and Wales, measured on 357 pairs of censuses in my own tree, and how many years to allow when matching.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/how-wrong-are-census-ages/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/how-wrong-are-census-ages/">
+  <meta property="og:title" content="How wrong are census ages? What to allow for">
+  <meta property="og:description" content="Census ages in England and Wales, measured on my own tree: how often they are right, how far out they run, and how many years to allow.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/how-wrong-are-census-ages/census-ages-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of how far census ages were out across 357 pairs of censuses ten years apart in one family tree. The age rose by exactly ten in 57% of pairs, was one year out in 27%, two years out in 8%, three or four out in 3% and five or more out in 4%. Five or more years out is treated as a point against a match.">
+  <meta property="article:published_time" content="2027-01-27T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-27T09:00:00+00:00">
+  <meta property="article:section" content="Family history">
+  <meta property="article:tag" content="Genealogy">
+  <meta property="article:tag" content="Census records">
+  <meta property="article:tag" content="Census ages">
+  <meta property="article:tag" content="Age heaping">
+  <meta property="article:tag" content="1841 census">
+  <meta property="article:tag" content="Record matching">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/how-wrong-are-census-ages/#article",
+      "headline": "How wrong are census ages? What to allow for",
+      "description": "Cai Thomas measures how far census ages in England and Wales were out across 357 pairs of censuses in his own family tree, explains who gave the ages and how each census asked for them, and sets out how many years to allow when matching a person.",
+      "url": "https://www.caithomas.com/insights/how-wrong-are-census-ages/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/how-wrong-are-census-ages/",
+      "image": "https://www.caithomas.com/insights/how-wrong-are-census-ages/census-ages-diagram.png",
+      "datePublished": "2027-01-27T09:00:00+00:00",
+      "dateModified": "2027-01-27T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Genealogy",
+        "Census records",
+        "Census ages",
+        "Age heaping",
+        "1841 census",
+        "Record matching"
+      ],
+      "articleSection": "Family history",
+      "keywords": [
+        "How accurate are census ages",
+        "Census age accuracy England and Wales",
+        "1841 census age rounding",
+        "Census night dates 1841 to 1921",
+        "Matching census records by age"
+      ],
+      "wordCount": 1694,
+      "timeRequired": "PT8M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "The National Archives",
+          "url": "https://www.nationalarchives.gov.uk/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Office for National Statistics",
+          "url": "https://www.ons.gov.uk/"
+        },
+        {
+          "@type": "Thing",
+          "name": "General Register Office",
+          "url": "https://www.gro.gov.uk/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "Census records",
+          "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The National Archives"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "The modern census",
+          "url": "https://www.ons.gov.uk/census/2011census/howourcensusworks/aboutcensuses/censushistory/themoderncensus",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Office for National Statistics"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Guide to birth certificates",
+          "url": "https://www.gov.uk/government/publications/family-tree-guide-to-birth-certificates/guide-to-birth-certificates-accessible-version",
+          "publisher": {
+            "@type": "Organization",
+            "name": "General Register Office"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Quantifying Quantitative Literacy: Age Heaping and the History of Human Capital",
+          "url": "https://www.cambridge.org/core/journals/journal-of-economic-history/article/div-classtitlequantifying-quantitative-literacy-age-heaping-and-the-history-of-human-capitaldiv/57B3C54D7B2EF7D11CC70D60F1F4B3C6",
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Journal of Economic History, volume 69, issue 3"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Brian A'Hearn"
+            },
+            {
+              "@type": "Person",
+              "name": "Jörg Baten"
+            },
+            {
+              "@type": "Person",
+              "name": "Dorothee Crayen"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "name": "On the Inaccuracies Which Probably Exist in the Census Returns of Ages",
+          "url": "https://gutenberg.org/cache/epub/67037/pg67037-images.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Project Gutenberg"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Thomas A. Welton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/how-wrong-are-census-ages/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate are census ages in England and Wales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly right or a year out, in my own tree. Across 357 pairs of censuses ten years apart, the age rose by exactly ten in 57% of pairs and was one year out in 27%. It was five or more years out in 4%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is an age in the 1841 census a round number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In 1841 the ages of people aged 15 or over were rounded down to the nearest five years. By that rule an adult shown as 40 was aged 40 to 44."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many years should I allow when matching a census record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I allow a birth year within two years, and only alongside other details that agree. One to three years out is common. Five or more is a point against the match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I work out a birth year from a census age?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take the age from the census year, then allow for the year before as well. The censuses from 1851 to 1911 were taken between 30 March and 7 April, so most people had not yet had their birthday that year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who gave the ages in the census?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The head of the household was told to give details of everyone who slept there on census night. From 1841 to 1901 the forms were then copied into enumeration books."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/how-wrong-are-census-ages/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How wrong are census ages?",
+          "item": "https://www.caithomas.com/insights/how-wrong-are-census-ages/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">How wrong are census ages?</li></ol>
+    </nav>
+    <span class="label">Family history</span>
+    <h1>How wrong are census ages? <span class="accent">What to allow for</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-27">27 January 2027</time> · 8 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#who-gave-it">Who gave it</a></li>
+        <li><a class="chip" href="#census-dates">Census dates</a></li>
+        <li><a class="chip" href="#birth-year">Birth year</a></li>
+        <li><a class="chip" href="#my-figures">My figures</a></li>
+        <li><a class="chip" href="#which-ages">Which ages</a></li>
+        <li><a class="chip" href="#what-to-allow">What to allow</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>In the census of England and Wales an age is what the household said on census night, and it is often a year or two out. In my own tree, across 357 pairs of censuses ten years apart, the age rose by exactly ten in 57% of pairs, was one year out in 27% and was five or more years out in 4%. I allow a birth year within two years for a match, treat one to three years out as common, and treat five or more as a point against. The 1841 census is the exception: adults' ages were rounded down to the nearest five.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/how-wrong-are-census-ages/census-ages-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/how-wrong-are-census-ages/census-ages-diagram.png" width="1600" height="900" alt="Diagram of how far census ages were out across 357 pairs of censuses ten years apart in one family tree. The age rose by exactly ten in 57% of pairs, was one year out in 27%, two years out in 8%, three or four out in 3% and five or more out in 4%. Five or more years out is treated as a point against a match." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Most ages were right or a year out. The large gaps are partly records attached to the wrong person.</figcaption>
+    </figure>
+
+    <h2 id="who-gave-it">Who gave the age, and who wrote it down?</h2>
+    <p>Often not the person themselves. <a href="https://www.ons.gov.uk/census/2011census/howourcensusworks/aboutcensuses/censushistory/themoderncensus" target="_blank" rel="noopener">The Office for National Statistics dates the modern census to 1841</a>, when for the first time the head of each household was given a form to fill in for everyone in it. <a href="https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/" target="_blank" rel="noopener">The National Archives' guide to the census</a> gives the steps: an enumerator delivered the form, the head of the household was told to give details of everyone who slept there on census night, and the enumerator collected it a few days later.</p>
+    <p>From 1841 to 1901 the forms were then copied into enumeration books, and most of the forms were destroyed. So the age you read was given by one person for another and copied by a third. In 1911 the household forms were kept for the first time and were not copied into books.</p>
+
+    <h2 id="census-dates">What did each census ask, and when?</h2>
+    <p>The dates and the wording of the question are from The National Archives' guide.</p>
+    <div class="table-wrap" role="region" aria-label="Census night, how age was asked and what to allow, 1841 to 1921" tabindex="0">
+      <table>
+        <thead><tr><th>Census</th><th>Census night</th><th>How age was asked</th><th>What to allow</th></tr></thead>
+        <tbody>
+          <tr><td>1841</td><td>6 June</td><td>Rounded down to the nearest five for those aged 15 or over</td><td>Up to four years for the rounding, then as below</td></tr>
+          <tr><td>1851</td><td>30 March</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1861</td><td>7 April</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1871</td><td>2 April</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1881</td><td>3 April</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1891</td><td>5 April</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1901</td><td>31 March</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1911</td><td>2 April</td><td>Age at last birthday</td><td>Birth year within 2</td></tr>
+          <tr><td>1921</td><td>19 June</td><td>Age in years and months</td><td>Birth year within 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Every census from 1851 to 1911 fell between 30 March and 7 April, so two in a row are ten years apart to within eight days. The date does not explain an age that rises by nine or eleven. The ends differ: from 6 June 1841 to the 1851 census a correct age could rise by only nine, and from 1911 to 19 June 1921, postponed from 24 April, by eleven.</p>
+
+    <h2 id="birth-year">How do you turn an age into a birth year?</h2>
+    <p>As a window, not a year. Someone aged 30 at their last birthday on 30 March 1851 was born between 31 March 1820 and 30 March 1821. Census year minus age gives 1821, but everyone whose birthday fell after 30 March was born in 1820. If birthdays are spread evenly through the year, that is about three people in four. So a census that looks a year out against a birth record may be right.</p>
+    <p>For 1841 the window is wider: by the rounding rule, an adult shown as 30 was aged 30 to 34. Check the window against <a href="/insights/which-genealogy-records-prove-what/">a birth registration or a baptism</a> where you can. <a href="https://www.gov.uk/government/publications/family-tree-guide-to-birth-certificates/guide-to-birth-certificates-accessible-version" target="_blank" rel="noopener">The General Register Office's guide to birth certificates</a> says registration was supposed to take place within 42 days of the birth, so the quarter in the birth index should be close to the birth itself. I explain quarters in <a href="/insights/registration-districts-birthplace-mistake/">my article on registration districts</a>. In my tree, a date worked out from a census age is entered only with "abt" or "bef".</p>
+
+    <h2 id="my-figures">How far out were the ages in my own tree?</h2>
+    <p>I measured it on my tree's own census records for England and Wales, before the clean-up: 914 census records with a stated age, on 482 people. They gave 357 pairs of consecutive censuses, ten years apart between 1851 and 1911, for the same person. In each pair the age should rise by ten.</p>
+    <div class="table-wrap" role="region" aria-label="How far census ages were out across 357 pairs of censuses ten years apart" tabindex="0">
+      <table>
+        <thead><tr><th>What the age did over ten years</th><th>Pairs</th><th>Share</th></tr></thead>
+        <tbody>
+          <tr><td>Rose by exactly ten</td><td>205</td><td>57%</td></tr>
+          <tr><td>One year out</td><td>97</td><td>27%</td></tr>
+          <tr><td>Two years out</td><td>30</td><td>8%</td></tr>
+          <tr><td>Three or four years out</td><td>9</td><td>3%</td></tr>
+          <tr><td>Five or more years out</td><td>16</td><td>4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>That is 332 of the 357 pairs within two years. The errors ran both ways: people came out younger than expected in 80 pairs and older in 72.</p>
+    <ul>
+      <li><strong>Three or more censuses.</strong> 98 people had three or more censuses between 1851 and 1911. The birth year implied by each census (census year minus age) agreed exactly across all of them for 31%, stayed within one year for 61%, within two for 78% and within three for 85%. For 12% it spread over five or more years.</li>
+      <li><strong>1841.</strong> Of 36 adults aged 15 and over, 27 had an age that is a multiple of five. The other 9 had not been rounded.</li>
+    </ul>
+    <p>One caution. These figures include records later found to belong to another person of the same name, so the large gaps are partly wrong attachments. In a re-read of record hints accepted in the past, about 5% so far have been removed as another person of the same name. That is the point: one to three years out is common, and five or more is a point against a match.</p>
+
+    <h2 id="which-ages">Whose ages are least reliable?</h2>
+    <p>Round ones, first. <a href="https://www.cambridge.org/core/journals/journal-of-economic-history/article/div-classtitlequantifying-quantitative-literacy-age-heaping-and-the-history-of-human-capitaldiv/57B3C54D7B2EF7D11CC70D60F1F4B3C6" target="_blank" rel="noopener">A 2009 study by Brian A'Hearn, Jörg Baten and Dorothee Crayen in The Journal of Economic History</a> starts from the fact that age data often show too many people at attractive numbers, such as multiples of five. The authors call this age heaping and use it to measure numeracy, the ability to reason with numbers.</p>
+    <p>For England and Wales, <a href="https://gutenberg.org/cache/epub/67037/pg67037-images.html" target="_blank" rel="noopener">Thomas A. Welton compared the ages returned in 1851, 1861 and 1871</a> in a paper printed in 1876. It is not a modern study, but it is about these very returns:</p>
+    <ul>
+      <li><strong>Women from 25 to their late fifties</strong> tended to understate their ages. Even so, he found the understatement never averaged as much as a whole year at any time of life.</li>
+      <li><strong>Men from 25 to 70</strong> showed a general but slight tendency to understate.</li>
+      <li><strong>People over 70</strong>, men and women, tended to exaggerate.</li>
+    </ul>
+
+    <h2 id="what-to-allow">How many years should you allow?</h2>
+    <p>My working rule for a match is a birth year within 2. It never stands alone. A record needs a good name match and at least two of these: a birth year within 2 years; the same town or parish, where a shared county alone does not count; a relationship in the record that agrees with the tree; and, for a spouse, a marriage year that agrees.</p>
+    <ul>
+      <li><strong>One to three years out.</strong> Common. Not a reason to throw a record out.</li>
+      <li><strong>Five or more years out.</strong> A point against the match. In my tree the large gaps were partly <a href="/insights/same-name-different-person-genealogy/">another person of the same name</a>.</li>
+      <li><strong>Two censuses that disagree.</strong> I write the conflict down as was, now and why, naming both records, as in <a href="/insights/when-two-genealogy-records-disagree/">when two records disagree</a>.</li>
+    </ul>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>How accurate are census ages in England and Wales?</h3>
+    <p>Mostly right or a year out, in my own tree. Across 357 pairs of censuses ten years apart, the age rose by exactly ten in 57% of pairs and was one year out in 27%. It was five or more years out in 4%.</p>
+    <h3>Why is an age in the 1841 census a round number?</h3>
+    <p>In 1841 the ages of people aged 15 or over were rounded down to the nearest five years. By that rule an adult shown as 40 was aged 40 to 44.</p>
+    <h3>How many years should I allow when matching a census record?</h3>
+    <p>I allow a birth year within two years, and only alongside other details that agree. One to three years out is common. Five or more is a point against the match.</p>
+    <h3>How do I work out a birth year from a census age?</h3>
+    <p>Take the age from the census year, then allow for the year before as well. The censuses from 1851 to 1911 were taken between 30 March and 7 April, so most people had not yet had their birthday that year.</p>
+    <h3>Who gave the ages in the census?</h3>
+    <p>The head of the household was told to give details of everyone who slept there on census night. From 1841 to 1901 the forms were then copied into enumeration books.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li><a href="https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/" target="_blank" rel="noopener">Census records</a>, The National Archives</li>
+      <li><a href="https://www.ons.gov.uk/census/2011census/howourcensusworks/aboutcensuses/censushistory/themoderncensus" target="_blank" rel="noopener">The modern census</a>, Office for National Statistics</li>
+      <li><a href="https://www.gov.uk/government/publications/family-tree-guide-to-birth-certificates/guide-to-birth-certificates-accessible-version" target="_blank" rel="noopener">Guide to birth certificates</a>, General Register Office</li>
+      <li>Brian A'Hearn, Jörg Baten and Dorothee Crayen, <a href="https://www.cambridge.org/core/journals/journal-of-economic-history/article/div-classtitlequantifying-quantitative-literacy-age-heaping-and-the-history-of-human-capitaldiv/57B3C54D7B2EF7D11CC70D60F1F4B3C6" target="_blank" rel="noopener">Quantifying Quantitative Literacy: Age Heaping and the History of Human Capital</a>, The Journal of Economic History, volume 69, issue 3 (2009)</li>
+      <li>Thomas A. Welton, <a href="https://gutenberg.org/cache/epub/67037/pg67037-images.html" target="_blank" rel="noopener">On the Inaccuracies Which Probably Exist in the Census Returns of Ages</a> (1876), Project Gutenberg</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/same-name-different-person-genealogy/">Same name, different person: telling ancestors apart</a></li>
+      <li><a href="/insights/when-two-genealogy-records-disagree/">When two records disagree: how to write a proof note</a></li>
+      <li><a href="/insights/family-tree-hints-checklist/">Should you accept that hint? A checklist for family tree hints</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>More on my family history research</h2>
+    <p>The surnames I am tracing and the numbers behind this work are on my home page.</p>
+    <a class="btn btn-accent" href="/#projects">See the family history project</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Fhow-wrong-are-census-ages%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>

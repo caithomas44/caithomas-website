@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A family tree with an undo button — Cai Thomas</title>
+  <meta name="description" content="How I make family tree changes reversible: a change log of before, after, time, reason and re-read, detaching not deleting, and exports to compare.">
+  <meta name="author" content="Cai Thomas">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.caithomas.com/insights/family-tree-change-log-undo/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cai Thomas">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://www.caithomas.com/insights/family-tree-change-log-undo/">
+  <meta property="og:title" content="A family tree with an undo button: keeping a change log">
+  <meta property="og:description" content="Make family tree changes reversible: log the before, after, time, reason and re-read, detach people instead of deleting, and export before big passes.">
+  <meta property="og:image" content="https://www.caithomas.com/insights/family-tree-change-log-undo/change-log-diagram.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Diagram of the five parts of one change log entry for a family tree. Before: the full text as it was. After: what it says now. Time: when it was saved. Reason: why, naming the record. Re-read: what the page showed after saving. With the earlier text in the log, any change can be put back by hand.">
+  <meta property="article:published_time" content="2027-01-21T09:00:00+00:00">
+  <meta property="article:modified_time" content="2027-01-21T09:00:00+00:00">
+  <meta property="article:section" content="Family history">
+  <meta property="article:tag" content="Genealogy">
+  <meta property="article:tag" content="Family tree">
+  <meta property="article:tag" content="Change log">
+  <meta property="article:tag" content="Merging duplicates">
+  <meta property="article:tag" content="GEDCOM">
+  <meta property="article:tag" content="Backups">
+  <meta property="article:author" content="https://www.caithomas.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <meta name="theme-color" content="#05060B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.caithomas.com/insights/family-tree-change-log-undo/#article",
+      "headline": "A family tree with an undo button: keeping a change log",
+      "description": "Cai Thomas explains how to make changes to a family tree that can be reversed: a change log holding the before, after, time, reason and re-read of every change, detaching people instead of deleting them, careful merges, and exports before and after big passes.",
+      "url": "https://www.caithomas.com/insights/family-tree-change-log-undo/",
+      "mainEntityOfPage": "https://www.caithomas.com/insights/family-tree-change-log-undo/",
+      "image": "https://www.caithomas.com/insights/family-tree-change-log-undo/change-log-diagram.png",
+      "datePublished": "2027-01-21T09:00:00+00:00",
+      "dateModified": "2027-01-21T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "author": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.caithomas.com/#person"
+      },
+      "isPartOf": {
+        "@id": "https://www.caithomas.com/#website"
+      },
+      "about": [
+        "Genealogy",
+        "Family tree change log",
+        "Merging duplicate people",
+        "GEDCOM exports",
+        "Digital preservation"
+      ],
+      "articleSection": "Family history",
+      "keywords": [
+        "Family tree change log",
+        "Undo changes to a family tree",
+        "Merge duplicates in a family tree",
+        "GEDCOM export backup",
+        "Detach or delete a person"
+      ],
+      "wordCount": 1423,
+      "timeRequired": "PT6M",
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "FamilySearch",
+          "url": "https://www.familysearch.org/"
+        },
+        {
+          "@type": "Thing",
+          "name": "GEDCOM",
+          "url": "https://gedcom.io/"
+        },
+        {
+          "@type": "Thing",
+          "name": "Digital Preservation Coalition",
+          "url": "https://www.dpconline.org/"
+        }
+      ],
+      "citation": [
+        {
+          "@type": "WebPage",
+          "name": "How to Fix Incorrect Merges in the Family Tree",
+          "url": "https://www.familysearch.org/en/blog/fix-incorrect-merges-on-familysearch",
+          "publisher": {
+            "@type": "Organization",
+            "name": "FamilySearch"
+          },
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Amie Tennant"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "name": "Metadata and documentation, Digital Preservation Handbook",
+          "url": "https://www.dpconline.org/handbook/organisational-activities/metadata-and-documentation",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Digital Preservation Coalition"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "The FamilySearch GEDCOM Specification, version 7.0",
+          "url": "https://gedcom.io/specifications/FamilySearchGEDCOMv7.html",
+          "publisher": {
+            "@type": "Organization",
+            "name": "FamilySearch"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Storage, Digital Preservation Handbook",
+          "url": "https://www.dpconline.org/handbook/organisational-activities/storage",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Digital Preservation Coalition"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.caithomas.com/insights/family-tree-change-log-undo/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you undo changes to an online family tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if a record of the earlier state exists. Some sites keep a change history, so read the help pages for your own. A change log of your own, with the full earlier text of everything you alter, lets you put anything back by hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a family tree change log record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The text before the change, the text after, the time, the reason, and what the page showed when it was read again after saving. The reason should name the record that justifies the change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I delete a wrong person from my family tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Detach them first. I give a detached person a dated note with the reason, put them on a list, and decide later with the evidence in front of me."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a GEDCOM export include my photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not inside the file itself. In the FamilySearch GEDCOM specification a multimedia record refers to external files, so keep the images as well as the export."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I export my family tree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I export before and after every big pass of changes, so the two versions can be compared. Keep more than one copy: the first level in the Digital Preservation Coalition's handbook is two complete copies that are not kept in the same place."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.caithomas.com/insights/family-tree-change-log-undo/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.caithomas.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://www.caithomas.com/insights/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A family tree with an undo button",
+          "item": "https://www.caithomas.com/insights/family-tree-change-log-undo/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.caithomas.com/#website",
+      "url": "https://www.caithomas.com/",
+      "name": "Cai Thomas"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.caithomas.com/#person",
+      "name": "Cai Thomas",
+      "url": "https://www.caithomas.com/",
+      "jobTitle": "Head of Marketing Technology",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "We Are Crank",
+        "url": "https://wearecrank.com/"
+      },
+      "description": "Marketing and technology leader in Bath, UK, with more than 20 years growing B2B and B2C brands. Head of Marketing Technology at We Are Crank.",
+      "image": "https://www.caithomas.com/images/cai-thomas-headshot.jpg",
+      "sameAs": [
+        "https://www.linkedin.com/in/caithomas/",
+        "https://www.instagram.com/caithomas44",
+        "https://www.crunchbase.com/person/cai-thomas"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="page">
+  <a class="skip btn btn-accent" href="#main">Skip to content</a>
+  <div class="scene" aria-hidden="true"><canvas class="stars"></canvas><div class="moon"></div><div class="glow"></div></div>
+  <header class="topbar stage">
+    <a class="glass brand" href="/"><img class="brand-mark" src="/images/cai-thomas-headshot-480.webp" width="36" height="36" alt=""><span><strong>Cai Thomas</strong><span class="label">Bath, UK</span></span></a>
+    <a class="btn btn-glass btn-sm" href="/">Back to the site</a>
+  </header>
+
+  <main id="main" class="stage section">
+  <article class="glass window prose">
+    <nav class="crumbs label" aria-label="Breadcrumb">
+      <ol><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li aria-current="page">A family tree with an undo button</li></ol>
+    </nav>
+    <span class="label">Family history</span>
+    <h1>A family tree with an undo button: <span class="accent">keeping a change log</span></h1>
+    <p class="updated muted">By Cai Thomas, Head of Marketing Technology at We Are Crank · <time datetime="2027-01-21">21 January 2027</time> · 6 min read</p>
+    <nav class="toc" aria-label="On this page">
+      <ul class="chips">
+        <li><a class="chip" href="#short-answer">Short answer</a></li>
+        <li><a class="chip" href="#why-a-log">Why a log</a></li>
+        <li><a class="chip" href="#log-entry">Each entry</a></li>
+        <li><a class="chip" href="#reversing">Reversing changes</a></li>
+        <li><a class="chip" href="#detach">Detach, not delete</a></li>
+        <li><a class="chip" href="#merges">Merges</a></li>
+        <li><a class="chip" href="#exports">Exports</a></li>
+        <li><a class="chip" href="#faqs">FAQs</a></li>
+        <li><a class="chip" href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="short-answer">The short answer</h2>
+    <p>A family tree becomes reversible when every change leaves a record of what was there before. I keep a change log in which each entry holds the before, the after, the time, the reason, and what the page showed when it was read again after saving. I never delete a person: I detach them with a dated note and decide later. Exports taken before and after each big pass let me compare two whole versions of the tree.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/insights/family-tree-change-log-undo/change-log-diagram-tall.png" width="900" height="1500">
+        <img src="/insights/family-tree-change-log-undo/change-log-diagram.png" width="1600" height="900" alt="Diagram of the five parts of one change log entry for a family tree. Before: the full text as it was. After: what it says now. Time: when it was saved. Reason: why, naming the record. Re-read: what the page showed after saving. With the earlier text in the log, any change can be put back by hand." loading="lazy" decoding="async">
+      </picture>
+      <figcaption>Five parts in every entry, so any change can be put back.</figcaption>
+    </figure>
+
+    <h2 id="why-a-log">Why does a family tree need its own undo?</h2>
+    <p>Because the site may not give you one. Some trees do keep a history. FamilySearch's Family Tree has a change log which, according to <a href="https://www.familysearch.org/en/blog/fix-incorrect-merges-on-familysearch" target="_blank" rel="noopener">its guide to fixing incorrect merges</a> by Amie Tennant, shows all the changes made to a profile since it was created, merges included. Even there, a merge is easy to undo only if nothing has changed since. After that, the deleted person has to be restored. Read your own site's help pages on merging and deleting before you rely on an undo.</p>
+    <p>Scale is the other reason. The checks on my tree produced 11,349 findings, and 4,947 of them were mechanical fixes across 1,363 people. Nobody can remember what thousands of fields said before. The Digital Preservation Coalition makes the general point in <a href="https://www.dpconline.org/handbook/organisational-activities/metadata-and-documentation" target="_blank" rel="noopener">its handbook's page on metadata and documentation</a>: recording the actions taken on a resource, and the changes that result, gives its future users a key to it.</p>
+
+    <h2 id="log-entry">What goes in each log entry?</h2>
+    <p>Five things, every time:</p>
+    <ul>
+      <li><strong>Before.</strong> The full text of the fact, source or relationship as it stood. Not a summary: the wording itself, so it can be put back by hand.</li>
+      <li><strong>After.</strong> What it says now.</li>
+      <li><strong>Time.</strong> When the change was saved.</li>
+      <li><strong>Reason.</strong> Why, naming the record that justifies it. Entries read was / now / why, the form I use <a href="/insights/when-two-genealogy-records-disagree/">when two records disagree</a>.</li>
+      <li><strong>Re-read.</strong> What the page showed when it was read again after saving. As I found <a href="/insights/ai-agents-family-tree-research/">using AI agents on my tree</a>, a save that reports success is not proof that anything was saved.</li>
+    </ul>
+    <p>Two habits make the log worth trusting. The earlier text is logged first, before anything is removed, because afterwards it is gone. And work is saved after every change, so a long run that stops halfway can resume where it left off.</p>
+
+    <h2 id="reversing">Which changes can be reversed, and how?</h2>
+    <p>Each kind of change needs slightly different care. This is what I log for each, and how it would be put back.</p>
+    <div class="table-wrap" role="region" aria-label="Family tree changes, what to log for each and how to reverse it" tabindex="0">
+      <table>
+        <thead><tr><th>Change</th><th>What to log</th><th>How to reverse it</th></tr></thead>
+        <tbody>
+          <tr><td>A fact edited</td><td>The full old text, the new text and the reason</td><td>Type the old text back from the log</td></tr>
+          <tr><td>A fact or source removed</td><td>Its full earlier text, logged before it is removed</td><td>Add it again from the log</td></tr>
+          <tr><td>A relationship removed</td><td>The relationship as it stood, and the reason</td><td>Link the two people again</td></tr>
+          <tr><td>A person who doesn't belong</td><td>A dated note on the person, with the reason</td><td>Attach them again: they were detached, not deleted</td></tr>
+          <tr><td>Two duplicates merged</td><td>The same five parts as any other change</td><td>Put any lost fact back from the log</td></tr>
+          <tr><td>A big pass of many changes</td><td>An export before and an export after</td><td>Compare the two versions to see what moved</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="detach">Why detach a person instead of deleting?</h2>
+    <p>Deleting removes the record itself, so nobody is deleted outright. A person who turns out not to belong is detached from the family, given a dated note with the reason, and put on a list. I make the final decision later, with the evidence in front of me. It is how I handled <a href="/insights/why-i-removed-350-people-from-my-family-tree/">the more than 350 people who didn't belong in my tree</a>.</p>
+    <p>Someone who might belong but isn't proven is a different case. They stay, marked as unproven, as I set out in <a href="/insights/how-to-record-probably-in-a-family-tree/">how to record "probably"</a>.</p>
+
+    <h2 id="merges">How do you merge duplicates safely?</h2>
+    <p>A merge joins two records into one, so most of the care goes in before it. Every pair of people in my tree was scored on name, dates, parents, spouse, children, shared records and place: 32,063 pairs in all. Of those, 882 were blocked outright, because the two people were of different sex, were parent and child, were married to each other, or had full dates that conflicted. Extra guards cover twins, and siblings who share a name, often a child who died and a later child given the same name.</p>
+    <p>Only 32 merges were made. Each used the site's own merge tool and was logged like any other change, with the page read again afterwards.</p>
+
+    <h2 id="exports">What does an export add to the log?</h2>
+    <p>A log records changes one at a time. An export records the whole tree at one moment. I take one before and one after each big pass, so the two versions can be compared.</p>
+    <p>It helps to know what the file holds. The usual export format is GEDCOM, and <a href="https://gedcom.io/specifications/FamilySearchGEDCOMv7.html" target="_blank" rel="noopener">the FamilySearch GEDCOM specification</a> gives it two purposes: sharing genealogical information, and long-term storage. Three things in the specification matter for an undo:</p>
+    <ul>
+      <li><strong>Photos and documents sit outside it.</strong> A multimedia record refers to external files, so the images need keeping as well.</li>
+      <li><strong>A site's own fields may not travel.</strong> The specification warns that data in extension tags, the fields a system adds for itself, will not be interpreted correctly by other systems unless they support that extension.</li>
+      <li><strong>It is a snapshot, not a history.</strong> The format's change date is defined as the most recent change to a record. A date is not the text that was there before, which is why the log is needed too.</li>
+    </ul>
+    <p>Then keep more than one copy. The Digital Preservation Coalition's handbook calls <a href="https://www.dpconline.org/handbook/organisational-activities/storage" target="_blank" rel="noopener">making more than one copy</a> fundamental to a basic level of data safety, and its first level is two complete copies that are not kept in the same place.</p>
+
+    <h2 id="faqs">Questions, answered</h2>
+    <h3>Can you undo changes to an online family tree?</h3>
+    <p>Only if a record of the earlier state exists. Some sites keep a change history, so read the help pages for your own. A change log of your own, with the full earlier text of everything you alter, lets you put anything back by hand.</p>
+    <h3>What should a family tree change log record?</h3>
+    <p>The text before the change, the text after, the time, the reason, and what the page showed when it was read again after saving. The reason should name the record that justifies the change.</p>
+    <h3>Should I delete a wrong person from my family tree?</h3>
+    <p>Detach them first. I give a detached person a dated note with the reason, put them on a list, and decide later with the evidence in front of me.</p>
+    <h3>Does a GEDCOM export include my photos?</h3>
+    <p>Not inside the file itself. In the FamilySearch GEDCOM specification a multimedia record refers to external files, so keep the images as well as the export.</p>
+    <h3>How often should I export my family tree?</h3>
+    <p>I export before and after every big pass of changes, so the two versions can be compared. Keep more than one copy: the first level in the Digital Preservation Coalition's handbook is two complete copies that are not kept in the same place.</p>
+
+    <h2 id="sources">Sources and guides</h2>
+    <ul>
+      <li>Amie Tennant, <a href="https://www.familysearch.org/en/blog/fix-incorrect-merges-on-familysearch" target="_blank" rel="noopener">How to Fix Incorrect Merges in the Family Tree</a>, FamilySearch</li>
+      <li><a href="https://www.dpconline.org/handbook/organisational-activities/metadata-and-documentation" target="_blank" rel="noopener">Metadata and documentation</a>, Digital Preservation Handbook, Digital Preservation Coalition</li>
+      <li><a href="https://gedcom.io/specifications/FamilySearchGEDCOMv7.html" target="_blank" rel="noopener">The FamilySearch GEDCOM Specification, version 7.0</a>, FamilySearch</li>
+      <li><a href="https://www.dpconline.org/handbook/organisational-activities/storage" target="_blank" rel="noopener">Storage</a>, Digital Preservation Handbook, Digital Preservation Coalition</li>
+    </ul>
+
+    <h2>Read next</h2>
+    <ul>
+      <li><a href="/insights/why-i-removed-350-people-from-my-family-tree/">Why I removed more than 350 people from my family tree</a></li>
+      <li><a href="/insights/ai-agents-family-tree-research/">Using AI agents on a family tree without inventing ancestors</a></li>
+      <li><a href="/insights/how-to-record-probably-in-a-family-tree/">How to record "probably": marking unproven links so nobody copies them as fact</a></li>
+    </ul>
+
+    <h2>About the author</h2>
+    <p><a href="/" rel="author">Cai Thomas</a> is Head of Marketing Technology at We Are Crank, in Bath, UK, with more than 20 years growing B2B and B2C brands with paid media, data and AI. He is on <a href="https://www.linkedin.com/in/caithomas/" target="_blank" rel="noopener me">LinkedIn</a>.</p>
+
+    <h2>More on my family history research</h2>
+    <p>The surnames I am tracing and the numbers behind this work are on my home page.</p>
+    <a class="btn btn-accent" href="/#projects">See the family history project</a>
+    <p class="pills"><a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.caithomas.com%2Finsights%2Ffamily-tree-change-log-undo%2F" target="_blank" rel="noopener">Share on LinkedIn</a><a class="pill" href="#top">Back to top</a></p>
+  </article>
+  </main>
+
+  <footer class="glass stage">
+    <span>© 2026 Cai Thomas · caithomas.com</span>
+    <ul><li><a href="/">Home</a></li><li><a href="/insights/">Articles</a></li><li><a href="/#contact">Contact</a></li><li><a href="/privacy.html">Privacy</a></li></ul>
+  </footer>
+</body>
+</html>
