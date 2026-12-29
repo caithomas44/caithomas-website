@@ -1,0 +1,44 @@
+{
+ "insights/ai-agents-family-tree-research/index.html": [
+  [
+   "pick one of several namesakes because the dates nearly fit,",
+   "pick <a href=\"/insights/same-name-different-person-genealogy/\">one of several namesakes</a> because the dates nearly fit,"
+  ],
+  [
+   "      <li><a href=\"/#projects\">My family history research</a></li>\n    </ul>",
+   "      <li><a href=\"/#projects\">My family history research</a></li>\n      <li><a href=\"/insights/same-name-different-person-genealogy/\">Same name, different person: telling ancestors apart</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1351",
+   "\"wordCount\": 1358"
+  ]
+ ],
+ "insights/which-genealogy-records-prove-what/index.html": [
+  [
+   "Proof comes from several independent records, made for different reasons, that agree:",
+   "Proof comes from several independent records, made for different reasons, that agree, which is also <a href=\"/insights/same-name-different-person-genealogy/\">how to tell two people with one name apart</a>:"
+  ],
+  [
+   "      <li><a href=\"/insights/ai-agents-family-tree-research/\">Using AI agents on a family tree without inventing ancestors</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/ai-agents-family-tree-research/\">Using AI agents on a family tree without inventing ancestors</a></li>\n      <li><a href=\"/insights/same-name-different-person-genealogy/\">Same name, different person: telling ancestors apart</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1671",
+   "\"wordCount\": 1691"
+  ]
+ ],
+ "insights/why-i-removed-350-people-from-my-family-tree/index.html": [
+  [
+   "A man is given the parents of someone else with the same name, often in another county.</li>",
+   "A man is given the parents of someone else with the same name, often in another county. I cover this in <a href=\"/insights/same-name-different-person-genealogy/\">same name, different person</a>.</li>"
+  ],
+  [
+   "      <li><a href=\"/insights/which-genealogy-records-prove-what/\">Which genealogy records prove what, in Wales, England and Ireland</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/which-genealogy-records-prove-what/\">Which genealogy records prove what, in Wales, England and Ireland</a></li>\n      <li><a href=\"/insights/same-name-different-person-genealogy/\">Same name, different person: telling ancestors apart</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1284",
+   "\"wordCount\": 1300"
+  ]
+ ]
+}

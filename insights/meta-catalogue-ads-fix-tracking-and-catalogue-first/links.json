@@ -1,0 +1,44 @@
+{
+ "insights/campaign-naming-conventions-meta-google-linkedin/index.html": [
+  [
+   "I don't add CREATIVE to the rest: anything that isn't SHOPPING is creative.</li>",
+   "I don't add CREATIVE to the rest: anything that isn't SHOPPING is creative. <a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">Catalogue ads have their own checks</a>.</li>"
+  ],
+  [
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n      <li><a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">Meta catalogue ads: fix tracking and the catalogue before the creative</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1622",
+   "\"wordCount\": 1640"
+  ]
+ ],
+ "insights/product-feed-fixes-shopping-performance-max/index.html": [
+  [
+   "I then compare the count Meta reports for each set with the count from the feed before building ads on it.</p>",
+   "I then compare the count Meta reports for each set with the count from the feed before building ads on it. There is more on this in <a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">Meta catalogue ads: fix tracking and the catalogue first</a>.</p>"
+  ],
+  [
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n      <li><a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">Meta catalogue ads: fix tracking and the catalogue before the creative</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1396",
+   "\"wordCount\": 1423"
+  ]
+ ],
+ "insights/why-ad-platforms-under-count-sales/index.html": [
+  [
+   "and with it the number of sales Meta can link to your ads.</p>",
+   "and with it the number of sales Meta can link to your ads. For catalogue ads the product IDs have to match too, as I explain in <a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">fixing tracking and the catalogue before the creative</a>.</p>"
+  ],
+  [
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n      <li><a href=\"/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/\">Meta catalogue ads: fix tracking and the catalogue before the creative</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1716",
+   "\"wordCount\": 1750"
+  ]
+ ]
+}

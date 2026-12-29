@@ -1,0 +1,44 @@
+{
+ "insights/campaign-naming-conventions-meta-google-linkedin/index.html": [
+  [
+   "<strong>Check names in the weekly review,</strong>",
+   "<strong>Check names in <a href=\"/insights/weekly-paid-media-optimisation-check/\">the weekly review</a>,</strong>"
+  ],
+  [
+   "      <li><a href=\"/insights/product-feed-fixes-shopping-performance-max/\">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/product-feed-fixes-shopping-performance-max/\">Product feed fixes that lift Shopping and Performance Max ROAS</a></li>\n      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1609",
+   "\"wordCount\": 1622"
+  ]
+ ],
+ "insights/product-feed-fixes-shopping-performance-max/index.html": [
+  [
+   "New apps and theme updates can quietly break feed fields.</li>",
+   "New apps and theme updates can quietly break feed fields. Product problems are one step of <a href=\"/insights/weekly-paid-media-optimisation-check/\">my weekly paid media check</a>.</li>"
+  ],
+  [
+   "      <li><a href=\"/insights/campaign-naming-conventions-meta-google-linkedin/\">One naming convention for Meta, Google and LinkedIn, so reports sort themselves</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/campaign-naming-conventions-meta-google-linkedin/\">One naming convention for Meta, Google and LinkedIn, so reports sort themselves</a></li>\n      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1372",
+   "\"wordCount\": 1396"
+  ]
+ ],
+ "insights/why-ad-platforms-under-count-sales/index.html": [
+  [
+   "Fixing tracking often changes results more than changing the ads.</p>",
+   "Fixing tracking often changes results more than changing the ads. It is also the first step of <a href=\"/insights/weekly-paid-media-optimisation-check/\">my weekly paid media check</a>.</p>"
+  ],
+  [
+   "      <li><a href=\"/insights/ai-ad-copy-at-scale/\">Using AI to write ad copy for many brands without breaking the rules</a></li>\n    </ul>",
+   "      <li><a href=\"/insights/ai-ad-copy-at-scale/\">Using AI to write ad copy for many brands without breaking the rules</a></li>\n      <li><a href=\"/insights/weekly-paid-media-optimisation-check/\">A weekly paid media check that ends in decisions, not a report</a></li>\n    </ul>"
+  ],
+  [
+   "\"wordCount\": 1691",
+   "\"wordCount\": 1716"
+  ]
+ ]
+}
