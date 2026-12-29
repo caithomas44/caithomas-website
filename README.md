@@ -87,6 +87,9 @@ https://claude.ai/artifact/7Y7SykiU42tv6FDyxynrQU. The 23 October 2026 design is
   - One diagram after the short answer, in two shapes in the article's own folder: `<name>.png`
     (1600 × 900, also the article's `og:image` and the Article `image`) and `<name>-tall.png`
     (900 × 1500, served to phones through `<picture>`). Give it real `alt` text and a caption.
+    `.github/diagrams.py` draws them (HTML rendered by the installed Chrome; needs Pillow): add the
+    article to its list, run `python .github/diagrams.py <out folder> <slug>`, and copy the two
+    PNGs into the article's folder.
   - Links in the text to the related articles, not only in "Read next".
   - Each source linked where the claim is made, and listed again under Sources and in the JSON-LD
     `citation`. Use a figure only after reading it on the source's own page.
