@@ -38,6 +38,8 @@ By Cai Thomas, from his own work.
 - [James Toole, the toastmaster Dickens wrote about](https://www.caithomas.com/insights/james-toole-toastmaster-dickens/): The life of James Toole, City toastmaster and East India House porter, father of the actor J. L. Toole, from the newspapers of the 1840s and the family records.
 - [A weekly paid media check that ends in decisions, not a report](https://www.caithomas.com/insights/weekly-paid-media-optimisation-check/): How I check Google Ads, Merchant Center and Meta each week, in a fixed order, and turn what I find into a short list of decisions to approve.
 - [Same name, different person: telling ancestors apart](https://www.caithomas.com/insights/same-name-different-person-genealogy/): Telling same-name ancestors apart: Welsh surnames, Toole and O'Toole, census ages that drift, and identity proved by several records.
+- [Charles Toole Wolley: an engineer on the Snowdonia dams](https://www.caithomas.com/insights/charles-toole-wolley-engineer-snowdonia-dams/): My great-grandfather worked on the Dolgarrog dams before the disaster of 1925. What the records say he did, in 19 pictures, and what they do not say.
+- [Meta catalogue ads: fix the tracking and the catalogue before the creative](https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/): Why Meta catalogue ads need clean data first: product IDs that match the catalogue, deduplicated events, match rate, and product sets you've counted.
 
 ## Selected results
 
