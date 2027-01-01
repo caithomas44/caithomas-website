@@ -41,6 +41,7 @@ By Cai Thomas, from his own work.
 - [Charles Toole Wolley: an engineer on the Snowdonia dams](https://www.caithomas.com/insights/charles-toole-wolley-engineer-snowdonia-dams/): My great-grandfather worked on the Dolgarrog dams before the disaster of 1925. What the records say he did, in 19 pictures, and what they do not say.
 - [Meta catalogue ads: fix the tracking and the catalogue before the creative](https://www.caithomas.com/insights/meta-catalogue-ads-fix-tracking-and-catalogue-first/): Why Meta catalogue ads need clean data first: product IDs that match the catalogue, deduplicated events, match rate, and product sets you've counted.
 - [James Toole's parents: who I ruled out and who I kept](https://www.caithomas.com/insights/james-toole-parents-patrick-toole-barbara-mathews/): For years my tree gave J. L. Toole's father parents in Armagh. The records say he was born in London. Everyone I checked, and why one Soho couple stayed.
+- [A paid media audit for a new account: the order I work in](https://www.caithomas.com/insights/paid-media-audit-order/): Audit a new paid media account in a fixed order: tracking first, then feed, structure, budgets, inside the campaigns, and creative last. Change nothing until the end.
 
 ## Selected results
 
